@@ -5,10 +5,10 @@ import Footer from '@/components/Footer'
 import UseCaseLinks from '@/components/UseCaseLinks'
 import { Zoe } from '@/components/marks/Brand'
 
-// Source: Keel plans readout, 2026-11-16 (founder-locked prices, Nov 15). USD.
+// Source: Centerboard plans readout, 2026-11-16 (founder-locked prices, Nov 15). USD.
 export const metadata: Metadata = {
-  title: 'Pricing — Keel by Korda Labs',
-  description: 'Keel is free on web. Add Apps for desktop, mobile and your local node. Add Managed for Keel-supplied models with a fixed monthly allowance.',
+  title: 'Pricing — Centerboard by Korda Labs',
+  description: 'Centerboard is free on web. Add Apps for desktop, mobile and your local node. Add Managed for Centerboard-supplied models with a fixed monthly allowance.',
 }
 
 const managed = [
@@ -62,13 +62,13 @@ export default function PricingPage() {
             <p className="eyebrow text-accent mb-5">Base</p>
             <p className="font-display font-bold text-5xl text-ink mb-2">Free</p>
             <p className="text-sm text-ink-soft mb-6">The web app. Your models.</p>
-            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold bg-accent text-paper btn-pillow mb-8">Get Keel</Link>
+            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold bg-accent text-paper btn-pillow mb-8">Get Centerboard</Link>
             <Items items={[
-              'Keel on the web at keel.kordalabs.com',
+              'Centerboard on the web at keel.kordalabs.com',
               'Goals, planning and agents',
               'All integrations',
               'Bring your own model keys, any supported provider',
-              'Hosted Claude Code: sign in with your own Claude plan and run Keel on it',
+              'Hosted Claude Code: sign in with your own Claude plan and run Centerboard on it',
             ]} />
             <p className="mt-auto pt-6 text-xs text-ink-soft leading-relaxed">
               Anthropic bills your Claude usage. Confidential mode needs a local node, which comes with Apps.
@@ -83,7 +83,7 @@ export default function PricingPage() {
               <span className="text-sm text-ink-soft ml-2">/ month</span>
             </p>
             <p className="text-sm text-ink-soft mb-6">or $79 a year. That is $6.58 a month, 27% off.</p>
-            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold btn-glass text-ink mb-8">Get Keel</Link>
+            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold btn-glass text-ink mb-8">Get Centerboard</Link>
             <Items items={[
               'Everything in Base',
               'Desktop and mobile apps',
@@ -101,8 +101,8 @@ export default function PricingPage() {
               <span className="font-display font-bold text-5xl text-ink">$10</span>
               <span className="text-sm text-ink-soft ml-2">/ month</span>
             </p>
-            <p className="text-sm text-ink-soft mb-6">Keel supplies the models. No keys.</p>
-            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold btn-glass text-ink mb-8">Get Keel</Link>
+            <p className="text-sm text-ink-soft mb-6">Centerboard supplies the models. No keys.</p>
+            <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold btn-glass text-ink mb-8">Get Centerboard</Link>
             <div className="rounded-2xl bg-white/70 border border-white divide-y divide-ink/[0.07] mb-6">
               {managed.map((m) => (
                 <div key={m.size} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 px-4 py-3">
@@ -132,8 +132,8 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { t: 'Measured at list price', b: 'Usage is counted at the model providers’ list prices. The included amount is the most you can spend.' },
-              { t: 'It stretches', b: 'Keel sends everyday requests to efficient models and keeps frontier models for the hard steps. On standard models an allowance goes 10 to 40 times further.' },
-              { t: 'When it runs out', b: 'Keel tells you. Move up a size, wait for the month to reset, or add your own keys and keep going.' },
+              { t: 'It stretches', b: 'Centerboard sends everyday requests to efficient models and keeps frontier models for the hard steps. On standard models an allowance goes 10 to 40 times further.' },
+              { t: 'When it runs out', b: 'Centerboard tells you. Move up a size, wait for the month to reset, or add your own keys and keep going.' },
             ].map((x) => (
               <div key={x.t} className="glass rounded-2xl p-6">
                 <h3 className="font-semibold text-ink mb-2">{x.t}</h3>
@@ -164,7 +164,7 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-12 text-center text-sm text-ink-soft">
-            <Link href="/compare" className="text-accent font-semibold hover:text-ink transition-colors">Compare Keel →</Link>
+            <Link href="/compare" className="text-accent font-semibold hover:text-ink transition-colors">Compare Centerboard →</Link>
           </p>
         </div>
       </section>

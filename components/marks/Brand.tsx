@@ -1,5 +1,5 @@
 /* Brand marks — brand architecture v2.0.
-   Korda Labs = the company (compass). Keel = the product (sailboat). Zoe = the otter, who orchestrates the crew.
+   Korda Labs = the company (compass). Centerboard = the product (sailboat). Zoe = the otter, who orchestrates the crew.
    All files in /public/brand are reproduced from Marketing/01 - Assets; do not recolour or redraw. */
 
 type ImgProps = { className?: string; alt?: string }
@@ -14,14 +14,21 @@ export function KordaLockup({ className = 'h-9 w-auto', alt = 'Korda Labs' }: Im
   return <img src="/brand/korda-labs-lockup.svg" alt={alt} className={className} />
 }
 
-/** Keel sailboat mark — product surfaces: app icon, product pages, pricing, compare. */
-export function KeelMark({ size = 28, className }: { size?: number; className?: string }) {
+/** Centerboard sailboat mark — product surfaces: app icon, product pages, pricing, compare. */
+export function ProductMark({ size = 28, className }: { size?: number; className?: string }) {
   return <img src="/brand/keel-mark.svg" width={size} height={size} alt="" aria-hidden="true" className={className} />
 }
 
-/** Keel horizontal lockup (sailboat + wordmark). */
-export function KeelLockup({ className = 'h-9 w-auto', alt = 'Keel' }: ImgProps) {
-  return <img src="/brand/keel-lockup.svg" alt={alt} className={className} />
+/** Centerboard horizontal lockup: the sailboat mark with the name set in the display face.
+    Stand-in until a drawn Centerboard wordmark exists. Inline SVG so it sizes by height like the
+    old image lockup and takes filters (e.g. brightness-0 invert on dark cards). */
+export function ProductLockup({ className = 'h-9 w-auto', alt = 'Centerboard' }: ImgProps) {
+  return (
+    <svg viewBox="0 0 520 100" role="img" aria-label={alt} className={className}>
+      <image href="/brand/keel-mark.svg" x="0" y="4" width="92" height="92" />
+      <text x="108" y="71" fontSize="66" fontWeight="700" letterSpacing="-1.5" fill="#27405A" style={{ fontFamily: 'var(--font-display), system-ui, sans-serif' }}>Centerboard</text>
+    </svg>
+  )
 }
 
 /** Zoe at the helm — her badge. Use as the assistant avatar wherever Zoe "speaks". */

@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { KordaLockup, KeelMark } from '@/components/marks/Brand'
+import { KordaLockup, ProductMark } from '@/components/marks/Brand'
 
 const columns = [
   {
-    title: 'Keel',
+    title: 'Centerboard',
     links: [
-      { label: 'Overview', href: '/products/keel' },
+      { label: 'Overview', href: '/products/centerboard' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Security', href: '/security' },
       { label: 'Compare', href: '/compare' },
@@ -65,11 +65,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-8 border-t border-ink/[0.08]">
-          {/* Trust-moment signature: "Keel by Korda Labs" */}
+          {/* Trust-moment signature: "Centerboard by Korda Labs" */}
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-2">
-              <KeelMark size={18} />
-              <span className="text-ink text-xs font-medium">Keel by Korda Labs.</span>
+              <ProductMark size={18} />
+              <span className="text-ink text-xs font-medium">Centerboard by Korda Labs.</span>
             </span>
             
           </div>

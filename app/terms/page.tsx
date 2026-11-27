@@ -16,7 +16,7 @@ export default function TermsPage() {
           <section>
             <h2 className="font-display font-bold text-xl text-ink mb-3">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using any Korda Labs product or service, including Keel, you agree to be bound
+              By accessing or using any Korda Labs product or service, including Centerboard, you agree to be bound
               by these Terms of Service. If you do not agree, please do not use our services.
             </p>
           </section>
@@ -97,7 +97,7 @@ export default function TermsPage() {
           <section id="sms">
             <h2 className="font-display font-bold text-xl text-ink mb-3">10. Text Messages</h2>
             <p>
-              Keel texts are optional and off unless you turn them on. If you opt in, the{' '}
+              Centerboard texts are optional and off unless you turn them on. If you opt in, the{' '}
               <a href="/text#terms" className="text-accent hover:underline">SMS terms</a> apply as well as
               these Terms. Message frequency varies, up to 20 texts a day. Message and data rates may apply.
               Reply HELP for help or STOP to cancel. Mobile carriers are not liable for delayed or

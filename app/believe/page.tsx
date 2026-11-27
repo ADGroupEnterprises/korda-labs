@@ -148,12 +148,12 @@ export default function BelievePage() {
             <br />
             <span className="text-accent">So you can get on with it.</span>
           </p>
-          <p className="text-lg text-ink-soft mb-8">Keel is the first product we built on these.</p>
+          <p className="text-lg text-ink-soft mb-8">Centerboard is the first product we built on these.</p>
           <a
-            href="/products/keel"
+            href="/products/centerboard"
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300"
           >
-            Meet Keel
+            Meet Centerboard
           </a>
         </div>
       </article>

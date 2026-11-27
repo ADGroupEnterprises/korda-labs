@@ -4,33 +4,33 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Compare Keel — Korda Labs',
-  description: 'See how Keel compares to Akiflow, Motion, and other productivity tools.',
+  title: 'Compare Centerboard — Korda Labs',
+  description: 'See how Centerboard compares to Akiflow, Motion, and other productivity tools.',
 }
 
 const comparisons = [
   {
     opponent: 'Akiflow',
-    href: '/compare/keel-vs-akiflow',
-    description: 'Akiflow consolidates your tasks. Keel plans, schedules, and executes them — automatically.',
+    href: '/compare/centerboard-vs-akiflow',
+    description: 'Akiflow consolidates your tasks. Centerboard plans, schedules, and executes them — automatically.',
     angle: 'Same problem. Completely different approach.',
   },
   {
     opponent: 'Motion',
-    href: '/compare/keel-vs-motion',
-    description: 'Motion auto-schedules your work calendar. Keel connects your personal goals, fitness, and life into the same layer.',
+    href: '/compare/centerboard-vs-motion',
+    description: 'Motion auto-schedules your work calendar. Centerboard connects your personal goals, fitness, and life into the same layer.',
     angle: 'AI scheduling that goes beyond your calendar.',
   },
   {
     opponent: 'Sunsama',
-    href: '/compare/keel-vs-sunsama',
-    description: 'Sunsama guides mindful daily planning. Keel adds autonomous agents, personal goals, and fitness tracking to the mix.',
+    href: '/compare/centerboard-vs-sunsama',
+    description: 'Sunsama guides mindful daily planning. Centerboard adds autonomous agents, personal goals, and fitness tracking to the mix.',
     angle: 'Daily planning that connects to your whole life.',
   },
 ]
 
 const useCases = [
-  { label: 'For founders', href: '/use-cases/founders', description: 'Run the company. Keel runs the day.' },
+  { label: 'For founders', href: '/use-cases/founders', description: 'Run the company. Centerboard runs the day.' },
   { label: 'For freelancers', href: '/use-cases/freelancers', description: 'Clients, deadlines, calendar. One app.' },
   { label: 'Daily planning', href: '/use-cases/daily-planning', description: 'Your AI morning briefing. Your AI end-of-day review.' },
 ]
@@ -43,7 +43,7 @@ export default function ComparePage() {
         <div className="relative max-w-2xl mx-auto">
           <p className="text-accent eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight mb-6">
-            Keel, side by side.
+            Centerboard, side by side.
           </h1>
           <p className="text-ink text-lg leading-relaxed">
             Feature by feature. No spin.
@@ -58,7 +58,7 @@ export default function ComparePage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
             {comparisons.map((c, i) => (
               <Link key={i} href={c.href} className="group block p-8 rounded-2xl glass hover:border-accent/40 transition-all duration-300">
-                <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Keel vs.</p>
+                <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Centerboard vs.</p>
                 <h2 className="text-2xl font-display font-bold text-ink mb-2 group-hover:text-accent transition-colors">{c.opponent}</h2>
                 <p className="text-accent text-sm font-medium mb-3">{c.angle}</p>
                 <p className="text-ink text-sm leading-relaxed mb-5">{c.description}</p>
@@ -94,7 +94,7 @@ export default function ComparePage() {
                 href={APP_SIGNUP_URL}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
               >
-                Get Keel
+                Get Centerboard
               </Link>
               <Link
                 href="/pricing"

@@ -1,4 +1,4 @@
-/* A drifting cloud of the apps Keel connects to. Each tile is a plain glyph for the kind of app
+/* A drifting cloud of the apps Centerboard connects to. Each tile is a plain glyph for the kind of app
    plus its name: no third-party logos are drawn here. Swap in official brand assets if wanted. */
 
 const g = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -42,7 +42,7 @@ const SIZE = ['w-[4.5rem] h-[4.5rem]', 'w-16 h-16', 'w-[5.25rem] h-[5.25rem]', '
 
 export default function AppCloud() {
   return (
-    <ul className="flex flex-wrap justify-center gap-x-5 gap-y-9 sm:gap-x-8 max-w-4xl mx-auto pt-4 pb-10" aria-label="Apps Keel connects to">
+    <ul className="flex flex-wrap justify-center gap-x-5 gap-y-9 sm:gap-x-8 max-w-4xl mx-auto pt-4 pb-10" aria-label="Apps Centerboard connects to">
       {APPS.map(([name, glyph, tone], i) => (
         <li key={name} className="flex flex-col items-center" style={{ transform: `translateY(${LIFT[i % LIFT.length]}px)` }}>
           <span className="app-float flex flex-col items-center" style={{ animationDelay: `${-(i * 0.7) % 5}s`, animationDuration: `${5 + (i % 4)}s` }}>

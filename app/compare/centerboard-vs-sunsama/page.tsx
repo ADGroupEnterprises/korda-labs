@@ -4,18 +4,18 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Keel vs. Sunsama — Korda Labs',
-  description: 'Sunsama and Keel, feature by feature.',
+  title: 'Centerboard vs. Sunsama — Korda Labs',
+  description: 'Sunsama and Centerboard, feature by feature.',
   openGraph: {
-    title: 'Keel vs. Sunsama',
-    description: 'Sunsama and Keel, feature by feature.',
-    images: ['/og-keel-vs-sunsama.jpg'],
+    title: 'Centerboard vs. Sunsama',
+    description: 'Sunsama and Centerboard, feature by feature.',
+    images: ['/og-centerboard-vs-sunsama.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Keel vs. Sunsama',
-    description: 'Sunsama and Keel, feature by feature.',
-    images: ['/og-keel-vs-sunsama.jpg'],
+    title: 'Centerboard vs. Sunsama',
+    description: 'Sunsama and Centerboard, feature by feature.',
+    images: ['/og-centerboard-vs-sunsama.jpg'],
   },
 }
 
@@ -57,10 +57,10 @@ export default function KeelVsSunsamaPage() {
         <div className="relative max-w-3xl mx-auto">
           <p className="text-accent eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
-            Keel vs. Sunsama
+            Centerboard vs. Sunsama
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Sunsama is excellent at mindful daily planning. Keel plans the day too, adds your goals and fitness data, and has agents that do the work.
+            Sunsama is excellent at mindful daily planning. Centerboard plans the day too, adds your goals and fitness data, and has agents that do the work.
           </p>
         </div>
       </section>
@@ -77,10 +77,10 @@ export default function KeelVsSunsamaPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">Keel</p>
+              <p className="eyebrow text-accent mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
                 Does everything Sunsama does for daily planning — and then connects it to your personal goals,
-                fitness data, habits, and life context. Keel plans against all of it.
+                fitness data, habits, and life context. Centerboard plans against all of it.
               </p>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function KeelVsSunsamaPage() {
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
             <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
             <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Sunsama</div>
-            <div className="eyebrow text-accent text-center">Keel</div>
+            <div className="eyebrow text-accent text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">
@@ -123,7 +123,7 @@ export default function KeelVsSunsamaPage() {
                 href={APP_SIGNUP_URL}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
               >
-                Get Keel
+                Get Centerboard
               </Link>
               <Link
                 href="/pricing"
@@ -137,11 +137,11 @@ export default function KeelVsSunsamaPage() {
           <div className="mt-16 pt-12 border-t border-ink/[0.08] text-center">
             <p className="text-ink text-sm mb-4">Also comparing</p>
             <div className="flex justify-center gap-6">
-              <Link href="/compare/keel-vs-akiflow" className="text-sm text-accent hover:text-accent transition-colors">
-                Keel vs. Akiflow →
+              <Link href="/compare/centerboard-vs-akiflow" className="text-sm text-accent hover:text-accent transition-colors">
+                Centerboard vs. Akiflow →
               </Link>
-              <Link href="/compare/keel-vs-motion" className="text-sm text-accent hover:text-accent transition-colors">
-                Keel vs. Motion →
+              <Link href="/compare/centerboard-vs-motion" className="text-sm text-accent hover:text-accent transition-colors">
+                Centerboard vs. Motion →
               </Link>
               <Link href="/compare" className="text-sm text-ink hover:text-ink transition-colors">
                 All comparisons →

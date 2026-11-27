@@ -1,13 +1,13 @@
 'use client'
 
-/* Keel product renderings for the marketing site.
+/* Centerboard product renderings for the marketing site.
    Drawn from the real app shell (nav rail, command bar, chat with a quiet "Thinking" state,
    canvas where finished surfaces simply appear) in the soft-glass direction.
    Renderings of intent, not screenshots; the data is a fictional account. */
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { KeelMark } from '@/components/marks/Brand'
+import { ProductMark } from '@/components/marks/Brand'
 import { SCREENS } from '@/components/showcase/Screens'
 
 // ─── Timeline hook ────────────────────────────────────────────────────────────
@@ -308,7 +308,7 @@ export const SCENES = [
 export function Thinking() {
   return (
     <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.25 }} className="flex items-center gap-2 pl-0.5">
-      <motion.span animate={{ scale: [1, 1.16, 1] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }} className="inline-flex"><KeelMark size={14} /></motion.span>
+      <motion.span animate={{ scale: [1, 1.16, 1] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }} className="inline-flex"><ProductMark size={14} /></motion.span>
       <span className="thinking-shimmer text-[0.76rem] font-medium">Thinking</span>
     </motion.div>
   )
@@ -318,7 +318,7 @@ export function Thinking() {
 
 const RAIL: (keyof typeof Icon)[] = ['overview', 'planner', 'tasks', 'goals', 'projects', 'journal', 'crew']
 
-/* Chat is opened from the Keel button at the top of the rail, so no rail item is lit for it. */
+/* Chat is opened from the Centerboard button at the top of the rail, so no rail item is lit for it. */
 const GALLERY = [
   { id: 'chat', title: '', ms: 8400 },
   { id: 'overview', title: 'Overview', ms: 4600 },
@@ -346,7 +346,7 @@ function ChatBody({ scene, phase, canvasClass }: { scene: (typeof SCENES)[number
             {phase === 2 && <Thinking key="t" />}
             {phase >= 3 && (
               <motion.div key="a" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="flex gap-2">
-                <span className="mt-0.5 flex-shrink-0"><KeelMark size={16} /></span>
+                <span className="mt-0.5 flex-shrink-0"><ProductMark size={16} /></span>
                 <div>
                   <p className="text-[0.76rem] leading-relaxed text-ink">{scene.reply}</p>
                   <p className={`${label} text-ink-soft mt-1.5 flex items-center gap-1.5`}><Icon.check className="w-2.5 h-2.5 text-accent" /> Logged · 3 actions</p>
@@ -405,7 +405,7 @@ export function KeelWindow({ frozen = false, paused = false, canvasClass = '', f
         </span>
         <span className="mx-auto flex items-center gap-1.5 h-6 px-3 rounded-full bg-ink/[0.05] font-mono text-[0.62rem] text-ink-soft">
           <svg viewBox="0 0 24 24" className="w-2.5 h-2.5"><rect x="5" y="11" width="14" height="9" rx="2" {...ic} /><path d="M8 11V8a4 4 0 018 0v3" {...ic} /></svg>
-          keel.kordalabs.com
+          centerboard.kordalabs.com
         </span>
         <span className="w-12" />
       </div>
@@ -413,7 +413,7 @@ export function KeelWindow({ frozen = false, paused = false, canvasClass = '', f
       <div className="flex">
         {/* Nav rail */}
         <div className="hidden sm:flex flex-col items-center w-12 py-3 gap-1 border-r border-ink/[0.07] bg-white/30">
-          <span className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2 transition-all duration-300 ${screen === 0 ? 'bg-white shadow-[0_0_0_2px_rgba(61,100,174,0.45),0_6px_14px_-6px_rgba(61,100,174,0.6)]' : 'bg-white/90 border border-white shadow-sm'}`}><KeelMark size={18} /></span>
+          <span className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2 transition-all duration-300 ${screen === 0 ? 'bg-white shadow-[0_0_0_2px_rgba(61,100,174,0.45),0_6px_14px_-6px_rgba(61,100,174,0.6)]' : 'bg-white/90 border border-white shadow-sm'}`}><ProductMark size={18} /></span>
           {RAIL.map((n, i) => {
             const G = Icon[n]
             const on = screen === i + 1
@@ -458,7 +458,7 @@ export function KeelWindow({ frozen = false, paused = false, canvasClass = '', f
     <div>
       {framed ? <div style={{ ['--inner-r' as string]: '1.5rem' }} className="rounded-[1.85rem] glass-bezel">{panel}</div> : <div className="rounded-[1.45rem] shadow-[0_0_0_1px_rgba(15,41,66,0.08),0_30px_60px_-30px_rgba(15,41,66,0.35)]">{panel}</div>}
       {/* Which screen is showing */}
-      <div className="mt-4 flex items-center justify-center gap-1.5" role="tablist" aria-label="Keel screens">
+      <div className="mt-4 flex items-center justify-center gap-1.5" role="tablist" aria-label="Centerboard screens">
         {GALLERY.map((x, i) => (
           <button key={x.id} type="button" role="tab" aria-selected={i === screen} aria-label={x.id === 'chat' ? 'Chat' : x.title} title={x.id === 'chat' ? 'Chat' : x.title} onClick={() => go(i)}
             className={`h-1.5 rounded-full transition-all duration-300 ${i === screen ? 'w-6 bg-accent' : 'w-1.5 bg-ink/20 hover:bg-ink/40'}`} />

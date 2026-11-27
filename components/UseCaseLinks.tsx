@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
-/* Three pages that are not in the Explore menu. Every Keel page carries this strip so they stay
+/* Three pages that are not in the Explore menu. Every Centerboard page carries this strip so they stay
    one click away. */
 const links = [
   { label: 'Daily planning', line: 'A briefing at 7. A review at day’s end.', href: '/use-cases/daily-planning' },
-  { label: 'For founders', line: 'Run the company. Keel runs the day.', href: '/use-cases/founders' },
+  { label: 'For founders', line: 'Run the company. Centerboard runs the day.', href: '/use-cases/founders' },
   { label: 'For freelancers', line: 'Clients, deadlines, calendar. One app.', href: '/use-cases/freelancers' },
 ]
 
@@ -12,7 +12,7 @@ export default function UseCaseLinks() {
   return (
     <section className="px-6 pb-24">
       <div className="max-w-5xl mx-auto">
-        <p className="eyebrow text-ink-soft mb-4 text-center">Keel for your day</p>
+        <p className="eyebrow text-ink-soft mb-4 text-center">Centerboard for your day</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="group glass rounded-2xl p-5 transition-colors">

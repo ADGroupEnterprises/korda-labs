@@ -4,8 +4,8 @@ import { Zoe, ZoeBadge } from '@/components/marks/Brand'
 import { APP_SIGNUP_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
-  title: 'Roadmap — Keel by Korda Labs',
-  description: 'What we are building next for Keel: text messaging, home-screen widgets, on-phone models, crew-to-crew, custom themes, and a notebook.',
+  title: 'Roadmap — Centerboard by Korda Labs',
+  description: 'What we are building next for Centerboard: text messaging, home-screen widgets, on-phone models, crew-to-crew, custom themes, and a notebook.',
 }
 
 // ─── Small glass "widget" mocks. Illustrations of intent, not screenshots. ─────
@@ -161,8 +161,8 @@ function NotebookMock() {
 const items = [
   {
     tag: 'Text',
-    title: 'Text Keel.',
-    body: 'Keel over SMS. Send a message, get the work back. No app to open.',
+    title: 'Text Centerboard.',
+    body: 'Centerboard over SMS. Send a message, get the work back. No app to open.',
     mock: <TextMock />,
     wide: true,
   },
@@ -187,7 +187,7 @@ const items = [
   {
     tag: 'Themes',
     title: 'Make it yours.',
-    body: 'Pick the colours, the type and the mood. Keel should look like you.',
+    body: 'Pick the colours, the type and the mood. Centerboard should look like you.',
     mock: <ThemeMock />,
   },
   {
@@ -241,12 +241,12 @@ export default function RoadmapPage() {
         </div>
 
         <div className="max-w-5xl mx-auto mt-14 text-center">
-          <p className="text-ink-soft mb-6">Everything here builds on what Keel does today.</p>
+          <p className="text-ink-soft mb-6">Everything here builds on what Centerboard does today.</p>
           <a
             href={APP_SIGNUP_URL}
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300"
           >
-            Get Keel
+            Get Centerboard
           </a>
         </div>
       </section>

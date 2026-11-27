@@ -4,8 +4,8 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Keel vs. Akiflow — Korda Labs',
-  description: 'Akiflow organizes your work. Keel does it. See how autonomous agents, proactive planning, and real execution separate the two.',
+  title: 'Centerboard vs. Akiflow — Korda Labs',
+  description: 'Akiflow organizes your work. Centerboard does it. See how autonomous agents, proactive planning, and real execution separate the two.',
 }
 
 const rows = [
@@ -50,11 +50,11 @@ export default function KeelVsAkiflowPage() {
         <div className="relative max-w-3xl mx-auto">
           <p className="text-accent eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
-            Keel vs. Akiflow
+            Centerboard vs. Akiflow
           </h1>
-          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your work. Keel does it.</p>
+          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your work. Centerboard does it.</p>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Akiflow is excellent at pulling tasks together and planning your day. Keel plans the day too, then its agents do the work: research, writing, automation, follow-ups.
+            Akiflow is excellent at pulling tasks together and planning your day. Centerboard plans the day too, then its agents do the work: research, writing, automation, follow-ups.
           </p>
         </div>
       </section>
@@ -66,7 +66,7 @@ export default function KeelVsAkiflowPage() {
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
             <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
             <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Akiflow</div>
-            <div className="eyebrow text-accent text-center">Keel</div>
+            <div className="eyebrow text-accent text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">
@@ -96,7 +96,7 @@ export default function KeelVsAkiflowPage() {
                 href={APP_SIGNUP_URL}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
               >
-                Get Keel
+                Get Centerboard
               </Link>
               <Link
                 href="/pricing"
@@ -111,8 +111,8 @@ export default function KeelVsAkiflowPage() {
           <div className="mt-16 pt-12 border-t border-ink/[0.08] text-center">
             <p className="text-ink text-sm mb-4">Also comparing</p>
             <div className="flex justify-center gap-6">
-              <Link href="/compare/keel-vs-motion" className="text-sm text-accent hover:text-accent transition-colors">
-                Keel vs. Motion →
+              <Link href="/compare/centerboard-vs-motion" className="text-sm text-accent hover:text-accent transition-colors">
+                Centerboard vs. Motion →
               </Link>
               <Link href="/compare" className="text-sm text-ink hover:text-ink transition-colors">
                 All comparisons →

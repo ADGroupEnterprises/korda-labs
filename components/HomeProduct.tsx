@@ -1,12 +1,12 @@
 'use client'
 
-/* Home: the first product. One card, one still of the Keel phone, two ways on. The full
-   showcase lives on the Keel page. */
+/* Home: the first product. One card, one still of the Centerboard phone, two ways on. The full
+   showcase lives on the Centerboard page. */
 
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { APP_SIGNUP_URL } from '@/lib/links'
-import { KeelLockup, Zoe } from '@/components/marks/Brand'
+import { ProductLockup, Zoe } from '@/components/marks/Brand'
 
 const AppPhone = dynamic(() => import('@/components/showcase/Phones').then((m) => m.AppPhone), { ssr: false })
 
@@ -17,17 +17,17 @@ export default function HomeProduct() {
         <Zoe pose="peek" decorative className="absolute left-10 sm:left-16 -top-[7.4rem] w-56 h-auto z-0" />
         <div className="relative z-10 rounded-[2rem] bg-gradient-to-br from-accent to-navy text-paper overflow-hidden grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] gap-6">
           <div className="p-8 sm:p-12 flex flex-col justify-center">
-            <KeelLockup className="h-9 w-auto brightness-0 invert mb-6 self-start" />
-            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] mb-4">Your life, in working order.</h2>
+            <ProductLockup className="h-9 w-auto brightness-0 invert mb-6 self-start" />
+            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] mb-4">Simple, private AI.</h2>
             <p className="text-paper/80 text-lg leading-relaxed max-w-lg mb-8">
-              Keel starts with you: your goals, your calendar, your tools. It connects them, plans your days, and does the work in between. Privately, and on your say.
+              One place for your goals, plans and information, and a small crew that works from it. Never sold, never used for training, and nothing runs without your say.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/products/keel" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-paper text-ink hover:bg-sky transition-all duration-300">
-                Meet Keel
+              <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-paper text-ink hover:bg-sky transition-all duration-300">
+                Meet Centerboard
               </Link>
               <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full border border-paper/40 text-paper hover:bg-paper/10 transition-all duration-300">
-                Get Keel
+                Get Centerboard
               </Link>
             </div>
           </div>

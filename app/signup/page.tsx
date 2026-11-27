@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { APP_SIGNUP_URL, APP_SIGNIN_URL } from '@/lib/links'
-import { Zoe, KeelLockup } from '@/components/marks/Brand'
+import { Zoe, ProductLockup } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
-  title: 'Sign up — Keel',
+  title: 'Sign up — Centerboard',
   description:
-    'Create your Keel account. Set a goal, build the plan, and hand off the work.',
+    'Create your Centerboard account. Set a goal, build the plan, and hand off the work.',
 }
 
 const proof = [
@@ -33,10 +33,10 @@ export default function SignupPage() {
             <Zoe pose="salute-right" eager className="w-36 h-auto" />
           </div>
           <div className="flex justify-center mb-6">
-            <KeelLockup className="h-9 w-auto" />
+            <ProductLockup className="h-9 w-auto" />
           </div>
           <h1 className="font-display font-bold text-4xl md:text-hero-sm text-ink mb-6">
-            Set a goal. Keel takes it from there.
+            Set a goal. Centerboard takes it from there.
           </h1>
           <p className="text-lg text-ink mb-10 leading-relaxed">
             Connect your calendar and tools. Set your first goal. Hand off the rest.
@@ -50,7 +50,7 @@ export default function SignupPage() {
               Create your account
             </a>
             <Link
-              href="/products/keel"
+              href="/products/centerboard"
               className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full btn-glass text-ink hover:border-accent/40 transition-colors duration-300"
             >
               See how it works
@@ -75,7 +75,7 @@ export default function SignupPage() {
         </div>
 
         <p className="max-w-3xl mx-auto text-center text-sm text-ink mt-12">
-          Keel is built on Korda Labs&rsquo; control architecture.
+          Centerboard is built on Korda Labs&rsquo; control architecture.
         </p>
       </section>
     </main>

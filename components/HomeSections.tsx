@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { KeelMark } from '@/components/marks/Brand'
+import { ProductMark } from '@/components/marks/Brand'
 
 const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -15,9 +15,9 @@ export function KordaHero() {
       <div className="absolute inset-0 bg-chart [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
       <div className="relative z-10 max-w-5xl mx-auto pt-16 pb-20 sm:pt-24 sm:pb-24 text-center">
         <div style={{ animationDelay: '0.1s' }} className="rise mb-9">
-          <Link href="/products/keel" className="group inline-flex items-center gap-2.5 pl-2.5 pr-4 py-1.5 rounded-full glass text-sm font-semibold text-ink hover:text-accent transition-colors">
-            <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><KeelMark size={16} /></span>
-            Introducing Keel
+          <Link href="/products/centerboard" className="group inline-flex items-center gap-2.5 pl-2.5 pr-4 py-1.5 rounded-full glass text-sm font-semibold text-ink hover:text-accent transition-colors">
+            <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><ProductMark size={16} /></span>
+            Introducing Centerboard
             <span className="text-accent transition-transform group-hover:translate-x-0.5"><Arrow /></span>
           </Link>
         </div>
@@ -29,8 +29,8 @@ export function KordaHero() {
           A new world of AI is arriving fast. Korda Labs builds the products that bring it to you: personal, private, and <span className="text-ink">built around what you do.</span>
         </p>
         <div style={{ animationDelay: '0.5s' }} className="rise flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/products/keel" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300">
-            Meet Keel
+          <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300">
+            Meet Centerboard
           </Link>
           <Link href="/believe" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full btn-glass text-ink hover:text-accent transition-all duration-300">
             What we believe

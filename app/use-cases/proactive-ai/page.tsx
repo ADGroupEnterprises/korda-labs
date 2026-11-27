@@ -5,21 +5,21 @@ import Footer from '@/components/Footer'
 import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
-  title: 'Proactive AI — Keel by Korda Labs',
-  description: "Keel runs your week without being asked. 7 automated triggers fire on schedule — morning briefings, stale task alerts, goal checks, and more.",
+  title: 'Proactive AI — Centerboard by Korda Labs',
+  description: "Centerboard runs your week without being asked. 7 automated triggers fire on schedule — morning briefings, stale task alerts, goal checks, and more.",
 }
 
 const triggers = [
   {
     time: '7:00 am daily',
     name: 'Morning briefing',
-    body: "Before you open your laptop, Keel has reviewed your goals, checked your calendar, weighed your energy data from your health apps, and built a prioritized plan for your day. It's ready when you are.",
+    body: "Before you open your laptop, Centerboard has reviewed your goals, checked your calendar, weighed your energy data from your health apps, and built a prioritized plan for your day. It's ready when you are.",
     replaces: 'The 30-minute morning triage ritual',
   },
   {
     time: 'After 4h inactivity',
     name: 'Stale task alert',
-    body: "A task has been sitting in review for over 4 hours without action. Keel flags it and asks if you want it rescheduled, reassigned to an agent, or deprioritized. ",
+    body: "A task has been sitting in review for over 4 hours without action. Centerboard flags it and asks if you want it rescheduled, reassigned to an agent, or deprioritized. ",
     replaces: 'Manually checking what got stuck',
   },
   {
@@ -31,7 +31,7 @@ const triggers = [
   {
     time: 'End of each day',
     name: 'Daily summary',
-    body: "What got done. What shifted. What moved tomorrow's plan. Keel logs it, synthesizes it, and delivers a short end-of-day summary with tomorrow's priorities already adjusted.",
+    body: "What got done. What shifted. What moved tomorrow's plan. Centerboard logs it, synthesizes it, and delivers a short end-of-day summary with tomorrow's priorities already adjusted.",
     replaces: 'The mental overhead of closing out your day',
   },
   {
@@ -49,7 +49,7 @@ const triggers = [
   {
     time: 'When work dominates',
     name: 'Domain overload warning',
-    body: "Work tasks are taking a disproportionate share of your attention and scheduled time. Keel notices the imbalance, tells you, and suggests space to reintroduce the personal goals that got crowded out.",
+    body: "Work tasks are taking a disproportionate share of your attention and scheduled time. Centerboard notices the imbalance, tells you, and suggests space to reintroduce the personal goals that got crowded out.",
     replaces: "Noticing six months later that you stopped exercising",
   },
 ]
@@ -74,10 +74,10 @@ export default function ProactiveAIPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
-              Get Keel
+              Get Centerboard
             </Link>
-            <Link href="/products/keel" className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full btn-glass text-ink hover:border-accent/40 transition-all duration-300">
-              See all of Keel
+            <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full btn-glass text-ink hover:border-accent/40 transition-all duration-300">
+              See all of Centerboard
             </Link>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function ProactiveAIPage() {
             </h2>
             <p className="text-ink mb-8">Free on web.</p>
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
-              Get Keel
+              Get Centerboard
             </Link>
           </div>
         </div>

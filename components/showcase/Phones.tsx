@@ -1,11 +1,11 @@
 'use client'
 
-/* Two phones for the hero: the Keel mobile app (home of pinned surfaces) and Keel over text
+/* Two phones for the hero: the Centerboard mobile app (home of pinned surfaces) and Centerboard over text
    message (a roadmap concept). Renderings of intent, not screenshots. */
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { KeelMark } from '@/components/marks/Brand'
+import { ProductMark } from '@/components/marks/Brand'
 import { Icon, label, useCycle, usePhase, Avatar, Thinking, SpendBars } from '@/components/showcase/KeelUI'
 import { PIN_ART } from '@/components/showcase/PinArt'
 import { PINS, PinTile, type Pin } from '@/components/showcase/Pins'
@@ -35,7 +35,7 @@ function Phone({ children, className = '', screen = 'bg-paper' }: { children: Re
   )
 }
 
-// ─── Keel mobile app: home, then a conversation, and back ─────────────────────
+// ─── Centerboard mobile app: home, then a conversation, and back ─────────────────────
 
 const APP_CHATS = [
   { title: 'Software spend', ask: 'What did I spend on software last month?', reply: '$412 across nine subscriptions, up $38 from September. Two renew this week.', widget: true, log: 'Logged · 2 accounts read' },
@@ -90,7 +90,7 @@ function AppHome({ pinRow }: { pinRow?: React.ReactNode }) {
 
       <div className="absolute bottom-2.5 inset-x-3 h-12 rounded-full glass flex items-center justify-around px-2 z-10">
         {(['overview', 'planner'] as const).map((n, i) => { const G = Icon[n]; return <G key={n} className={`w-[1.05rem] h-[1.05rem] ${i === 0 ? 'text-accent' : 'text-ink-soft'}`} /> })}
-        <span className="w-9 h-9 -mt-1 rounded-full bg-accent btn-pillow flex items-center justify-center"><KeelMark size={16} className="brightness-0 invert" /></span>
+        <span className="w-9 h-9 -mt-1 rounded-full bg-accent btn-pillow flex items-center justify-center"><ProductMark size={16} className="brightness-0 invert" /></span>
         {(['tasks', 'goals'] as const).map((n) => { const G = Icon[n]; return <G key={n} className="w-[1.05rem] h-[1.05rem] text-ink-soft" /> })}
       </div>
     </>
@@ -121,7 +121,7 @@ function AppChat({ chat, k, frozen }: { chat: (typeof APP_CHATS)[number]; k: num
           {phase === 2 && <Thinking key="t" />}
           {phase >= 3 && (
             <motion.div key="a" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="flex gap-1.5">
-              <span className="mt-0.5 flex-shrink-0"><KeelMark size={14} /></span>
+              <span className="mt-0.5 flex-shrink-0"><ProductMark size={14} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-[0.7rem] leading-relaxed text-ink">{chat.reply}</p>
                 {chat.widget && phase >= 4 && (
@@ -170,11 +170,11 @@ export function AppPhone({ pinRow, frozen = false, paused = false, className }: 
   )
 }
 
-// ─── Keel in Messages ─────────────────────────────────────────────────────────
+// ─── Centerboard in Messages ─────────────────────────────────────────────────────────
 
 type Msg = { me?: boolean; text?: string; pin?: Pin['id'] }
 
-/* Mostly plain text. Keel sends a surface back only when a picture says it better. */
+/* Mostly plain text. Centerboard sends a surface back only when a picture says it better. */
 const THREADS: Msg[][] = [
   [
     { me: true, text: 'Book a table for 4 at Luca on Friday, around 7:30.' },
@@ -202,7 +202,7 @@ const THREADS: Msg[][] = [
   ],
 ]
 
-/** Turn a thread into a timeline: typing dots before each Keel text, then the message. */
+/** Turn a thread into a timeline: typing dots before each Centerboard text, then the message. */
 function timeline(thread: Msg[]) {
   const ev: { at: number; kind: 'dots' | 'show'; i: number }[] = []
   let t = 500
@@ -261,7 +261,7 @@ function LinkCard({ pin }: { pin: Pin }) {
       </div>
       <div className="px-2.5 py-1.5">
         <p className="text-[0.62rem] font-semibold text-black leading-tight truncate">{pin.title} · {pin.sub}</p>
-        <p className="text-[0.55rem] text-[#8E8E93] leading-tight">keel.kordalabs.com</p>
+        <p className="text-[0.55rem] text-[#8E8E93] leading-tight">centerboard.kordalabs.com</p>
       </div>
     </motion.div>
   )
@@ -292,8 +292,8 @@ export function SmsPhone({ frozen = false, paused = false, className }: { frozen
             <svg viewBox="0 0 12 20" className="w-[8px] h-[14px]"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <span className="min-w-[1.05rem] h-[1.05rem] px-1 rounded-full text-white text-[0.55rem] font-medium flex items-center justify-center" style={{ background: IOS_BLUE }}>3</span>
           </span>
-          <span className="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-b from-[#DCEEFF] to-[#A7D7FF]"><KeelMark size={18} /></span>
-          <p className="text-[0.56rem] text-black mt-0.5 flex items-center gap-0.5">Keel <svg viewBox="0 0 8 12" className="w-[4px] h-[6px] text-[#8E8E93]"><path d="M2 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></p>
+          <span className="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-b from-[#DCEEFF] to-[#A7D7FF]"><ProductMark size={18} /></span>
+          <p className="text-[0.56rem] text-black mt-0.5 flex items-center gap-0.5">Centerboard <svg viewBox="0 0 8 12" className="w-[4px] h-[6px] text-[#8E8E93]"><path d="M2 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></p>
           <svg viewBox="0 0 28 18" className="absolute right-3 top-[2.75rem] w-[18px] h-[12px]" style={{ color: IOS_BLUE }} aria-hidden="true">
             <rect x="1" y="1.5" width="17" height="15" rx="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M19.500 7l6-3.500v11l-6-3.500z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
           </svg>

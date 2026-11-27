@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Products — Korda Labs',
-  description: 'One product per problem. Keel is the first.',
+  description: 'One product per problem. Centerboard is the first.',
 }
 
 export default function ProductsPage() {
@@ -28,7 +28,7 @@ export default function ProductsPage() {
       <section className="py-8 px-6 pb-32">
         <div className="max-w-5xl mx-auto">
 
-          {/* Featured: Keel Personal */}
+          {/* Featured: Centerboard Personal */}
           <div className="relative rounded-2xl glass p-8 sm:p-10 mb-5">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
               <div className="flex-1">
@@ -37,7 +37,7 @@ export default function ProductsPage() {
                     Available now
                   </span>
                 </div>
-                <h2 className="text-3xl font-display font-bold text-ink mb-1">Keel</h2>
+                <h2 className="text-3xl font-display font-bold text-ink mb-1">Centerboard</h2>
                 <p className="text-accent text-sm font-medium mb-4">Your life, in working order</p>
                 <p className="text-ink leading-relaxed max-w-xl mb-6">
                   Our first product. Connect your tools, set a goal, hand off the work. Research, drafts, plans and automations come back finished.
@@ -64,10 +64,10 @@ export default function ProductsPage() {
                     href={APP_SIGNUP_URL}
                     className="inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-medium bg-accent text-paper hover:bg-navy transition-all duration-300"
                   >
-                    Get Keel
+                    Get Centerboard
                   </Link>
                   <Link
-                    href="/products/keel"
+                    href="/products/centerboard"
                     className="text-sm text-ink hover:text-ink transition-colors flex items-center gap-1"
                   >
                     Learn more
@@ -89,8 +89,8 @@ export default function ProductsPage() {
             </div>
             <h3 className="text-xl font-display font-bold text-ink mb-2">A notebook you can write in</h3>
             <p className="text-ink text-sm leading-relaxed max-w-xl">
-              Next for Keel: physical notebook hardware that joins the paper planner on your desk
-              with the partner that does the work. What you write on the page and what Keel runs
+              Next for Centerboard: physical notebook hardware that joins the paper planner on your desk
+              with the partner that does the work. What you write on the page and what Centerboard runs
               become one plan.
             </p>
             <Link href="/roadmap" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-accent hover:text-ink transition-colors">

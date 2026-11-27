@@ -52,7 +52,7 @@ export default function ComingSoonClient() {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
-            Keel is close.
+            Centerboard is close.
 
           </h1>
           <p className="text-xl text-ink max-w-lg mx-auto mb-12 leading-relaxed">
@@ -106,8 +106,8 @@ export default function ComingSoonClient() {
           <div className="mt-16 pt-12 border-t border-ink/[0.08]">
             <p className="text-ink text-sm mb-4">Want to learn more?</p>
             <div className="flex flex-wrap justify-center gap-6">
-              <Link href="/products/keel" className="text-sm text-accent hover:text-accent transition-colors">
-                About Keel →
+              <Link href="/products/centerboard" className="text-sm text-accent hover:text-accent transition-colors">
+                About Centerboard →
               </Link>
               <Link href="/use-cases/autonomous-agents" className="text-sm text-accent hover:text-accent transition-colors">
                 Autonomous Agents →

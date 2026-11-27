@@ -1,9 +1,17 @@
-# Zoe -> Keel product rename (brand architecture v2.0)
-/products/zoe /products/keel 301
-/products/zoe/ /products/keel/ 301
-/compare/zoe-vs-akiflow /compare/keel-vs-akiflow 301
-/compare/zoe-vs-akiflow/ /compare/keel-vs-akiflow/ 301
-/compare/zoe-vs-motion /compare/keel-vs-motion 301
-/compare/zoe-vs-motion/ /compare/keel-vs-motion/ 301
-/compare/zoe-vs-sunsama /compare/keel-vs-sunsama 301
-/compare/zoe-vs-sunsama/ /compare/keel-vs-sunsama/ 301
+# Product rename: Zoe -> Keel -> Centerboard
+/products/zoe /products/centerboard 301
+/products/zoe/ /products/centerboard/ 301
+/products/keel /products/centerboard 301
+/products/keel/ /products/centerboard/ 301
+/compare/zoe-vs-akiflow /compare/centerboard-vs-akiflow 301
+/compare/zoe-vs-akiflow/ /compare/centerboard-vs-akiflow/ 301
+/compare/zoe-vs-motion /compare/centerboard-vs-motion 301
+/compare/zoe-vs-motion/ /compare/centerboard-vs-motion/ 301
+/compare/zoe-vs-sunsama /compare/centerboard-vs-sunsama 301
+/compare/zoe-vs-sunsama/ /compare/centerboard-vs-sunsama/ 301
+/compare/keel-vs-akiflow /compare/centerboard-vs-akiflow 301
+/compare/keel-vs-akiflow/ /compare/centerboard-vs-akiflow/ 301
+/compare/keel-vs-motion /compare/centerboard-vs-motion 301
+/compare/keel-vs-motion/ /compare/centerboard-vs-motion/ 301
+/compare/keel-vs-sunsama /compare/centerboard-vs-sunsama 301
+/compare/keel-vs-sunsama/ /compare/centerboard-vs-sunsama/ 301

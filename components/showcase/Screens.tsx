@@ -1,13 +1,13 @@
 'use client'
 
-/* The seven app screens behind the rail, drawn from the real Keel shell and filled with the same
+/* The seven app screens behind the rail, drawn from the real Centerboard shell and filled with the same
    week the chat examples use. Renderings of intent, not screenshots. */
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Icon, label, Avatar } from '@/components/showcase/KeelUI'
 import { PINS, PinTile } from '@/components/showcase/Pins'
-import { KeelMark, CrewMark } from '@/components/marks/Brand'
+import { ProductMark, CrewMark } from '@/components/marks/Brand'
 
 /** Some screens have two views. Show the first, then switch once, the way a person would. */
 function useFlip(ms: number) {
@@ -216,7 +216,7 @@ function Tasks() {
                     <p className="flex items-center gap-1.5 mb-1"><span className="px-2 py-0.5 rounded-full bg-accent text-paper text-[0.54rem] font-semibold">In progress</span><span className="px-2 py-0.5 rounded-full bg-mist text-accent text-[0.54rem]">Writer</span><span className="px-2 py-0.5 rounded-full bg-sand text-copper text-[0.54rem]">High</span></p>
                     <p className="font-display font-bold text-[1.05rem] text-ink leading-tight">Draft investor update</p>
                   </div>
-                  <span className="h-6 px-2.5 rounded-full bg-white border border-ink/10 text-[0.58rem] text-ink flex items-center gap-1 whitespace-nowrap flex-shrink-0"><KeelMark size={10} /> Chat with Zoe</span>
+                  <span className="h-6 px-2.5 rounded-full bg-white border border-ink/10 text-[0.58rem] text-ink flex items-center gap-1 whitespace-nowrap flex-shrink-0"><ProductMark size={10} /> Chat with Zoe</span>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 mb-2.5">
                   {[['Due', 'Fri, Nov 20'], ['Planned', 'Today 9:00–11:00'], ['Duration', '2 h'], ['Also planned', 'Tue 2:00 pm'], ['Project', 'Investor update'], ['List', 'Work'], ['Linked goal', 'Ship v1'], ['Depends on', 'Stripe numbers ✓']].map(([k, v]) => (
@@ -387,7 +387,7 @@ function Projects() {
 
       {/* Chat that knows this project */}
       <div className="hidden md:flex flex-col border-l border-ink/[0.07] p-3">
-        <p className="flex items-center gap-1.5 text-[0.72rem] font-semibold text-ink"><KeelMark size={14} /> Project chat</p>
+        <p className="flex items-center gap-1.5 text-[0.72rem] font-semibold text-ink"><ProductMark size={14} /> Project chat</p>
         <p className="text-[0.56rem] text-ink-soft mb-3">Walnut bookshelf</p>
         <div className="flex-1 flex flex-col justify-end gap-2">
           <p className="ml-auto max-w-[92%] rounded-[12px_12px_4px_12px] border border-accent/20 bg-gradient-to-b from-sky-soft to-mist px-2.5 py-1.5 text-[0.64rem] text-ink">What’s left before Saturday?</p>
@@ -436,7 +436,7 @@ function Journal() {
             </div>
             <p className="flex flex-wrap gap-1.5 mt-[13px] mb-[13px]">{['Half marathon', 'Investor update', 'Reunion dinner'].map((l) => <span key={l} className="px-2 py-0.5 rounded-full bg-white/90 border border-white shadow-sm text-[0.56rem] text-accent">↗ {l}</span>)}</p>
             <div className={`${card} p-2.5 max-w-md`}>
-              <p className={`${label} text-accent mb-1 flex items-center gap-1.5`}><KeelMark size={11} /> End of day</p>
+              <p className={`${label} text-accent mb-1 flex items-center gap-1.5`}><ProductMark size={11} /> End of day</p>
               <p className="text-[0.66rem] leading-relaxed text-ink">4 of 5 done. Walnut order moved to tomorrow. Long run stays Sunday.</p>
             </div>
           </div>
@@ -450,7 +450,7 @@ function Journal() {
 
 function Agents() {
   const core: [string, string, string, React.ReactNode][] = [
-    ['Zoe', 'Orchestrator', 'Routing 3 jobs', <KeelMark key="z" size={18} />],
+    ['Zoe', 'Orchestrator', 'Routing 3 jobs', <ProductMark key="z" size={18} />],
     ['Compass', 'Goals Navigator', 'Watching 3 goals', <CrewMark key="c" agent="compass" size={22} />],
     ['Bob', 'Task Manager', 'Planned today · 6:40 am', <CrewMark key="t" agent="task-manager" size={22} />],
   ]

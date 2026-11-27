@@ -5,8 +5,8 @@ import Footer from '@/components/Footer'
 import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
-  title: 'Autonomous Agents — Keel by Korda Labs',
-  description: "Keel's agents research, write, automate and deliver finished output. Every step policy-gated and logged.",
+  title: 'Autonomous Agents — Centerboard by Korda Labs',
+  description: "Centerboard's agents research, write, automate and deliver finished output. Every step policy-gated and logged.",
 }
 
 const capabilities = [
@@ -31,7 +31,7 @@ const capabilities = [
   {
     tag: 'Persona agents',
     title: 'Specialist agents created as needed',
-    body: 'Researcher. Writer. Analyst. Builder. Designer. Keel creates the right agent and selects the best model for the job — automatically — based on task type and complexity.',
+    body: 'Researcher. Writer. Analyst. Builder. Designer. Centerboard creates the right agent and selects the best model for the job — automatically — based on task type and complexity.',
     detail: 'Agents work under your direction, coordinating with Compass and Bob for goal and schedule context.',
   },
   {
@@ -49,20 +49,20 @@ const workflowExamples = [
       'You set a goal: "Run a marathon in 6 months"',
       'Compass breaks it into weekly milestones',
       'Bob schedules training runs around your calendar',
-      'Keel monitors your progress via Apple Health',
+      'Centerboard monitors your progress via Apple Health',
       'Weekly check-ins notify you of adjustments needed',
-      'You execute the plan — Keel keeps you on track',
+      'You execute the plan — Centerboard keeps you on track',
     ],
   },
   {
     name: 'Founder weekly review',
     steps: [
-      'Every Sunday, Keel reviews your week automatically',
+      'Every Sunday, Centerboard reviews your week automatically',
       'Analyzes completed tasks, goal progress, and time spent',
       'Identifies what got done vs. what shifted',
       'Prepares next week\'s priorities based on your goals',
       'Summary delivered to your phone',
-      'You review and adjust — Keel handles the scheduling',
+      'You review and adjust — Centerboard handles the scheduling',
     ],
   },
   {
@@ -71,9 +71,9 @@ const workflowExamples = [
       'New client project added to Notion',
       'Bob breaks it into deliverables',
       'Schedules work blocks around your other commitments',
-      'Keel tracks deadlines and sends proactive reminders',
+      'Centerboard tracks deadlines and sends proactive reminders',
       'Research agent prepares briefs when needed',
-      'You execute the work — Keel manages the logistics',
+      'You execute the work — Centerboard manages the logistics',
     ],
   },
 ]
@@ -91,11 +91,11 @@ export default function AutonomousAgentsPage() {
             <span className="text-ink">finish the job.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Keel&apos;s agents run multi-turn loops, up to hundreds of tool calls per task. The output lands in your storage. Every step is policy-gated and logged.
+            Centerboard&apos;s agents run multi-turn loops, up to hundreds of tool calls per task. The output lands in your storage. Every step is policy-gated and logged.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
-              Get Keel
+              Get Centerboard
             </Link>
             <Link href="/security" className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full btn-glass text-ink hover:border-accent/40 transition-all duration-300">
               How we keep it safe
@@ -160,7 +160,7 @@ export default function AutonomousAgentsPage() {
 
           <div className="text-center">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
-              Get Keel
+              Get Centerboard
             </Link>
           </div>
         </div>

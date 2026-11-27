@@ -4,8 +4,8 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Keel vs. Motion — Korda Labs',
-  description: 'Motion schedules when you do the work. Keel does the work — autonomously executing research, file ops, automation, and more.',
+  title: 'Centerboard vs. Motion — Korda Labs',
+  description: 'Motion schedules when you do the work. Centerboard does the work — autonomously executing research, file ops, automation, and more.',
 }
 
 const rows = [
@@ -45,10 +45,10 @@ export default function KeelVsMotionPage() {
         <div className="relative max-w-3xl mx-auto">
           <p className="text-accent eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
-            Keel vs. Motion
+            Centerboard vs. Motion
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Motion is excellent at auto-scheduling work tasks. Keel schedules too, and plans against your health data and long-term goals as well as your calendar.
+            Motion is excellent at auto-scheduling work tasks. Centerboard schedules too, and plans against your health data and long-term goals as well as your calendar.
           </p>
         </div>
       </section>
@@ -65,10 +65,10 @@ export default function KeelVsMotionPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">Keel</p>
+              <p className="eyebrow text-accent mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
                 Does everything Motion does for scheduling — and then connects it to your health data,
-                long-term goals, habits, and personal life. Keel plans against all of it.
+                long-term goals, habits, and personal life. Centerboard plans against all of it.
               </p>
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function KeelVsMotionPage() {
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
             <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
             <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Motion</div>
-            <div className="eyebrow text-accent text-center">Keel</div>
+            <div className="eyebrow text-accent text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">
@@ -111,7 +111,7 @@ export default function KeelVsMotionPage() {
                 href={APP_SIGNUP_URL}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
               >
-                Get Keel
+                Get Centerboard
               </Link>
               <Link
                 href="/pricing"
@@ -125,8 +125,8 @@ export default function KeelVsMotionPage() {
           <div className="mt-16 pt-12 border-t border-ink/[0.08] text-center">
             <p className="text-ink text-sm mb-4">Also comparing</p>
             <div className="flex justify-center gap-6">
-              <Link href="/compare/keel-vs-akiflow" className="text-sm text-accent hover:text-accent transition-colors">
-                Keel vs. Akiflow →
+              <Link href="/compare/centerboard-vs-akiflow" className="text-sm text-accent hover:text-accent transition-colors">
+                Centerboard vs. Akiflow →
               </Link>
               <Link href="/compare" className="text-sm text-ink hover:text-ink transition-colors">
                 All comparisons →

@@ -1,6 +1,6 @@
 'use client'
 
-/* Hero showcase: Keel on the web (a gallery of screens), the Keel mobile app, and Keel in Messages.
+/* Hero showcase: Centerboard on the web (a gallery of screens), the Centerboard mobile app, and Centerboard in Messages.
    Everything pauses when the showcase is off screen or the tab is hidden. */
 
 import { useEffect, useRef, useState } from 'react'
@@ -46,7 +46,7 @@ export default function HeroShowcase() {
   const pinRow = PIN_MOTION && !frozen ? <PinCarousel /> : undefined
 
   return (
-    <div ref={root} className={`relative mx-auto max-w-[82rem] ${paused ? 'showcase-paused' : ''}`} aria-label="Keel on the web, the Keel mobile app, and Keel in Messages">
+    <div ref={root} className={`relative mx-auto max-w-[82rem] ${paused ? 'showcase-paused' : ''}`} aria-label="Centerboard on the web, the Centerboard mobile app, and Centerboard in Messages">
       {/* Colour behind the devices, so the glass rims have something to sit on. One painted layer, no blur. */}
       <div className="pointer-events-none absolute -inset-x-16 -inset-y-16 -z-10" aria-hidden="true"
         style={{ maskImage: 'radial-gradient(60% 60% at 50% 50%, #000 55%, transparent 100%)', WebkitMaskImage: 'radial-gradient(60% 60% at 50% 50%, #000 55%, transparent 100%)', backgroundImage: 'radial-gradient(38% 46% at 16% 26%, rgba(167,215,255,0.60), transparent 70%), radial-gradient(34% 40% at 52% 96%, rgba(242,184,174,0.45), transparent 70%), radial-gradient(30% 52% at 90% 30%, rgba(61,100,174,0.30), transparent 70%), radial-gradient(22% 30% at 74% 92%, rgba(224,169,109,0.28), transparent 70%)' }} />
@@ -62,7 +62,7 @@ export default function HeroShowcase() {
         <div className="flex flex-col items-center xl:mb-12">
           <SmsPhone frozen={frozen} paused={paused} />
           <Link href="/roadmap" className="mt-3 inline-flex items-center gap-1.5 font-mono font-semibold text-[0.6rem] uppercase tracking-[0.14em] px-3 py-1.5 rounded-full glass text-ink-soft hover:text-accent transition-colors whitespace-nowrap">
-            Text Keel · on the roadmap
+            Text Centerboard · on the roadmap
           </Link>
         </div>
       </div>

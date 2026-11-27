@@ -2,13 +2,15 @@
 import Hero from '@/components/Hero'
 import AppCloud from '@/components/AppCloud'
 import UseCaseLinks from '@/components/UseCaseLinks'
+import ScrollStory from '@/components/ScrollStory'
+import ScrubText from '@/components/ScrubText'
 import { APP_SIGNUP_URL } from '@/lib/links'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 const KeelWindow = dynamic(() => import('@/components/showcase/KeelUI').then((m) => m.KeelWindow), { ssr: false })
-import { Zoe, ZoeBadge, CrewMark, KeelLockup, KeelMark } from '@/components/marks/Brand'
+import { Zoe, ZoeBadge, CrewMark, ProductLockup, ProductMark } from '@/components/marks/Brand'
 
 // --- Lens component (compact version) ---
 // --- Task Manager Animation ---
@@ -213,7 +215,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'Calendar, health, habits. One view.',
-    description: 'Google Calendar, Apple Health, fitness trackers, nutrition apps. Keel reads them all and plans against the whole picture.',
+    description: 'Google Calendar, Apple Health, fitness trackers, nutrition apps. Centerboard reads them all and plans against the whole picture.',
   },
   {
     accent: 'green' as const,
@@ -224,7 +226,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'Set a goal. Get a plan.',
-    description: "A marathon, a book, a launch. Tell Keel. It breaks the goal into daily steps and puts them on your calendar.",
+    description: "A marathon, a book, a launch. Tell Centerboard. It breaks the goal into daily steps and puts them on your calendar.",
   },
   {
     accent: 'blue' as const,
@@ -247,7 +249,7 @@ const keelFeatures = [
         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
     ),
-    title: 'You decide what Keel knows',
+    title: 'You decide what Centerboard knows',
     description: "Your priorities drive the plan. Your data stays yours. Every integration is opt-in.",
   },
 ]
@@ -306,12 +308,12 @@ const keelSteps = [
   {
     number: '02',
     title: 'Set a goal',
-    description: 'Keel asks what it needs to, then builds the plan.',
+    description: 'Centerboard asks what it needs to, then builds the plan.',
     detail: 'Goals → Plans → Daily tasks',
   },
   {
     number: '03',
-    title: 'Keel picks the model',
+    title: 'Centerboard picks the model',
     description: 'Each task is routed to the model that fits it on cost, speed and capability. Add a new model in one click.',
     detail: 'Smart routing across OpenAI, Anthropic, Gemini, local models',
   },
@@ -323,8 +325,8 @@ const keelSteps = [
   },
   {
     number: '05',
-    title: 'Keel remembers',
-    description: "Keel keeps your preferences and plans around them. You say it once.",
+    title: 'Centerboard remembers',
+    description: "Centerboard keeps your preferences and plans around them. You say it once.",
     detail: 'Preferences, kept',
   },
 ]
@@ -360,7 +362,7 @@ function AdaptiveMemoryAnimation() {
       <div className="flex items-center gap-2 mb-4">
         <div className="w-1.5 h-1.5 rounded-full bg-accent" />
         <span className="text-[10px] font-mono text-accent tracking-widest uppercase">
-          Keel Memory — Learning preferences
+          Centerboard Memory — Learning preferences
         </span>
       </div>
       <div className="space-y-2">
@@ -463,6 +465,20 @@ export default function KeelPage() {
       {/* Hero: headline, buttons and the three-device showcase */}
       <Hero />
 
+      {/* The line the product is held to, inked in as it scrolls past */}
+      <section className="relative px-6 pt-10 pb-24 sm:pb-32">
+        <div className="max-w-5xl mx-auto">
+          <ScrubText
+            accent={5}
+            text="Your life, in working order. One place that holds what you are working toward. A crew that does the work in between. Nothing runs without your say."
+            className="font-display font-bold text-ink text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight"
+          />
+        </div>
+      </section>
+
+      {/* Backbone, crew, channels: pinned, assembled by scrolling */}
+      <ScrollStory />
+
       {/* What it does — Features */}
       <section id="what-it-does" className="relative py-40 px-6 scroll-mt-24">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
@@ -486,7 +502,7 @@ export default function KeelPage() {
             transition={{ duration: 0.7 }}
             className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-ink"
           >
-            Keel plans the work.
+            Centerboard plans the work.
             <br />
             <span className="text-ink">Then does it.</span>
           </motion.p>
@@ -555,7 +571,7 @@ export default function KeelPage() {
                         ? 'ml-auto w-fit max-w-[85%] rounded-[16px_16px_4px_16px] border border-accent/20 bg-gradient-to-b from-sky-soft to-mist px-4 py-2 text-sm text-ink'
                         : 'w-fit max-w-[85%] text-sm text-ink flex items-start gap-2'}
                     >
-                      {!line.me && <KeelMark size={16} className="mt-0.5 flex-shrink-0" />}
+                      {!line.me && <ProductMark size={16} className="mt-0.5 flex-shrink-0" />}
                       {line.text}
                     </motion.p>
                   ))}
@@ -576,12 +592,12 @@ export default function KeelPage() {
                 <span className="text-ink">from anywhere.</span>
               </h2>
               <p className="text-ink leading-relaxed mb-6">
-                Bridge connects Keel to your computer. From your phone, ask for a file, update a document or start a task at home. Private work can stay on your own machine.
+                Bridge connects Centerboard to your computer. From your phone, ask for a file, update a document or start a task at home. Private work can stay on your own machine.
               </p>
               <ul className="space-y-3">
                 {[
                   'Reach your files from anywhere',
-                  'Update documents through Keel',
+                  'Update documents through Centerboard',
                   'Start tasks from your phone',
                   'Encrypted. Only you can open it',
                 ].map((item, i) => (
@@ -634,14 +650,12 @@ export default function KeelPage() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mb-6">
-                Your models.
+                What private
                 <br />
-                Your keys.
-                <br />
-                <span className="text-ink">Your data.</span>
+                <span className="text-accent">means here.</span>
               </h2>
               <p className="text-ink leading-relaxed">
-                Bring your own keys, or a plan you already pay for. Choose the model for each agent. Decide what each app can share. Your data is never used for training and never sold.
+                Your data is never sold and never used for training. Everything is off until you turn it on. You can bring your own models and leave with your work. With Apps, confidential work runs only on your own machine.
               </p>
             </motion.div>
             <motion.div
@@ -651,17 +665,19 @@ export default function KeelPage() {
               className="grid grid-cols-2 gap-3"
             >
               {[
-                { title: 'Bring your own keys', desc: 'Use OpenAI, Anthropic, Gemini, or a model on your own machine.' },
+                { title: 'Never sold', desc: 'Your data is not for sale, to anyone.' },
+                { title: 'Bring your own models', desc: 'Use OpenAI, Anthropic, Gemini, or a model on your own machine.' },
                 { title: 'Use a plan you already have', desc: 'Where a provider allows it, sign in with the plan you already pay for, starting with Claude.' },
                 { title: 'Never used for training', desc: 'Your conversations and data are never used to train a model.' },
                 { title: 'Off until you turn it on', desc: 'Nothing runs on its own until you switch it on.' },
                 { title: 'You set the boundaries', desc: 'Choose the folders, sites and services each agent can touch.' },
                 { title: 'On the record', desc: 'Every action is logged, and you can review it.' },
-                { title: 'Stop any time', desc: 'One tap stops a running agent.' },
-                { title: 'Private work stays home', desc: 'Confidential tasks run only on your own computer, through Bridge.' },
+                { title: 'Leave with your work', desc: 'No lock-in. What you make is yours to take.' },
+                { title: 'Confidential stays home', plan: 'Apps', desc: 'Confidential work runs only on your own computer, through Bridge.' },
               ].map((item, i) => (
                 <div key={i} className="p-4 rounded-xl glass">
                   <div className="font-medium text-ink text-sm mb-1">{item.title}</div>
+                  <div className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-accent mb-1.5">{'plan' in item ? 'Apps plan' : 'Every plan'}</div>
                   <div className="text-ink text-xs leading-relaxed">{item.desc}</div>
                 </div>
               ))}
@@ -693,7 +709,7 @@ export default function KeelPage() {
             href={APP_SIGNUP_URL}
             className="inline-flex items-center justify-center px-10 py-4 text-lg font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
           >
-            Get Keel
+            Get Centerboard
           </Link>
         </div>
       </section>

@@ -1,0 +1,129 @@
+'use client'
+import { useRef } from 'react'
+import { useScrub, smooth } from '@/lib/useScrub'
+import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
+
+/* How Centerboard is built, told by scrolling: the section pins, and the picture assembles in
+   three beats (backbone, crew, channels) as the page moves. Progress is written to CSS variables
+   once per frame; every moving part reads them, so there is no re-render while scrolling. */
+
+const STEPS = [
+  { title: 'One backbone.', body: 'Your goals, plans and information live in one account. Everything is off until you turn it on.' },
+  { title: 'A small crew.', body: 'Zoe, Compass and Bob each have one job. Specialists join when the work calls for it.' },
+  { title: 'Wherever you are.', body: 'On the web today. On your desktop and phone with Apps. Text is on the way.' },
+]
+
+const HOLDS = ['Goals', 'Plans', 'Calendar', 'Memory', 'Permissions']
+
+const CREW = [
+  { name: 'Zoe', role: 'Orchestrator', x: 50, y: 17, mark: <ZoeBadge size={34} /> },
+  { name: 'Compass', role: 'Goals', x: 17, y: 56, mark: <CrewMark agent="compass" size={34} /> },
+  { name: 'Bob', role: 'Tasks', x: 83, y: 56, mark: <CrewMark agent="task-manager" size={34} /> },
+]
+
+const glyph = {
+  web: <><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18" /></>,
+  desktop: <><rect x="4" y="5" width="16" height="10.5" rx="1.8" /><path d="M2.5 19h19" /></>,
+  phone: <><rect x="7.5" y="3" width="9" height="18" rx="2.4" /><path d="M11 18h2" /></>,
+  text: <path d="M4.5 6.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5h-5l-4 3.5v-3.5h-1a2.5 2.5 0 0 1-2.5-2.5z" />,
+}
+
+const CHANNELS: { name: string; note: string; x: number; y: number; icon: keyof typeof glyph; soon?: boolean }[] = [
+  { name: 'Web', note: 'Free', x: 13, y: 13, icon: 'web' },
+  { name: 'Desktop', note: 'Apps', x: 87, y: 13, icon: 'desktop' },
+  { name: 'Phone', note: 'Apps', x: 22, y: 91, icon: 'phone' },
+  { name: 'Text', note: 'On the roadmap', x: 78, y: 91, icon: 'text', soon: true },
+]
+
+// A part's own 0..1, staggered by its index within its beat.
+const part = (beat: string, i: number) => `clamp(0, calc(var(${beat}) * 2.4 - ${i * 0.22}), 1)`
+
+export default function ScrollStory() {
+  const ref = useRef<HTMLElement>(null)
+  useScrub(ref, (rect, vh, still) => {
+    const el = ref.current!
+    const raw = still ? 1 : -rect.top / Math.max(1, rect.height - vh)
+    const set = (k: string, v: number) => el.style.setProperty(k, v.toFixed(3))
+    set('--s1', smooth((raw + 0.22) / 0.3))
+    set('--s2', smooth((raw - 0.26) / 0.26))
+    set('--s3', smooth((raw - 0.6) / 0.28))
+    const to2 = smooth((raw - 0.24) / 0.08), to3 = smooth((raw - 0.58) / 0.08)
+    set('--a1', still ? 1 : 1 - to2)
+    set('--a2', still ? 1 : to2 * (1 - to3))
+    set('--a3', still ? 1 : to3)
+    set('--bar', Math.min(1, Math.max(0, raw)))
+  })
+
+  return (
+    <section ref={ref} id="how-it-is-built" className="story relative px-6" style={{ ['--s1' as string]: 0, ['--s2' as string]: 0, ['--s3' as string]: 0, ['--a1' as string]: 1, ['--a2' as string]: 0, ['--a3' as string]: 0, ['--bar' as string]: 0 }}>
+      <div className="story-pin max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] gap-6 lg:gap-16 items-center">
+        {/* The three beats */}
+        <div className="relative lg:pl-7">
+          <span className="hidden lg:block absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-ink/10 overflow-hidden" aria-hidden="true">
+            <span className="block w-full h-full bg-accent origin-top" style={{ transform: 'scaleY(var(--bar))' }} />
+          </span>
+          <ol className="story-steps">
+            {STEPS.map((s, i) => (
+              <li key={s.title} style={{ ['--a' as string]: `var(--a${i + 1})` }} className="story-step lg:py-5">
+                <h2 className="font-display font-bold text-ink text-4xl sm:text-5xl lg:text-6xl leading-[1.04] mb-3">{s.title}</h2>
+                <p className="text-ink-soft text-lg sm:text-xl leading-relaxed max-w-md">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* The picture */}
+        <div className="relative w-full max-w-[21rem] sm:max-w-[30rem] lg:max-w-none mx-auto aspect-square" aria-hidden="true">
+          <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full overflow-visible" fill="none">
+            {CREW.map((c, i) => (
+              <line key={c.name} x1="50" y1="50" x2={c.x} y2={c.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.45" strokeWidth="0.45" strokeDasharray="1" style={{ strokeDashoffset: `calc(1 - ${part('--s2', i)})` }} />
+            ))}
+            {CHANNELS.map((c, i) => (
+              <line key={c.name} x1="50" y1="50" x2={c.x} y2={c.y} pathLength={1} stroke="#27405A" strokeOpacity="0.22" strokeWidth="0.4" strokeDasharray={c.soon ? '0.03 0.03' : '1'} style={c.soon ? { opacity: part('--s3', i) } : { strokeDashoffset: `calc(1 - ${part('--s3', i)})` }} />
+            ))}
+            <circle cx="50" cy="50" r="36" stroke="#3D64AE" strokeOpacity="0.14" strokeWidth="0.3" strokeDasharray="0.6 1.4" style={{ opacity: 'var(--s2)', transformOrigin: '50px 50px', transform: 'rotate(calc(var(--bar) * 80deg))' }} />
+          </svg>
+
+          {/* Backbone */}
+          <div className="absolute left-1/2 top-1/2 w-[46%]" style={{ opacity: 'var(--s1)', transform: 'translate(-50%, -50%) scale(calc(0.82 + 0.18 * var(--s1)))' }}>
+            <div className="rounded-[1.6rem] glass p-3 sm:p-4 shadow-[0_24px_60px_-28px_rgba(15,41,66,0.45)]">
+              <div className="flex items-center gap-2 mb-2.5">
+                <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm"><ProductMark size={18} /></span>
+                <span className="font-display font-bold text-ink text-sm sm:text-base">Centerboard</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {HOLDS.map((h, i) => (
+                  <span key={h} className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/80 border border-ink/[0.07] text-[0.62rem] sm:text-xs font-medium text-ink" style={{ opacity: part('--s1', i + 1), transform: `translateY(calc((1 - ${part('--s1', i + 1)}) * 8px))` }}>{h}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Crew */}
+          {CREW.map((c, i) => (
+            <div key={c.name} className="absolute" style={{ left: `${c.x}%`, top: `${c.y}%`, opacity: part('--s2', i), transform: `translate(-50%, -50%) scale(calc(0.5 + 0.5 * ${part('--s2', i)}))` }}>
+              <div className="flex flex-col items-center gap-1">
+                <span className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white border border-white shadow-[0_12px_30px_-14px_rgba(15,41,66,0.5)] flex items-center justify-center">{c.mark}</span>
+                <span className="text-[0.66rem] sm:text-xs font-semibold text-ink leading-none">{c.name}</span>
+                <span className="font-mono text-[0.5rem] sm:text-[0.56rem] uppercase tracking-[0.14em] text-ink-soft leading-none">{c.role}</span>
+              </div>
+            </div>
+          ))}
+
+          {/* Channels */}
+          {CHANNELS.map((c, i) => (
+            <div key={c.name} className="absolute" style={{ left: `${c.x}%`, top: `${c.y}%`, opacity: part('--s3', i), transform: `translate(calc(-50% + (1 - ${part('--s3', i)}) * ${(c.x - 50) * 0.9}px), calc(-50% + (1 - ${part('--s3', i)}) * ${(c.y - 50) * 0.9}px))` }}>
+              <div className={`flex items-center gap-2 rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 ${c.soon ? 'border border-dashed border-ink/25 bg-paper/70' : 'glass'}`}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D64AE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">{glyph[c.icon]}</svg>
+                <span className="leading-tight">
+                  <span className="block text-xs sm:text-sm font-semibold text-ink">{c.name}</span>
+                  <span className="block font-mono text-[0.5rem] sm:text-[0.56rem] uppercase tracking-[0.12em] text-ink-soft whitespace-nowrap">{c.note}</span>
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
