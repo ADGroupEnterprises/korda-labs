@@ -104,7 +104,7 @@ const agents = [
         <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
       </svg>
     ),
-    description: 'Zoe runs the crew. She listens to what you need, understands your full context, and coordinates Compass and Bob on your behalf. She synthesizes signals from your goals, health, and schedule into clear direction — surfacing what matters before you have to ask.',
+    description: 'Zoe runs the crew. She takes what you ask and hands the work to Compass, Bob and the specialists.',
     skills: ['Natural language understanding', 'Cross-agent coordination', 'Contextual memory', 'Proactive recommendations'],
   },
   {
@@ -116,7 +116,7 @@ const agents = [
         <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
       </svg>
     ),
-    description: "Compass is your ambition made operational. It holds your long-term goals — broken into milestones and measurable outcomes — and keeps them visible when daily chaos tries to crowd them out. When you drift, Compass notices. When you're ahead, it tells you.",
+    description: "Compass holds your long-term goals and keeps them in view when the day gets loud.",
     skills: ['Goal hierarchy & milestones', 'Progress tracking', 'Personal & fitness integrations', 'Calendar-aware planning'],
   },
   {
@@ -128,7 +128,7 @@ const agents = [
         <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
       </svg>
     ),
-    description: "Bob takes what Compass knows and turns it into what you do today. It plans your schedule, queues tasks by priority and energy level, and adapts in real time as things shift. Not a to-do list — a living, breathing plan that moves with you.",
+    description: "Bob turns your goals into today's plan, and moves it as things shift.",
     skills: ['Schedule optimization', 'Priority & energy-aware queuing', 'Deadline management', 'Notion, Todoist & Calendar sync'],
   },
 ]
@@ -214,7 +214,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'Calendar, health, habits. One view.',
-    description: 'Google Calendar, Apple Health, fitness trackers, nutrition apps. Centerboard reads them all and plans against the whole picture.',
+    description: 'Calendar, health, fitness and more. Your crew plans against the whole picture.',
   },
   {
     accent: 'green' as const,
@@ -225,7 +225,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'Set a goal. Get a plan.',
-    description: "A marathon, a book, a launch. Tell Centerboard. It breaks the goal into daily steps and puts them on your calendar.",
+    description: "A marathon, a book, a launch. Say it once. Compass breaks it into steps and Bob puts them on your calendar.",
   },
   {
     accent: 'blue' as const,
@@ -238,7 +238,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'A crew, on call',
-    description: "Scheduling, research, reminders, planning. Each goes to the agent built for it. All of them report to you.",
+    description: "Each job goes to the agent built for it. All of them report to you.",
   },
   {
     accent: 'green' as const,
@@ -307,12 +307,12 @@ const keelSteps = [
   {
     number: '02',
     title: 'Set a goal',
-    description: 'Centerboard asks what it needs to, then builds the plan.',
+    description: 'Zoe asks what she needs to, then the crew builds the plan.',
     detail: 'Goals → Plans → Daily tasks',
   },
   {
     number: '03',
-    title: 'Centerboard picks the model',
+    title: 'The right model for each job',
     description: 'Each task is routed to the model that fits it on cost, speed and capability. Add a new model in one click.',
     detail: 'Smart routing across OpenAI, Anthropic, Gemini, local models',
   },
@@ -325,7 +325,7 @@ const keelSteps = [
   {
     number: '05',
     title: 'Centerboard remembers',
-    description: "Centerboard keeps your preferences and plans around them. You say it once.",
+    description: "Your preferences are kept in one place, and the crew plans around them.",
     detail: 'Preferences, kept',
   },
 ]
@@ -361,7 +361,7 @@ function AdaptiveMemoryAnimation() {
       <div className="flex items-center gap-2 mb-4">
         <div className="w-1.5 h-1.5 rounded-full bg-accent" />
         <span className="text-[10px] font-mono text-accent tracking-widest uppercase">
-          Centerboard Memory — Learning preferences
+          Memory — Learning preferences
         </span>
       </div>
       <div className="space-y-2">
@@ -490,7 +490,7 @@ export default function KeelPage() {
             transition={{ duration: 0.7 }}
             className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-ink"
           >
-            Centerboard plans the work.
+            Your crew plans the work.
             <br />
             <span className="text-ink">Then does it.</span>
           </motion.p>
@@ -509,7 +509,7 @@ export default function KeelPage() {
               <span className="text-ink">One crew.</span>
             </h2>
             <p className="text-ink mt-4 max-w-2xl mx-auto">
-              Zoe runs the crew. Compass holds your goals. Bob owns your day. They share one context.
+              Zoe runs the crew. Compass holds your goals. Bob owns your day.
             </p>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -520,7 +520,7 @@ export default function KeelPage() {
           {/* Connection callout */}
           <div className="mt-8 p-5 rounded-xl glass text-center">
             <p className="text-ink text-sm">
-              All three read from the same connected tools: health, calendar, productivity. One picture, three jobs.
+              All three work from the same place. One picture, three jobs.
             </p>
           </div>
         </div>
@@ -585,7 +585,7 @@ export default function KeelPage() {
               <ul className="space-y-3">
                 {[
                   'Reach your files from anywhere',
-                  'Update documents through Centerboard',
+                  'Update documents from anywhere',
                   'Start tasks from your phone',
                   'Encrypted. Only you can open it',
                 ].map((item, i) => (

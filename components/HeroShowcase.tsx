@@ -62,7 +62,7 @@ export default function HeroShowcase() {
         <div className="flex flex-col items-center xl:mb-12">
           <SmsPhone frozen={frozen} paused={paused} />
           <Link href="/roadmap" className="mt-3 inline-flex items-center gap-1.5 font-mono font-semibold text-[0.6rem] uppercase tracking-[0.14em] px-3 py-1.5 rounded-full glass text-ink-soft hover:text-accent transition-colors whitespace-nowrap">
-            Text Centerboard · on the roadmap
+            Centerboard Text · on the roadmap
           </Link>
         </div>
       </div>

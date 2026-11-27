@@ -19,14 +19,14 @@ const posts = [
   {
     slug: 'why-time-blocking-isnt-enough',
     title: 'Why scheduling your work isn\'t the same as doing your work',
-    excerpt: 'Motion blocks time. Akiflow consolidates tasks. The research, the brief and the follow-ups are still yours. Centerboard takes those.',
+    excerpt: "Motion blocks time. Akiflow gathers tasks. The research, the brief and the follow-ups are still yours, unless a crew takes them.",
     date: 'Coming soon',
     tag: 'Productivity',
   },
   {
     slug: 'proactive-ai-what-7am-briefings-actually-look-like',
     title: 'Proactive AI: what a 7am briefing looks like',
-    excerpt: 'Centerboard\'s proactive engine runs 7 types of automated triggers — morning briefings, stale task alerts, goal momentum checks, and more. No app, no prompt. Here\'s how each one works.',
+    excerpt: "Morning briefings, stale task alerts, goal checks and more. No app, no prompt. Here's how each one works.",
     date: 'Coming soon',
     tag: 'AI',
   },
@@ -40,7 +40,7 @@ const posts = [
   {
     slug: 'akiflow-motion-notion-why-professionals-still-feel-scattered',
     title: 'Akiflow, Motion, Notion — why organizing work isn\'t the same as finishing it',
-    excerpt: 'Three tools, each excellent at what they do. None of them execute anything. The gap between a good plan and actual output is where Centerboard lives.',
+    excerpt: "Three tools, each excellent at what they do. None of them do the work. That gap is where a crew comes in.",
     date: 'Coming soon',
     tag: 'Comparison',
   },

@@ -12,27 +12,27 @@ const comparisons = [
   {
     opponent: 'Akiflow',
     href: '/compare/centerboard-vs-akiflow',
-    description: 'Akiflow consolidates your tasks. Centerboard plans, schedules, and executes them — automatically.',
+    description: "Akiflow gathers your tasks. On Centerboard, a crew plans, schedules and does them.",
     angle: 'Same problem. Completely different approach.',
   },
   {
     opponent: 'Motion',
     href: '/compare/centerboard-vs-motion',
-    description: 'Motion auto-schedules your work calendar. Centerboard connects your personal goals, fitness, and life into the same layer.',
+    description: "Motion schedules your work calendar. Centerboard holds your goals, health and life in the same place.",
     angle: 'AI scheduling that goes beyond your calendar.',
   },
   {
     opponent: 'Sunsama',
     href: '/compare/centerboard-vs-sunsama',
-    description: 'Sunsama guides mindful daily planning. Centerboard adds autonomous agents, personal goals, and fitness tracking to the mix.',
+    description: "Sunsama guides daily planning. Centerboard adds a crew of agents and your personal goals.",
     angle: 'Daily planning that connects to your whole life.',
   },
 ]
 
 const useCases = [
-  { label: 'For founders', href: '/use-cases/founders', description: 'Run the company. Centerboard runs the day.' },
+  { label: 'For founders', href: '/use-cases/founders', description: "Run the company. Your crew runs the day." },
   { label: 'For freelancers', href: '/use-cases/freelancers', description: 'Clients, deadlines, calendar. One app.' },
-  { label: 'Daily planning', href: '/use-cases/daily-planning', description: 'Your AI morning briefing. Your AI end-of-day review.' },
+  { label: 'Daily planning', href: '/use-cases/daily-planning', description: "A briefing in the morning. A review at day's end." },
 ]
 
 export default function ComparePage() {

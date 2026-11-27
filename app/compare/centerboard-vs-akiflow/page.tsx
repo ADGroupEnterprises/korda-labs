@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Centerboard vs. Akiflow — Korda Labs',
-  description: 'Akiflow organizes your work. Centerboard does it. See how autonomous agents, proactive planning, and real execution separate the two.',
+  description: 'Akiflow organizes your work. On Centerboard, a crew does it. Feature by feature.',
 }
 
 const rows = [
@@ -52,9 +52,9 @@ export default function KeelVsAkiflowPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Centerboard vs. Akiflow
           </h1>
-          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your work. Centerboard does it.</p>
+          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your work. On Centerboard, a crew does it.</p>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Akiflow is excellent at pulling tasks together and planning your day. Centerboard plans the day too, then its agents do the work: research, writing, automation, follow-ups.
+            Akiflow is excellent at pulling tasks together. On Centerboard, a crew plans the day too, then does the work.
           </p>
         </div>
       </section>

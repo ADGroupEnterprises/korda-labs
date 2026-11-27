@@ -11,18 +11,18 @@ export const metadata: Metadata = {
 }
 
 const principles = [
-  { tag: 'Permission', title: 'Off until you turn it on', body: 'Centerboard can read files, search the web, use a browser and run tasks on your computer. Each one stays off until you switch it on. By default Centerboard asks, and you approve.' },
-  { tag: 'Boundaries', title: 'You set the boundaries', body: 'Choose the folders, websites and services Centerboard can touch. It stays inside them.' },
-  { tag: 'Limits', title: 'Daily limits', body: 'Set how many actions of each kind Centerboard may take in a day. Near the limit, it stops and asks.' },
-  { tag: 'Record', title: 'Everything is on the record', body: 'Every action is logged with the time, the result and what it cost, whether it ran or was blocked. The log cannot be edited, and it is kept for at least 30 days.' },
-  { tag: 'Stop', title: 'Stop any time', body: 'One tap stops a running agent. Centerboard tells you what it finished first. Finished work is not undone automatically.' },
+  { tag: 'Permission', title: 'Off until you turn it on', body: "Agents can read files, search the web, use a browser and run tasks on your computer. Each one stays off until you switch it on." },
+  { tag: 'Boundaries', title: 'You set the boundaries', body: "Choose the folders, websites and services your agents can touch. They stay inside them." },
+  { tag: 'Limits', title: 'Daily limits', body: "Set how many actions of each kind agents may take in a day. Near the limit, they stop and ask." },
+  { tag: 'Record', title: 'Everything is on the record', body: "Every action is logged with the time, the result and the cost, whether it ran or was blocked. The log cannot be edited, and is kept at least 30 days." },
+  { tag: 'Stop', title: 'Stop any time', body: "One tap stops a running agent. You see what it finished first." },
   { tag: 'Encryption', title: 'Your keys are locked up', body: 'The keys and sign-ins you connect are stored encrypted, never as plain text.' },
   { tag: 'Confidential', title: 'Private work stays home', body: 'Mark a task confidential and it runs only on a model on your own computer, through Bridge. It never goes to a cloud model.' },
   { tag: 'Models', title: 'Your models', body: 'Bring your own keys for OpenAI, Anthropic, Gemini or a model on your own machine. You pay the provider directly.' },
   { tag: 'Sign-in', title: 'Signed in safely on every device', body: 'On the web, on desktop and on your phone, your sign-in is kept in the secure storage that device provides.' },
   { tag: 'Web', title: 'Careful on the web', body: 'Web pages are cleaned before an agent reads them, so a page cannot slip in instructions or code.' },
   { tag: 'Files', title: 'Careful with files', body: 'Where a file will be saved is fixed when you approve the task. It cannot be changed afterwards.' },
-  { tag: 'Non-negotiable', title: 'The rules live in the software', body: 'Centerboard never asks an AI model whether something is safe. The checks are built in, and a model cannot talk its way past them.' },
+  { tag: 'Non-negotiable', title: 'The rules live in the software', body: "An AI model never decides what is safe. The checks are built in, and a model cannot talk its way past them." },
 ]
 
 export default function SecurityPage() {
@@ -34,12 +34,12 @@ export default function SecurityPage() {
           <Zoe pose="walk-left" eager className="hidden md:block absolute right-0 bottom-0 w-32 lg:w-40 h-auto" />
           <p className="text-accent eyebrow mb-4">Security & trust</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
-            Centerboard acts in the world.
+            Your crew acts in the world.
             <br />
             <span className="text-ink">Only on your say.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Centerboard can read files, search the web, use a browser and run tasks on your computer. Every one of those is off until you turn it on. This page explains how.
+            Agents can read files, search the web, use a browser and run tasks on your computer. Each one is off until you turn it on.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function SecurityPage() {
             <ul className="space-y-3">
               {[
                 'An AI model never decides what is safe. The software does.',
-                'If something breaks, Centerboard stops. It never carries on unchecked.',
+                'If something breaks, everything stops. Nothing carries on unchecked.',
                 'Each key is used for one job only.',
                 'Your sign-in is never put in a web address.',
               ].map((rule, i) => (

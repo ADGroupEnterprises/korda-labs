@@ -6,21 +6,21 @@ import { Zoe, ProductLockup } from '@/components/marks/Brand'
 export const metadata: Metadata = {
   title: 'Sign up — Centerboard',
   description:
-    'Create your Centerboard account. Set a goal, build the plan, and hand off the work.',
+    'Create your Centerboard account. Free on web.',
 }
 
 const proof = [
   {
-    title: 'Default-deny execution',
-    detail: 'Every autonomous capability is off until you enable it.',
+    title: "Off until you turn it on",
+    detail: "Nothing runs on its own until you switch it on.",
   },
   {
-    title: 'Immutable audit log',
-    detail: 'Every action recorded — timestamp, result, cost.',
+    title: "On the record",
+    detail: "Every action is logged.",
   },
   {
-    title: 'Bring your own API keys',
-    detail: 'Your model credentials stay yours. Korda Labs never holds them.',
+    title: "Bring your own models",
+    detail: "Your keys stay yours.",
   },
 ]
 
@@ -75,7 +75,7 @@ export default function SignupPage() {
         </div>
 
         <p className="max-w-3xl mx-auto text-center text-sm text-ink mt-12">
-          Centerboard is built on Korda Labs&rsquo; control architecture.
+          Centerboard by Korda Labs.
         </p>
       </section>
     </main>

@@ -6,50 +6,50 @@ import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
   title: 'Proactive AI — Centerboard by Korda Labs',
-  description: "Centerboard runs your week without being asked. 7 automated triggers fire on schedule — morning briefings, stale task alerts, goal checks, and more.",
+  description: "Your crew works before you ask: morning briefings, stale task alerts, goal checks and more.",
 }
 
 const triggers = [
   {
     time: '7:00 am daily',
     name: 'Morning briefing',
-    body: "Before you open your laptop, Centerboard has reviewed your goals, checked your calendar, weighed your energy data from your health apps, and built a prioritized plan for your day. It's ready when you are.",
+    body: "Before you open your laptop, your crew has checked your goals, calendar and energy, and built the day's plan.",
     replaces: 'The 30-minute morning triage ritual',
   },
   {
     time: 'After 4h inactivity',
     name: 'Stale task alert',
-    body: "A task has been sitting in review for over 4 hours without action. Centerboard flags it and asks if you want it rescheduled, reassigned to an agent, or deprioritized. ",
+    body: "A task has sat for over 4 hours. Your crew flags it and asks: reschedule, hand to an agent, or drop it?",
     replaces: 'Manually checking what got stuck',
   },
   {
     time: 'When activity drops off',
     name: 'Goal momentum check',
-    body: "Compass monitors activity across all your goals. When a goal goes quiet — no tasks completed, no progress logged — it surfaces the gap and suggests a concrete next action before it becomes a miss.",
+    body: "When a goal goes quiet, Compass shows the gap and suggests a next step.",
     replaces: 'Quarterly regret about goals you forgot',
   },
   {
     time: 'End of each day',
     name: 'Daily summary',
-    body: "What got done. What shifted. What moved tomorrow's plan. Centerboard logs it, synthesizes it, and delivers a short end-of-day summary with tomorrow's priorities already adjusted.",
+    body: "What got done, what shifted, and tomorrow's priorities, in a short end-of-day summary.",
     replaces: 'The mental overhead of closing out your day',
   },
   {
     time: 'Every Sunday',
     name: 'Weekly retrospective',
-    body: "A full-week review: tasks completed, goals progressed, time distribution across work vs. life, and next week's priorities — pre-loaded and ready to review. No journaling required.",
+    body: "Tasks done, goals moved, where the time went, and next week's priorities.",
     replaces: "Sunday anxiety about the week ahead",
   },
   {
     time: 'When progress falls below 30%',
     name: 'Goal gap alert',
-    body: "A goal category is tracking significantly below where it should be. Compass flags it, shows you the trend, and suggests an action — whether that's adjusting the goal or accelerating the work.",
+    body: "A goal is falling behind. Compass shows the trend and suggests a fix.",
     replaces: "Discovering goal gaps too late to fix them",
   },
   {
     time: 'When work dominates',
     name: 'Domain overload warning',
-    body: "Work tasks are taking a disproportionate share of your attention and scheduled time. Centerboard notices the imbalance, tells you, and suggests space to reintroduce the personal goals that got crowded out.",
+    body: "Work is crowding out everything else. Your crew tells you and suggests room for the personal goals that slipped.",
     replaces: "Noticing six months later that you stopped exercising",
   },
 ]

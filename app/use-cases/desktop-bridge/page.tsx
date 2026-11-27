@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 const features = [
-  { title: 'Local file access', body: 'Read, write, and organize files on your home machine — even when you\'re away. Agents access exactly the directories you approve, nothing more.' },
+  { title: 'Local file access', body: "Read and organize files on your home computer, even when you're away. Only the folders you approve." },
   { title: 'Run things at home', body: 'Start a script, an export or an app on your computer from wherever you are.' },
   { title: 'iCloud & local storage', body: 'Save to iCloud Drive and folders on your computer. No extra sign-in needed.' },
   { title: 'Encrypted', body: 'Everything Bridge sends is encrypted, and only you hold the keys. Our servers never see what is in your files.' },
@@ -31,7 +31,7 @@ export default function DesktopBridgePage() {
             <span className="text-ink">from anywhere.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Bridge runs on your home computer. From your phone or the office, Centerboard can open your files, tidy folders and start tasks there.
+            Bridge connects your home computer to Centerboard. From your phone or the office, your crew can open your files, tidy folders and start tasks there.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
@@ -86,7 +86,7 @@ export default function DesktopBridgePage() {
             <div className="space-y-3">
               {[
                 { label: 'You\'re at the office', detail: 'Phone in hand. Home machine sitting at your desk.' },
-                { label: 'Ask Centerboard: "Run my weekly export script"', detail: 'Typed or spoken, from your phone.' },
+                { label: "Ask Zoe: \"Run my weekly export\"", detail: 'Typed or spoken, from your phone.' },
                 { label: 'Bridge receives the task', detail: 'Sent to your computer right away.' },
                 { label: 'It runs in the folder you approved', detail: 'The result is saved and logged.' },
                 { label: 'Results delivered to your phone', detail: 'CSV exported, notification sent, task marked complete.' },

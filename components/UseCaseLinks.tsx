@@ -4,7 +4,7 @@ import Link from 'next/link'
    one click away. */
 const links = [
   { label: 'Daily planning', line: 'A briefing at 7. A review at day’s end.', href: '/use-cases/daily-planning' },
-  { label: 'For founders', line: 'Run the company. Centerboard runs the day.', href: '/use-cases/founders' },
+  { label: 'For founders', line: 'Run the company. Your crew runs the day.', href: '/use-cases/founders' },
   { label: 'For freelancers', line: 'Clients, deadlines, calendar. One app.', href: '/use-cases/freelancers' },
 ]
 

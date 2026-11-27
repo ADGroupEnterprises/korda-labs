@@ -89,9 +89,8 @@ export default function ProductsPage() {
             </div>
             <h3 className="text-xl font-display font-bold text-ink mb-2">A notebook you can write in</h3>
             <p className="text-ink text-sm leading-relaxed max-w-xl">
-              Next for Centerboard: physical notebook hardware that joins the paper planner on your desk
-              with the partner that does the work. What you write on the page and what Centerboard runs
-              become one plan.
+              Next for Centerboard: a paper notebook that joins the plan on your desk with the crew that
+              does the work.
             </p>
             <Link href="/roadmap" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-accent hover:text-ink transition-colors">
               See the roadmap <span aria-hidden="true">→</span>

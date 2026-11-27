@@ -5,20 +5,20 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Centerboard for Founders — Korda Labs',
-  description: 'Centerboard for founders. It connects your tools, plans the day and handles the logistics.',
+  description: "For founders. Your tools in one place, and a crew that plans the day and handles the logistics.",
 }
 
 const painPoints = [
-  { title: 'Context-switching tax', body: 'You live in Notion, Slack, Linear, Gmail, and your calendar simultaneously. The cognitive overhead of switching between them is stealing hours you don\'t have.' },
-  { title: 'No separation between work and life', body: 'Your fitness goals, your company goals, your personal goals — they all affect each other. No tool connects them. Until now.' },
+  { title: 'Context-switching tax', body: "Notion, Slack, Linear, Gmail, calendar. Switching between them eats hours." },
+  { title: 'No separation between work and life', body: "Company goals and personal goals affect each other. No tool connects them." },
   { title: 'Manual planning overhead', body: '20–30 minutes every morning deciding what to work on. 150+ hours a year.' },
 ]
 
 const features = [
-  { label: 'Goal alignment', body: 'Set your company milestones and personal goals in one place. Compass tracks both and makes sure your daily schedule reflects your actual priorities.' },
-  { label: 'Automatic daily planning', body: 'Bob, the task manager, pulls from your calendar, your project tools, and your goals — and hands you a prioritized day. Adjusts in real time when things shift.' },
-  { label: 'Health as an input', body: 'Your energy levels affect your output. Centerboard connects to your health data and schedules your deepest work when you\'re at your best.' },
-  { label: 'One context for everything', body: 'Notion, Linear, Slack, Gmail, Calendar — Centerboard pulls them into one place. You stop switching. Centerboard keeps the full picture.' },
+  { label: 'Goal alignment', body: "Company milestones and personal goals in one place. Compass tracks both." },
+  { label: 'Automatic daily planning', body: "Bob pulls from your calendar, tools and goals, and hands you a prioritized day." },
+  { label: 'Health as an input', body: "Connect your health data. Your crew plans deep work for when you are at your best." },
+  { label: 'One context for everything', body: "Notion, Linear, Slack, Gmail, calendar. Centerboard holds the full picture." },
 ]
 
 export default function FoundersPage() {
@@ -29,10 +29,10 @@ export default function FoundersPage() {
         <div className="relative max-w-4xl mx-auto">
           <p className="text-accent eyebrow mb-4">For founders</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
-            Run the company. Centerboard runs the day.
+            Run the company. Your crew runs the day.
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Notion, Linear, Slack, Gmail, calendar. Centerboard connects them, plans your day, tracks your goals and handles the logistics.
+            Centerboard connects Notion, Linear, Slack, Gmail and your calendar. Your crew plans the day and handles the logistics.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
@@ -72,7 +72,7 @@ export default function FoundersPage() {
         <div className="max-w-4xl mx-auto">
           <div className="mb-12">
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
-              What Centerboard does
+              What you get
               <br />
               <span className="text-ink">for founders specifically.</span>
             </h2>

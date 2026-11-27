@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Centerboard vs. Motion — Korda Labs',
-  description: 'Motion schedules when you do the work. Centerboard does the work — autonomously executing research, file ops, automation, and more.',
+  description: 'Motion schedules when you do the work. On Centerboard, a crew does the work. Feature by feature.',
 }
 
 const rows = [
@@ -48,7 +48,7 @@ export default function KeelVsMotionPage() {
             Centerboard vs. Motion
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Motion is excellent at auto-scheduling work tasks. Centerboard schedules too, and plans against your health data and long-term goals as well as your calendar.
+            Motion is excellent at scheduling work tasks. On Centerboard, a crew schedules too, against your goals and health as well as your calendar.
           </p>
         </div>
       </section>
@@ -67,8 +67,8 @@ export default function KeelVsMotionPage() {
             <div className="p-6 rounded-2xl glass">
               <p className="eyebrow text-accent mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
-                Does everything Motion does for scheduling — and then connects it to your health data,
-                long-term goals, habits, and personal life. Centerboard plans against all of it.
+                Schedules like Motion, then connects it to your health,
+                goals and life. Your crew plans against all of it.
               </p>
             </div>
           </div>

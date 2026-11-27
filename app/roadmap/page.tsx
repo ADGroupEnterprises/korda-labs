@@ -161,8 +161,8 @@ function NotebookMock() {
 const items = [
   {
     tag: 'Text',
-    title: 'Text Centerboard.',
-    body: 'Centerboard over SMS. Send a message, get the work back. No app to open.',
+    title: 'Text your crew.',
+    body: 'Send a text, get the work back. No app to open.',
     mock: <TextMock />,
     wide: true,
   },
@@ -241,7 +241,7 @@ export default function RoadmapPage() {
         </div>
 
         <div className="max-w-5xl mx-auto mt-14 text-center">
-          <p className="text-ink-soft mb-6">Everything here builds on what Centerboard does today.</p>
+          <p className="text-ink-soft mb-6">Everything here builds on Centerboard as it is today.</p>
           <a
             href={APP_SIGNUP_URL}
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300"

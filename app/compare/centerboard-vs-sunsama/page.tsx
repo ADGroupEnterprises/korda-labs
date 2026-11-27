@@ -60,7 +60,7 @@ export default function KeelVsSunsamaPage() {
             Centerboard vs. Sunsama
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Sunsama is excellent at mindful daily planning. Centerboard plans the day too, adds your goals and fitness data, and has agents that do the work.
+            Sunsama is excellent at mindful daily planning. On Centerboard, a crew plans the day too, with your goals in view, then does the work.
           </p>
         </div>
       </section>
@@ -79,8 +79,8 @@ export default function KeelVsSunsamaPage() {
             <div className="p-6 rounded-2xl glass">
               <p className="eyebrow text-accent mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
-                Does everything Sunsama does for daily planning — and then connects it to your personal goals,
-                fitness data, habits, and life context. Centerboard plans against all of it.
+                Plans the day like Sunsama, then connects it to your goals,
+                health and life. Your crew plans against all of it.
               </p>
             </div>
           </div>

@@ -5,24 +5,24 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'AI Daily Planning — Centerboard by Korda Labs',
-  description: 'A morning briefing and an end-of-day review, run by Centerboard.',
+  description: "A morning briefing and an end-of-day review, run by your crew.",
 }
 
 const morningSteps = [
   {
     time: 'Morning',
     title: 'Your briefing, ready before you are.',
-    body: 'Centerboard reviews your goals, checks your calendar, weighs your energy levels from your health data, and hands you a prioritized plan. No inbox triage. No manual scheduling. Just a clear day, ready to go.',
+    body: "Your crew checks your goals, calendar and energy, then hands you a prioritized plan.",
   },
   {
     time: 'During the day',
     title: 'Agents running in the background.',
-    body: "Bob, the task manager, tracks what's getting done, adjusts your queue as priorities shift, and surfaces anything that needs your attention — without interrupting your flow. Compass keeps your long-term goals in view even when the day gets loud.",
+    body: "Bob adjusts your queue as priorities shift. Compass keeps your long-term goals in view.",
   },
   {
     time: 'End of day',
     title: 'Log it. Learn from it. Prep for tomorrow.',
-    body: "Centerboard reviews what got done, notes what shifted, and automatically prepares your plan for tomorrow — factoring in what's still open, what's coming up, and how you're tracking toward your goals.",
+    body: "Your crew notes what got done and what moved, then readies tomorrow's plan.",
   },
 ]
 
@@ -39,7 +39,7 @@ export default function DailyPlanningPage() {
             <span className="text-ink">A review at day&apos;s end.</span>
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Centerboard runs your daily planning: a briefing in the morning, a review at the end of the day.
+            A briefing in the morning. A review at the end of the day. Your crew runs both.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <Link
@@ -73,7 +73,7 @@ export default function DailyPlanningPage() {
               </ul>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">Centerboard daily planning</p>
+              <p className="eyebrow text-accent mb-3">With a crew</p>
               <ul className="space-y-2.5 text-sm text-ink leading-relaxed">
                 <li>✓ Agents review your goals, calendar, and health overnight</li>
                 <li>✓ Wake up to a prioritized, scheduled day</li>

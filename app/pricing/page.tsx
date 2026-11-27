@@ -68,7 +68,7 @@ export default function PricingPage() {
               'Goals, planning and agents',
               'All integrations',
               'Bring your own model keys, any supported provider',
-              'Hosted Claude Code: sign in with your own Claude plan and run Centerboard on it',
+              'Hosted Claude Code: sign in with your own Claude plan and run your crew on it',
             ]} />
             <p className="mt-auto pt-6 text-xs text-ink-soft leading-relaxed">
               Anthropic bills your Claude usage. Confidential mode needs a local node, which comes with Apps.
@@ -132,8 +132,8 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { t: 'Measured at list price', b: 'Usage is counted at the model providers’ list prices. The included amount is the most you can spend.' },
-              { t: 'It stretches', b: 'Centerboard sends everyday requests to efficient models and keeps frontier models for the hard steps. On standard models an allowance goes 10 to 40 times further.' },
-              { t: 'When it runs out', b: 'Centerboard tells you. Move up a size, wait for the month to reset, or add your own keys and keep going.' },
+              { t: 'It stretches', b: 'Everyday requests go to efficient models. Frontier models are kept for the hard steps. On standard models an allowance goes 10 to 40 times further.' },
+              { t: 'When it runs out', b: 'You get a heads-up. Move up a size, wait for the month to reset, or add your own keys and keep going.' },
             ].map((x) => (
               <div key={x.t} className="glass rounded-2xl p-6">
                 <h3 className="font-semibold text-ink mb-2">{x.t}</h3>

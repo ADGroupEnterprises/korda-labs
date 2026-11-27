@@ -6,39 +6,39 @@ import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
   title: 'Autonomous Agents — Centerboard by Korda Labs',
-  description: "Centerboard's agents research, write and finish the job. Nothing runs without your say, and every step is logged.",
+  description: "Agents that research, write and finish the job. Nothing runs without your say, and every step is logged.",
 }
 
 const capabilities = [
   {
     tag: 'File operations',
     title: 'Read, write & manage files',
-    body: 'Agents access Google Drive, OneDrive, iCloud, and your local disk. They read context, draft documents, organize folders, and deliver outputs — directly to your approved storage destinations.',
-    detail: 'Every file write is reviewed before delivery. Agents never overwrite without your policy allowing it.',
+    body: "Agents read, draft and organize in Google Drive, OneDrive, iCloud and your own disk, and save to the places you approve.",
+    detail: "Nothing is overwritten unless you allow it.",
   },
   {
     tag: 'Web research & automation',
     title: 'Search, browse & automate the web',
-    body: 'Agents run web searches, fetch full page content, fill forms, extract data, and navigate web apps — building research briefs, checking facts, and handling the work that used to take 30 minutes of your time.',
+    body: "Agents search, read pages, fill forms and gather data. Research that took 30 minutes comes back done.",
     detail: 'Runs inside the limits you set. Nothing is downloaded without your approval.',
   },
   {
     tag: 'Integrations',
     title: 'Connect to anything',
-    body: 'Google Calendar, Notion, Todoist, Gmail, Apple Calendar, Apple Health, Strava, Whoop, Oura Ring, Garmin, Fitbit, MyFitnessPal, Spotify, Readwise, Kindle, Audible, GitHub, Zapier, and any webhook-capable service.',
-    detail: 'All webhook URLs validated against private IP ranges at both creation and delivery time.',
+    body: "Calendar, Notion, Todoist, Gmail, Apple Health, Strava, Spotify, GitHub, Zapier and more.",
+    detail: "Each connection is off until you turn it on.",
   },
   {
-    tag: 'Persona agents',
+    tag: "Specialists",
     title: 'Specialist agents created as needed',
-    body: 'Researcher. Writer. Analyst. Builder. Designer. Centerboard creates the right agent and selects the best model for the job — automatically — based on task type and complexity.',
-    detail: 'Agents work under your direction, coordinating with Compass and Bob for goal and schedule context.',
+    body: "Researcher. Writer. Analyst. Builder. Zoe brings in the right specialist for the job.",
+    detail: "Specialists work with Compass and Bob, so they know your goals and schedule.",
   },
   {
     tag: 'Desktop access',
     title: 'Access your desktop as needed',
-    body: 'Bridge lets agents reach files and run tasks on your computer when needed — perfect for sensitive work you want to keep on local models only.',
-    detail: 'Requires explicit policy configuration. All execution logged to audit trail.',
+    body: "Bridge lets agents reach files and run tasks on your computer. Good for work you want kept on your own machine.",
+    detail: "Off until you turn it on. Every action is logged.",
   },
 ]
 
@@ -49,20 +49,20 @@ const workflowExamples = [
       'You set a goal: "Run a marathon in 6 months"',
       'Compass breaks it into weekly milestones',
       'Bob schedules training runs around your calendar',
-      'Centerboard monitors your progress via Apple Health',
+      'Your crew watches progress through Apple Health',
       'Weekly check-ins notify you of adjustments needed',
-      'You execute the plan — Centerboard keeps you on track',
+      'You run. Your crew keeps the plan on track',
     ],
   },
   {
     name: 'Founder weekly review',
     steps: [
-      'Every Sunday, Centerboard reviews your week automatically',
+      'Every Sunday, your crew reviews your week',
       'Analyzes completed tasks, goal progress, and time spent',
       'Identifies what got done vs. what shifted',
       'Prepares next week\'s priorities based on your goals',
       'Summary delivered to your phone',
-      'You review and adjust — Centerboard handles the scheduling',
+      'You review and adjust. Your crew handles the scheduling',
     ],
   },
   {
@@ -71,9 +71,9 @@ const workflowExamples = [
       'New client project added to Notion',
       'Bob breaks it into deliverables',
       'Schedules work blocks around your other commitments',
-      'Centerboard tracks deadlines and sends proactive reminders',
+      'Bob tracks deadlines and sends reminders',
       'Research agent prepares briefs when needed',
-      'You execute the work — Centerboard manages the logistics',
+      'You do the work. Your crew manages the logistics',
     ],
   },
 ]
