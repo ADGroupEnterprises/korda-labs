@@ -18,8 +18,17 @@ const columns = [
       { label: 'Proactive AI', href: '/use-cases/proactive-ai' },
       { label: 'Bridge', href: '/use-cases/desktop-bridge' },
       { label: 'Daily planning', href: '/use-cases/daily-planning' },
-      { label: 'For founders', href: '/use-cases/founders' },
-      { label: 'For freelancers', href: '/use-cases/freelancers' },
+    ],
+  },
+  {
+    title: 'Who it is for',
+    links: [
+      { label: 'Founders', href: '/use-cases/founders' },
+      { label: 'Freelancers', href: '/use-cases/freelancers' },
+      { label: 'Parents', href: '/use-cases/parents' },
+      { label: 'Students', href: '/use-cases/students' },
+      { label: 'Young professionals', href: '/use-cases/young-professionals' },
+      { label: 'Creators', href: '/use-cases/creators' },
     ],
   },
   {
@@ -40,7 +49,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/70 bg-white/45 backdrop-blur-md pt-16 pb-10 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-14">
           <div className="col-span-2">
             <KordaLockup className="h-14 w-auto mb-5 -ml-1" />
             <p className="text-ink-soft text-sm leading-relaxed max-w-[260px]">

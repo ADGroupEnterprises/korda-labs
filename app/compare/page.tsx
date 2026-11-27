@@ -32,6 +32,10 @@ const comparisons = [
 const useCases = [
   { label: 'For founders', href: '/use-cases/founders', description: "Run the company. Your crew runs the day." },
   { label: 'For freelancers', href: '/use-cases/freelancers', description: 'Clients, deadlines, calendar. One app.' },
+  { label: 'For parents', href: '/use-cases/parents', description: 'The whole house, in one place.' },
+  { label: 'For students', href: '/use-cases/students', description: 'Classes, deadlines, a life. One plan.' },
+  { label: 'For young professionals', href: '/use-cases/young-professionals', description: 'Do it all. Without holding it all.' },
+  { label: 'For creators', href: '/use-cases/creators', description: 'Make the thing. Your crew runs the rest.' },
   { label: 'Daily planning', href: '/use-cases/daily-planning', description: "A briefing in the morning. A review at day's end." },
 ]
 
