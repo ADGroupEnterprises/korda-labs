@@ -5,7 +5,7 @@ import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
 import { GLYPH, tones } from '@/components/AppCloud'
 
 /* How Centerboard is built, told by scrolling: the section pins, and the picture assembles in
-   four beats (backbone, apps, crew, channels) as the page moves. Progress is written to CSS variables
+   five beats (backbone, apps, crew, channels, what comes next) as the page moves. Progress is written to CSS variables
    once per frame; every moving part reads them, so there is no re-render while scrolling. */
 
 const STEPS = [
@@ -13,6 +13,7 @@ const STEPS = [
   { title: 'Your apps, connected.', body: 'Calendar, mail, notes, health and more. Each one is your call.' },
   { title: 'A small crew.', body: 'Zoe, Compass and Bob. One job each.' },
   { title: 'Wherever you are.', body: 'Web today. Desktop and phone with Apps. Text soon.' },
+  { title: 'Whatever you use.', body: 'A paper notebook. Your home. What comes after. On the horizon.' },
 ]
 
 const HOLDS = ['Goals', 'Plans', 'Calendar', 'Memory', 'Permissions']
@@ -35,6 +36,13 @@ const CHANNELS: { name: string; note: string; x: number; y: number; icon: keyof 
   { name: 'Desktop', note: 'Apps', x: 87, y: 13, icon: 'desktop' },
   { name: 'Phone', note: 'Apps', x: 22, y: 91, icon: 'phone' },
   { name: 'Text', note: 'On the roadmap', x: 78, y: 91, icon: 'text', soon: true },
+]
+
+// Further out, and further off: things Centerboard is meant to reach one day. Always drawn dashed.
+const HORIZON: { name: string; note: string; x: number; y: number; icon: React.ReactNode }[] = [
+  { name: 'Notebook', note: 'On the roadmap', x: 2, y: 35, icon: <><rect x="6" y="3.5" width="13" height="17" rx="2" /><path d="M9.5 3.5v17M4 8h3M4 12h3M4 16h3" /></> },
+  { name: 'Home', note: 'Later', x: 98, y: 35, icon: <><path d="M4 11l8-6.5 8 6.5" /><path d="M6.5 10v9h11v-9" /><path d="M10.5 19v-5h3v5" /></> },
+  { name: 'Robots', note: 'Later', x: 47, y: 107, icon: <><rect x="5.5" y="8" width="13" height="10" rx="3" /><path d="M12 8V4.5M9.5 12.5v1.5M14.5 12.5v1.5M3 12v3M21 12v3" /><circle cx="12" cy="3.6" r="1" /></> },
 ]
 
 // The apps sit on a ring just outside the backbone, in the gaps between crew and channel lines.
@@ -60,20 +68,23 @@ export default function ScrollStory() {
     const el = ref.current!
     const raw = still ? 1 : -rect.top / Math.max(1, rect.height - vh)
     const set = (k: string, v: number) => el.style.setProperty(k, v.toFixed(3))
-    set('--s1', smooth((raw + 0.2) / 0.24))
-    set('--s2', smooth((raw - 0.17) / 0.2))
-    set('--s3', smooth((raw - 0.43) / 0.2))
-    set('--s4', smooth((raw - 0.69) / 0.22))
-    const to2 = smooth((raw - 0.15) / 0.07), to3 = smooth((raw - 0.41) / 0.07), to4 = smooth((raw - 0.67) / 0.07)
+    set('--s1', smooth((raw + 0.2) / 0.22))
+    const apps = smooth((raw - 0.13) / 0.16), pull = smooth((raw - 0.5) / 0.08)
+    set('--s2', still ? 0 : apps * (1 - pull)) // apps come out, then are drawn back in to clear the stage
+    set('--s3', smooth((raw - 0.33) / 0.16))
+    set('--s4', smooth((raw - 0.57) / 0.17))
+    set('--s5', smooth((raw - 0.8) / 0.16))
+    const to2 = smooth((raw - 0.12) / 0.06), to3 = smooth((raw - 0.32) / 0.06), to4 = smooth((raw - 0.53) / 0.06), to5 = smooth((raw - 0.78) / 0.06)
     set('--a1', still ? 1 : 1 - to2)
     set('--a2', still ? 1 : to2 * (1 - to3))
     set('--a3', still ? 1 : to3 * (1 - to4))
-    set('--a4', still ? 1 : to4)
+    set('--a4', still ? 1 : to4 * (1 - to5))
+    set('--a5', still ? 1 : to5)
     set('--bar', Math.min(1, Math.max(0, raw)))
   })
 
   return (
-    <section ref={ref} id="how-it-is-built" className="story relative px-6" style={{ ['--s1' as string]: 0, ['--s2' as string]: 0, ['--s3' as string]: 0, ['--s4' as string]: 0, ['--a1' as string]: 1, ['--a2' as string]: 0, ['--a3' as string]: 0, ['--a4' as string]: 0, ['--bar' as string]: 0 }}>
+    <section ref={ref} id="how-it-is-built" className="story relative px-6" style={{ ['--s1' as string]: 0, ['--s2' as string]: 0, ['--s3' as string]: 0, ['--s4' as string]: 0, ['--s5' as string]: 0, ['--a5' as string]: 0, ['--a1' as string]: 1, ['--a2' as string]: 0, ['--a3' as string]: 0, ['--a4' as string]: 0, ['--bar' as string]: 0 }}>
       <div className="story-pin max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] gap-6 lg:gap-16 items-center">
         {/* The three beats */}
         <div className="relative lg:pl-7">
@@ -82,22 +93,25 @@ export default function ScrollStory() {
           </span>
           <ol className="story-steps">
             {STEPS.map((s, i) => (
-              <li key={s.title} style={{ ['--a' as string]: `var(--a${i + 1})` }} className="story-step lg:py-4">
-                <h2 className="font-display font-bold text-ink text-4xl sm:text-5xl leading-[1.04] mb-2.5">{s.title}</h2>
-                <p className="text-ink-soft text-lg sm:text-xl leading-relaxed max-w-md">{s.body}</p>
+              <li key={s.title} style={{ ['--a' as string]: `var(--a${i + 1})` }} className="story-step lg:py-3">
+                <h2 className="font-display font-bold text-ink text-4xl sm:text-5xl lg:text-[2.75rem] leading-[1.04] mb-2">{s.title}</h2>
+                <p className="text-ink-soft text-lg leading-relaxed max-w-md">{s.body}</p>
               </li>
             ))}
           </ol>
         </div>
 
         {/* The picture */}
-        <div className="relative w-full max-w-[21rem] sm:max-w-[30rem] lg:max-w-none mx-auto aspect-square" aria-hidden="true">
+        <div className="relative w-full max-w-[21rem] sm:max-w-[30rem] lg:max-w-none mx-auto aspect-square" style={{ transform: 'scale(calc(1 - 0.2 * var(--s5)))' }} aria-hidden="true">
           <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full overflow-visible" fill="none">
             {CREW.map((c, i) => (
               <line key={c.name} {...edge(c.x, c.y)} x2={c.x} y2={c.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.45" strokeWidth="0.45" strokeDasharray="1" style={{ strokeDashoffset: `calc(1 - ${part('--s3', i)})` }} />
             ))}
             {CHANNELS.map((c, i) => (
-              <line key={c.name} {...edge(c.x, c.y)} x2={c.x} y2={c.y} pathLength={1} stroke="#27405A" strokeOpacity="0.22" strokeWidth="0.4" strokeDasharray={c.soon ? '0.03 0.03' : '1'} style={c.soon ? { opacity: part('--s4', i) } : { strokeDashoffset: `calc(1 - ${part('--s4', i)})` }} />
+              <line key={c.name} {...edge(c.x, c.y)} x2={c.x} y2={c.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.55" strokeWidth="0.55" strokeDasharray={c.soon ? '0.03 0.03' : '1'} style={c.soon ? { opacity: part('--s4', i) } : { strokeDashoffset: `calc(1 - ${part('--s4', i)})` }} />
+            ))}
+            {HORIZON.map((h, i) => (
+              <line key={h.name} {...edge(h.x, h.y)} x2={h.x} y2={h.y} pathLength={1} stroke="#27405A" strokeOpacity="0.3" strokeWidth="0.35" strokeDasharray="0.025 0.025" style={{ opacity: part('--s5', i) }} />
             ))}
             <circle cx="50" cy="50" r="36" stroke="#3D64AE" strokeOpacity="0.14" strokeWidth="0.3" strokeDasharray="0.6 1.4" style={{ opacity: 'var(--s3)', transformOrigin: '50px 50px', transform: 'rotate(calc(var(--bar) * 80deg))' }} />
           </svg>
@@ -142,11 +156,26 @@ export default function ScrollStory() {
           {/* Channels */}
           {CHANNELS.map((c, i) => (
             <div key={c.name} className="absolute" style={{ left: `${c.x}%`, top: `${c.y}%`, opacity: part('--s4', i), transform: `translate(calc(-50% + (1 - ${part('--s4', i)}) * ${(c.x - 50) * 0.9}px), calc(-50% + (1 - ${part('--s4', i)}) * ${(c.y - 50) * 0.9}px))` }}>
-              <div className={`flex items-center gap-2 rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 ${c.soon ? 'border border-dashed border-ink/25 bg-paper/70' : 'glass'}`}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D64AE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">{glyph[c.icon]}</svg>
+              <div className={`flex items-center gap-2.5 rounded-2xl pl-2 pr-3 py-2 sm:pl-2.5 sm:pr-4 sm:py-2.5 ${c.soon ? 'border border-dashed border-accent/50 bg-paper' : 'bg-white border border-accent/25 shadow-[0_16px_36px_-16px_rgba(61,100,174,0.6)]'}`}>
+                <span className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${c.soon ? 'bg-sky-soft text-accent' : 'bg-gradient-to-br from-[#5B86D6] to-[#3D64AE] text-white'}`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="w-[58%] h-[58%]">{glyph[c.icon]}</svg>
+                </span>
                 <span className="leading-tight">
-                  <span className="block text-xs sm:text-sm font-semibold text-ink">{c.name}</span>
+                  <span className="block text-xs sm:text-base font-semibold text-ink">{c.name}</span>
                   <span className="block font-mono text-[0.5rem] sm:text-[0.56rem] uppercase tracking-[0.12em] text-ink-soft whitespace-nowrap">{c.note}</span>
+                </span>
+              </div>
+            </div>
+          ))}
+
+          {/* On the horizon */}
+          {HORIZON.map((h, i) => (
+            <div key={h.name} className="absolute" style={{ left: `${h.x}%`, top: `${h.y}%`, opacity: part('--s5', i), transform: `translate(-50%, -50%) scale(calc(0.7 + 0.3 * ${part('--s5', i)}))` }}>
+              <div className="flex items-center gap-2 rounded-2xl border border-dashed border-ink/30 bg-paper px-2.5 py-2 sm:px-3 sm:py-2.5">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#49617B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">{h.icon}</svg>
+                <span className="leading-tight">
+                  <span className="block text-xs sm:text-sm font-semibold text-ink">{h.name}</span>
+                  <span className="block font-mono text-[0.5rem] sm:text-[0.56rem] uppercase tracking-[0.12em] text-ink-soft whitespace-nowrap">{h.note}</span>
                 </span>
               </div>
             </div>
