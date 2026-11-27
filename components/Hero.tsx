@@ -5,15 +5,11 @@ import dynamic from 'next/dynamic'
 import { ProductLockup } from '@/components/marks/Brand'
 
 const HeroShowcase = dynamic(() => import('@/components/HeroShowcase'), { ssr: false })
-const TideCanvas = dynamic(() => import('@/components/TideCanvas'), { ssr: false })
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden px-6">
-      <div className="absolute inset-x-0 top-0 h-[62rem] [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" aria-hidden="true">
-        <TideCanvas className="absolute inset-0 w-full h-full" />
-      </div>
-      <div className="absolute inset-0 bg-chart [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" aria-hidden="true" />
+            <div className="absolute inset-0 bg-chart [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" aria-hidden="true" />
       <div className="relative z-10 w-full max-w-7xl mx-auto pt-14 pb-24 lg:pt-20 lg:pb-44">
         {/* Copy */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">

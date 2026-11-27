@@ -97,7 +97,7 @@ export default function TermsPage() {
           <section id="sms">
             <h2 className="font-display font-bold text-xl text-ink mb-3">10. Text Messages</h2>
             <p>
-              Centerboard texts are optional and off unless you turn them on. If you opt in, the{' '}
+              Keel texts, the text message program for Centerboard, are optional and off unless you turn them on. If you opt in, the{' '}
               <a href="/text#terms" className="text-accent hover:underline">SMS terms</a> apply as well as
               these Terms. Message frequency varies, up to 20 texts a day. Message and data rates may apply.
               Reply HELP for help or STOP to cancel. Mobile carriers are not liable for delayed or

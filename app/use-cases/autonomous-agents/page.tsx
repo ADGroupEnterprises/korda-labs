@@ -6,7 +6,7 @@ import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
   title: 'Autonomous Agents — Centerboard by Korda Labs',
-  description: "Centerboard's agents research, write, automate and deliver finished output. Every step policy-gated and logged.",
+  description: "Centerboard's agents research, write and finish the job. Nothing runs without your say, and every step is logged.",
 }
 
 const capabilities = [
@@ -20,7 +20,7 @@ const capabilities = [
     tag: 'Web research & automation',
     title: 'Search, browse & automate the web',
     body: 'Agents run web searches, fetch full page content, fill forms, extract data, and navigate web apps — building research briefs, checking facts, and handling the work that used to take 30 minutes of your time.',
-    detail: 'Responses are sanitized to structured JSON. Runs in a policy-gated instance. No file downloads without explicit approval.',
+    detail: 'Runs inside the limits you set. Nothing is downloaded without your approval.',
   },
   {
     tag: 'Integrations',
@@ -91,7 +91,7 @@ export default function AutonomousAgentsPage() {
             <span className="text-ink">finish the job.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Centerboard&apos;s agents run multi-turn loops, up to hundreds of tool calls per task. The output lands in your storage. Every step is policy-gated and logged.
+            Hand off a job and get it back finished. The result lands in your storage. Nothing runs without your say, and every step is logged.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
@@ -152,9 +152,8 @@ export default function AutonomousAgentsPage() {
           <div className="p-6 rounded-2xl glass mb-12">
             <p className="eyebrow text-accent mb-3">Built-in safety model</p>
             <p className="text-ink text-sm leading-relaxed">
-              You control what models can access which storage and integrations. Every capability is off by default.
-              You enable exactly what you want and set policies for where work gets done and saved. Every action is logged
-              in an immutable audit trail. Abort any running agent with one tap.
+              Everything is off until you turn it on. You choose what each agent can reach and where work is saved.
+              Every action is logged. One tap stops a running agent.
             </p>
           </div>
 

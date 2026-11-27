@@ -7,7 +7,7 @@ import { Zoe } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
   title: 'Security — Centerboard by Korda Labs',
-  description: "How Centerboard is secured: default-deny policies, immutable audit logs, end-to-end encryption and abort control.",
+  description: "How Centerboard keeps you in control: everything off until you turn it on, limits you set, a log of every action, and a stop button.",
 }
 
 const principles = [

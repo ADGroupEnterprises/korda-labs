@@ -12,7 +12,7 @@ const posts = [
   {
     slug: 'what-autonomous-agents-actually-do',
     title: 'What autonomous agents do, and what they don\'t',
-    excerpt: 'AI agents can browse the web, read your files, run scripts on your machine, and execute multi-turn workflows with hundreds of tool calls. Here\'s exactly what that looks like in practice.',
+    excerpt: 'Agents can browse the web, read your files and finish a job from start to end. Here\'s what that looks like in practice.',
     date: 'Coming soon',
     tag: 'Execution',
   },
@@ -33,7 +33,7 @@ const posts = [
   {
     slug: 'default-deny-why-agent-security-matters',
     title: 'Default-deny: why every AI agent needs a permission model',
-    excerpt: 'Giving an AI access to your files and calendar is powerful. Doing it without resource pattern policies, daily limits, and an immutable audit log is reckless. Here\'s how Centerboard handles it.',
+    excerpt: 'Giving an AI access to your files and calendar is powerful. Doing it without boundaries, daily limits and a record of every action is reckless. Here\'s how Centerboard handles it.',
     date: 'Coming soon',
     tag: 'Security',
   },

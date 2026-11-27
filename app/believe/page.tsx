@@ -4,7 +4,7 @@ import { Zoe } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
   title: 'What we believe — Korda Labs',
-  description: 'Korda Labs bridges the new world of AI to the life you already live. Products that are personal, private, and in service of your goals.',
+  description: 'Korda Labs bridges the new world of AI to the life you already live. Products that are personal, private, and built around what you do.',
 }
 
 const beliefs = [

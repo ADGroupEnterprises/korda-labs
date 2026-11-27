@@ -16,9 +16,9 @@ void main(){
   vec2 q = vec2(fbm(p + t*0.05), fbm(p + vec2(5.2, 1.3) - t*0.04));
   float f = fbm(p + 2.2*q + vec2(t*0.03, -t*0.02));
   vec3 paper = vec3(0.984, 0.976, 0.957), soft = vec3(0.863, 0.933, 1.0), sky = vec3(0.655, 0.843, 1.0), sand = vec3(0.984, 0.922, 0.863);
-  vec3 c = mix(paper, soft, smoothstep(0.28, 0.62, f));
-  c = mix(c, sky, smoothstep(0.5, 0.85, f) * 0.9);
-  c = mix(c, sand, smoothstep(0.35, 0.9, q.y) * 0.4);
+  vec3 c = mix(paper, soft, smoothstep(0.3, 0.6, f));
+  c = mix(c, sky, smoothstep(0.48, 0.8, f));
+  c = mix(c, sand, smoothstep(0.45, 0.9, q.y) * 0.3);
   gl_FragColor = vec4(c, 1.0);
 }`
 

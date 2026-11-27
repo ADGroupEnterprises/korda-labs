@@ -36,10 +36,10 @@ export default function SignupPage() {
             <ProductLockup className="h-9 w-auto" />
           </div>
           <h1 className="font-display font-bold text-4xl md:text-hero-sm text-ink mb-6">
-            Set a goal. Centerboard takes it from there.
+            Simple, private AI.
           </h1>
           <p className="text-lg text-ink mb-10 leading-relaxed">
-            Connect your calendar and tools. Set your first goal. Hand off the rest.
+            One place for your life. A small crew that works from it.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
