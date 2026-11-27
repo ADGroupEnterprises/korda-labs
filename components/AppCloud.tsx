@@ -2,7 +2,7 @@
    plus its name: no third-party logos are drawn here. Swap in official brand assets if wanted. */
 
 const g = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
-const GLYPH: Record<string, React.ReactNode> = {
+export const GLYPH: Record<string, React.ReactNode> = {
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z" {...g} />,
   run: <><path d="M4 17c3 0 4-3 6-3s3 2 5 2 3-2 5-2" {...g} /><circle cx="6" cy="8" r="1.6" {...g} /><circle cx="17" cy="7" r="1.6" {...g} /></>,
   pulse: <path d="M3 12h4l2-5 3 10 2.500-7 1.500 2h5" {...g} />,
@@ -20,7 +20,7 @@ const GLYPH: Record<string, React.ReactNode> = {
   ear: <><path d="M5 14v-2a7 7 0 0114 0v2" {...g} /><rect x="4" y="13" width="4" height="6" rx="1.500" {...g} /><rect x="16" y="13" width="4" height="6" rx="1.500" {...g} /></>,
 }
 
-const tones = {
+export const tones = {
   blue: 'from-[#5B86D6] to-[#3D64AE] text-white',
   sky: 'from-[#DCEEFF] to-[#A7D7FF] text-[#27405A]',
   navy: 'from-[#27405A] to-[#0F2942] text-[#A7D7FF]',

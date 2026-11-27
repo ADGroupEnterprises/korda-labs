@@ -3,7 +3,6 @@ import Hero from '@/components/Hero'
 import AppCloud from '@/components/AppCloud'
 import UseCaseLinks from '@/components/UseCaseLinks'
 import ScrollStory from '@/components/ScrollStory'
-import ScrubText from '@/components/ScrubText'
 import { APP_SIGNUP_URL } from '@/lib/links'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
@@ -464,17 +463,6 @@ export default function KeelPage() {
 
       {/* Hero: headline, buttons and the three-device showcase */}
       <Hero />
-
-      {/* The line the product is held to, inked in as it scrolls past */}
-      <section className="relative px-6 pt-10 pb-24 sm:pb-32">
-        <div className="max-w-5xl mx-auto">
-          <ScrubText
-            accent={5}
-            text="Your life, in working order. Nothing runs without your say."
-            className="font-display font-bold text-ink text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight"
-          />
-        </div>
-      </section>
 
       {/* Backbone, crew, channels: pinned, assembled by scrolling */}
       <ScrollStory />
