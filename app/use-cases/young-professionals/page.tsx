@@ -27,6 +27,11 @@ export default function Page() {
         { time: "Sunday", agent: "compass", says: "Spanish went quiet for nine days. Fifteen minutes tomorrow at 8?" },
       ]}
       holds={["Work calendar", "Tasks", "Health", "Money dates", "The side project"]}
+      next={[
+        { kind: "crew", title: "Crews that talk to each other.", line: "Dinner with four friends. The crews settle on a night so the group chat does not have to.", theirs: "Your friends' crews", ask: "Which night works for dinner?", result: "Thursday, 7 pm works for all five." },
+        { kind: "widget", title: "Your day on your home screen.", line: "The plan, without opening anything.", rows: ["Deep work · 9 to 11", "Lunch, Priya · 12:30", "Gym · 6:00"] },
+        { kind: "phone", title: "A model in your pocket.", line: "Private things handled on the phone itself." },
+      ]}
       close="More done. Less carried."
     />
   )

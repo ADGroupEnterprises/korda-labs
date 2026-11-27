@@ -27,6 +27,11 @@ export default function Page() {
         { time: "Friday", agent: "compass", says: "Hiring: two of five interviews done. The next two are on Tuesday." },
       ]}
       holds={["Notion", "Linear", "Slack", "Gmail", "Calendar", "Company goals"]}
+      next={[
+        { kind: "crew", title: "Crews that talk to each other.", line: "Your crew and an investor's crew find thirty minutes. You just show up.", theirs: "The investor's crew", ask: "Thirty minutes this week?", result: "Tuesday, 10:30. Invite sent to both." },
+        { kind: "text", title: "Text your crew.", line: "Between meetings. No app to open.", you: "Move my 2 pm and tell Jamie", reply: "Moved to 4. Jamie has the note." },
+        { kind: "phone", title: "A model in your pocket.", line: "Confidential notes handled on the phone itself." },
+      ]}
       close="Back to building."
     />
   )

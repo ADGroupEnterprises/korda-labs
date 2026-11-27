@@ -264,3 +264,13 @@ body::before {
 @keyframes plan-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .plan-pulse { animation: plan-pulse 1.8s ease-in-out infinite; }
 @keyframes plan-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: 0.45; } }
+
+/* Roadmap pictures on the audience pages. */
+.crew-dot { left: 0; animation: crew-go 2.8s ease-in-out infinite; }
+.crew-dot-back { animation-name: crew-back; animation-delay: 1.4s; opacity: 0; }
+@keyframes crew-go { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 0.5rem); opacity: 0; } }
+@keyframes crew-back { 0% { left: calc(100% - 0.5rem); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+.reveal .next-pop { opacity: 0; }
+.reveal.in .next-pop { animation: rise 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) 0.3s both; }
+.next-nudge { animation: next-nudge 1.8s ease-in-out infinite; }
+@keyframes next-nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }

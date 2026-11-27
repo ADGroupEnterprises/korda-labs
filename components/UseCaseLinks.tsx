@@ -17,8 +17,8 @@ const links = [
 export default function UseCaseLinks() {
   const path = (usePathname() || '').replace(/\/$/, '')
   return (
-    <section className="px-6 pb-24">
-      <div className="max-w-5xl mx-auto text-center">
+    <section className="px-6 pt-16 pb-28 sm:pt-24">
+      <div className="max-w-5xl mx-auto text-center border-t border-ink/[0.07] pt-14 sm:pt-16">
         <p className="font-display font-bold text-ink text-xl sm:text-2xl mb-5">Centerboard for</p>
         <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
           {links.map(([label, href]) => {

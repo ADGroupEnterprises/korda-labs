@@ -27,6 +27,11 @@ export default function Page() {
         { time: "5:00 pm", agent: "bob", says: "Thursday 1 to 5 is held for the edit. Nothing else lands in it." },
       ]}
       holds={["Content calendar", "Ideas", "Drafts", "Partner deadlines", "Your own goals"]}
+      next={[
+        { kind: "crew", title: "Crews that talk to each other.", line: "Your crew and the sponsor's crew agree the draft date, so nobody chases anybody.", theirs: "The sponsor's crew", ask: "When do you need the draft?", result: "Draft Thursday. Feedback by Monday." },
+        { kind: "text", title: "Text your crew.", line: "An idea at a red light goes straight to the backlog.", you: "Idea: desk tour, under $300", reply: "In the backlog, tagged budget." },
+        { kind: "notebook", title: "A notebook that listens.", line: "Storyboard on paper. The shot list writes itself.", written: "b-roll: cable mess", becomes: "Shot 4 · cable b-roll" },
+      ]}
       close="Less admin. More making."
     />
   )

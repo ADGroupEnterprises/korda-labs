@@ -27,6 +27,11 @@ export default function Page() {
         { time: "Friday", agent: "compass", says: "The portfolio has not moved in three weeks. One hour Monday morning?" },
       ]}
       holds={["Clients", "Deadlines", "Invoice dates", "Calendar", "Your own goals"]}
+      next={[
+        { kind: "crew", title: "Crews that talk to each other.", line: "Your crew and a client's crew agree the kickoff, without the email chain.", theirs: "The client's crew", ask: "When can we kick off?", result: "Kickoff Monday, 11 am." },
+        { kind: "text", title: "Text your crew.", line: "From anywhere. No app to open.", you: "What's due this week?", reply: "Acme v2 today. Northwind invoice tomorrow." },
+        { kind: "notebook", title: "A notebook that listens.", line: "Notes from the call become the task list.", written: "send revised quote", becomes: "Send revised quote · Wed" },
+      ]}
       close="A crew for a company of one."
     />
   )

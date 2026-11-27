@@ -27,6 +27,11 @@ export default function Page() {
         { time: "9:10 pm", you: "I want to run twice a week again.", agent: "compass", says: "Two slots that miss every pickup: Tuesday 6:15 am and Saturday 8." },
       ]}
       holds={["Family calendar", "School dates", "Meal plan", "Bills", "Your own goals"]}
+      next={[
+        { kind: "crew", title: "Crews that talk to each other.", line: "Your crew asks the other parents' crews who can take Leo on Thursday.", theirs: "Sam's family", ask: "Who can take Leo on Thursday?", result: "Sam’s dad has Thursday pickup." },
+        { kind: "text", title: "Text your crew.", line: "From the car line. No app to open.", you: "Add milk and the zoo form", reply: "Both on the list. Form is due Thursday." },
+        { kind: "home", title: "A home that knows the plan.", line: "Early pickup tomorrow, so the house is ready for it." },
+      ]}
       close="A crew for the home front."
     />
   )
