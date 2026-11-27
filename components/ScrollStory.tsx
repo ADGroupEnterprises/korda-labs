@@ -8,9 +8,9 @@ import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
    once per frame; every moving part reads them, so there is no re-render while scrolling. */
 
 const STEPS = [
-  { title: 'One backbone.', body: 'Your goals, plans and information live in one account. Everything is off until you turn it on.' },
-  { title: 'A small crew.', body: 'Zoe, Compass and Bob each have one job. Specialists join when the work calls for it.' },
-  { title: 'Wherever you are.', body: 'On the web today. On your desktop and phone with Apps. Text is on the way.' },
+  { title: 'One backbone.', body: 'Your goals, plans and information. Off until you turn it on.' },
+  { title: 'A small crew.', body: 'Zoe, Compass and Bob. One job each.' },
+  { title: 'Wherever you are.', body: 'Web today. Desktop and phone with Apps. Text soon.' },
 ]
 
 const HOLDS = ['Goals', 'Plans', 'Calendar', 'Memory', 'Permissions']

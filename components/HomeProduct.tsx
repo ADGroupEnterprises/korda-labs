@@ -20,7 +20,7 @@ export default function HomeProduct() {
             <ProductLockup className="h-9 w-auto brightness-0 invert mb-6 self-start" />
             <h2 className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] mb-4">Simple, private AI.</h2>
             <p className="text-paper/80 text-lg leading-relaxed max-w-lg mb-8">
-              One place for your goals, plans and information, and a small crew that works from it. Never sold, never used for training, and nothing runs without your say.
+              One place for your life. A small crew that works from it.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-paper text-ink hover:bg-sky transition-all duration-300">

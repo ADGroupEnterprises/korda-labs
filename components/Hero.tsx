@@ -28,8 +28,7 @@ export default function Hero() {
           </h1>
 
           <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-xl text-ink-soft max-w-2xl mb-9 leading-relaxed">
-            One place for your goals, plans and information, and a small crew that works from it.{' '}
-            <span className="sm:block text-ink">Never sold. Never used for training. Confidential work stays on your own machine with Apps.</span>
+            One place for your life. <span className="text-ink">A small crew that works from it.</span>
           </p>
 
           <div style={{ animationDelay: '0.5s' }} className="rise flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -48,7 +47,7 @@ export default function Hero() {
           </div>
 
           <p style={{ animationDelay: '0.75s' }} className="rise eyebrow text-ink-soft mt-6">
-            Free on web <span className="text-accent">·</span> Off until you turn it on <span className="text-accent">·</span> Every action logged
+            Free on web <span className="text-accent">·</span> Never sold <span className="text-accent">·</span> Never trained on
           </p>
         </div>
 

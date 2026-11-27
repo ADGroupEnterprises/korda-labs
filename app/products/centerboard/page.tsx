@@ -470,7 +470,7 @@ export default function KeelPage() {
         <div className="max-w-5xl mx-auto">
           <ScrubText
             accent={5}
-            text="Your life, in working order. One place that holds what you are working toward. A crew that does the work in between. Nothing runs without your say."
+            text="Your life, in working order. Nothing runs without your say."
             className="font-display font-bold text-ink text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight"
           />
         </div>
@@ -655,7 +655,7 @@ export default function KeelPage() {
                 <span className="text-accent">means here.</span>
               </h2>
               <p className="text-ink leading-relaxed">
-                Your data is never sold and never used for training. Everything is off until you turn it on. You can bring your own models and leave with your work. With Apps, confidential work runs only on your own machine.
+                Never sold. Never used for training. Off until you turn it on.
               </p>
             </motion.div>
             <motion.div
