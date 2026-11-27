@@ -1,82 +1,33 @@
-import { APP_SIGNUP_URL } from '@/lib/links'
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import Footer from '@/components/Footer'
+import UseCasePage from '@/components/UseCasePage'
 
 export const metadata: Metadata = {
-  title: 'Centerboard for Freelancers — Korda Labs',
+  title: "Centerboard for Freelancers — Korda Labs",
   description: "For freelancers. Clients, deadlines and calendar in one place, with a crew that handles the admin.",
 }
 
-const features = [
-  { label: 'Project & deadline tracking', body: "Connect Notion, Todoist or whatever you use. Your crew shows what's due and what's at risk." },
-  { label: 'Client context, always available', body: "Centerboard keeps your clients, deadlines and promises in one place." },
-  { label: 'Personal goals alongside client work', body: "Compass keeps your own goals alive when client work gets busy." },
-  { label: 'AI planning that works around your life', body: "Bob reshapes the plan as requests come in and deadlines move." },
-]
-
-export default function FreelancersPage() {
+export default function Page() {
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="relative py-32 px-6 overflow-hidden">
-        <div className="relative max-w-4xl mx-auto">
-          <p className="text-accent eyebrow mb-4">For freelancers</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
-            Clients, deadlines, calendar.
-            <br />
-            <span className="text-ink">One app.</span>
-          </h1>
-          <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            A chief of staff for a company of one. Centerboard holds your clients, deadlines and goals. Your crew handles the admin.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href={APP_SIGNUP_URL}
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
-            >
-              Get Centerboard
-            </Link>
-            <Link
-              href="/products/centerboard"
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full btn-glass text-ink hover:border-accent/40 transition-all duration-300"
-            >
-              See how Centerboard works
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-10">Available now</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-20">
-            {features.map((f, i) => (
-              <div key={i} className="p-6 rounded-2xl glass">
-                <div className="w-1 h-5 rounded-full bg-accent mb-4" />
-                <h3 className="text-ink font-medium mb-2">{f.label}</h3>
-                <p className="text-ink text-sm leading-relaxed">{f.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-4">
-              A crew for a company of one.
-            </h2>
-            <p className="text-ink mb-8">Free on web.</p>
-            <Link
-              href={APP_SIGNUP_URL}
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300"
-            >
-              Get Centerboard
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+    <UseCasePage
+      eyebrow="For freelancers"
+      title={["Clients, deadlines, calendar.", "One place."]}
+      lead="A chief of staff for a company of one. Centerboard holds your clients and deadlines. Your crew handles the admin."
+      plan={{
+        day: "Tuesday",
+        rows: [
+          { when: "Today", what: "Acme homepage, v2", state: "flag", tag: "About three hours of work left" },
+          { when: "Wednesday", what: "Invoice: Northwind" },
+          { when: "Thursday", what: "Intro call, 2 pm" },
+          { when: "Friday", what: "Portfolio refresh", tag: "Compass kept an hour for it" },
+        ],
+      }}
+      moments={[
+        { time: "7:30 am", agent: "zoe", says: "Acme v2 is due today, about three hours left. The Northwind invoice goes out tomorrow." },
+        { time: "10:50 am", you: "New project from Lumen: brand guide, due the 30th.", agent: "bob", says: "Four deliverables, spread over two weeks." },
+        { time: "Friday", agent: "compass", says: "The portfolio has not moved in three weeks. One hour Monday morning?" },
+      ]}
+      holds={["Clients", "Deadlines", "Invoice dates", "Calendar", "Your own goals"]}
+      close="A crew for a company of one."
+    />
   )
 }

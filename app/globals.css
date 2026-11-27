@@ -256,3 +256,11 @@ body::before {
   .story-steps { display: block; }
   .story-step { opacity: 1; transform: none; margin-bottom: 2rem; }
 }
+
+/* Scroll reveal, and the plan card's small motions. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98), transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98); }
+.reveal.in { opacity: 1; transform: none; }
+.plan-card { animation: plan-float 7s ease-in-out infinite; }
+@keyframes plan-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.plan-pulse { animation: plan-pulse 1.8s ease-in-out infinite; }
+@keyframes plan-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: 0.45; } }

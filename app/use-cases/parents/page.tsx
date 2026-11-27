@@ -3,7 +3,7 @@ import UseCasePage from '@/components/UseCasePage'
 
 export const metadata: Metadata = {
   title: "Centerboard for Parents — Korda Labs",
-  description: "For parents running a home. School runs, appointments, meals and bills in one place, with a crew that keeps them moving.",
+  description: "For parents running a home. The family calendar, school dates and your own goals in one place, with a crew that catches the clashes.",
 }
 
 export default function Page() {
@@ -11,13 +11,22 @@ export default function Page() {
     <UseCasePage
       eyebrow="For parents"
       title={["The whole house,", "in one place."]}
-      lead="School runs, appointments, meals, bills. Centerboard holds the family's plans. Your crew keeps them moving."
-      features={[
-        { label: "One family calendar", body: "Connect everyone's calendars. Your crew spots the clashes before the morning does." },
-        { label: "The list in your head, written down", body: "Say it once. Bob turns it into tasks with dates." },
-        { label: "Reminders that arrive on time", body: "Forms, appointments, birthdays. Flagged before they are due." },
-        { label: "Something for you", body: "Compass keeps your own goals on the plan, not only everyone else's." },
+      lead="Centerboard holds the family's plans. Your crew catches the clashes before the morning does."
+      plan={{
+        day: "Tuesday",
+        rows: [
+          { when: "7:40 am", what: "School drop-off", state: "done" },
+          { when: "3:30 pm", what: "Dentist, Maya" },
+          { when: "3:45 pm", what: "Soccer pickup, Leo", state: "flag", tag: "Overlaps the dentist. Who takes Leo?" },
+          { when: "Thursday", what: "Permission slip due", state: "note", tag: "Bob set a reminder for Wednesday night" },
+        ],
+      }}
+      moments={[
+        { time: "7:00 am", agent: "zoe", says: "Morning. Two pickups overlap at 3:45, and the zoo permission slip is due Thursday." },
+        { time: "12:15 pm", you: "Leo's party is on the 14th. Remind me about a gift.", agent: "bob", says: "On the calendar. Gift reminder set for the 10th." },
+        { time: "9:10 pm", you: "I want to run twice a week again.", agent: "compass", says: "Two slots that miss every pickup: Tuesday 6:15 am and Saturday 8." },
       ]}
+      holds={["Family calendar", "School dates", "Meal plan", "Bills", "Your own goals"]}
       close="A crew for the home front."
     />
   )
