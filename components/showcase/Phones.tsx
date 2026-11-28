@@ -38,8 +38,8 @@ function Phone({ children, className = '', screen = 'bg-paper' }: { children: Re
 // ─── Centerboard mobile app: home, then a conversation, and back ─────────────────────
 
 const APP_CHATS = [
-  { title: 'Software spend', ask: 'What did I spend on software last month?', reply: '$412 across nine subscriptions, up $38 from September. Two renew this week.', widget: true, log: 'Logged · 2 accounts read' },
-  { title: 'Thursday', ask: 'Move my 2pm and tell Jamie.', reply: 'Done. Proposal review is Thursday at 4. Jamie has the note.', widget: false, log: 'Logged · 2 actions' },
+  { title: 'Subscriptions', ask: 'What did I spend on subscriptions last month?', reply: '$212 across nine, up $18 from September. Two renew this week.', widget: true, log: 'Logged · 2 accounts read' },
+  { title: 'Thursday', ask: 'Move my 2pm and tell Jamie.', reply: 'Done. Coffee is Thursday at 4. Jamie has the note.', widget: false, log: 'Logged · 2 actions' },
 ]
 
 function AppHome({ pinRow }: { pinRow?: React.ReactNode }) {
@@ -56,7 +56,7 @@ function AppHome({ pinRow }: { pinRow?: React.ReactNode }) {
 
         <div className="rounded-2xl bg-white/90 border border-white shadow-sm p-2.5 mb-2.5">
           <p className={`${label} text-accent mb-1.5`}>Today</p>
-          {[['7:00', 'Easy run · 5k', true], ['9:00', 'Deep work: investor update', false], ['4:00', 'Venue call · The Loft', false]].map(([t, n, done]) => (
+          {[['7:00', 'Easy run · 5k', true], ['9:00', 'Read the holiday letter draft', false], ['4:00', 'Venue call · The Loft', false]].map(([t, n, done]) => (
             <div key={n as string} className="flex items-center gap-2 py-[3px]">
               <span className={`w-3 h-3 rounded-full flex items-center justify-center flex-shrink-0 ${done ? 'bg-accent text-paper' : 'border border-ink/25'}`}>{done && <Icon.check className="w-2 h-2" />}</span>
               <span className={`text-[0.64rem] flex-1 truncate ${done ? 'line-through text-ink-soft' : 'text-ink'}`}>{n}</span>
@@ -78,7 +78,7 @@ function AppHome({ pinRow }: { pinRow?: React.ReactNode }) {
         {/* Runs on under the tab bar: there is more page below. */}
         <div className="mt-2.5 rounded-t-2xl rounded-b-none bg-white/90 border border-b-0 border-white shadow-sm p-2.5 pb-10">
           <p className={`${label} text-accent mb-1.5`}>Awaiting your eyes</p>
-          {[['Investor update', 'Draft v2'], ['Venue shortlist', '3 options'], ['Cut list', 'Walnut']].map(([n, m]) => (
+          {[['Holiday letter', 'Draft v2'], ['Venue shortlist', '3 options'], ['Cut list', 'Walnut']].map(([n, m]) => (
             <div key={n} className="flex items-center gap-2 py-[3px]">
               <span className="w-1 h-3 rounded-full bg-accent/70 flex-shrink-0" />
               <span className="text-[0.64rem] flex-1 truncate text-ink">{n}</span>
@@ -130,7 +130,7 @@ function AppChat({ chat, k, frozen }: { chat: (typeof APP_CHATS)[number]; k: num
                       <p className={`${label} !text-[0.5rem] text-accent`}>October</p>
                       <Icon.pin className="w-3 h-3 text-ink-soft" />
                     </div>
-                    <p className="font-display font-bold text-lg leading-none mb-2">$412</p>
+                    <p className="font-display font-bold text-lg leading-none mb-2">$212</p>
                     <SpendBars compact />
                     <p className="text-[0.5rem] text-ink-soft mt-2">Checking ··4821 · Card ··1107</p>
                   </motion.div>

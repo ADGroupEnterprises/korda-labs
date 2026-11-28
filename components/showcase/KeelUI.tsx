@@ -120,7 +120,7 @@ function RunScene() {
         </div>
       </Surface>
       <Surface title="Moved to make room" tone="sky" delay={0.14} className="col-span-4">
-        {[['Proposal review', 'Thu 4:00 pm'], ['Standup', '9:30 am'], ['Pottery class', 'kept · Tue 6:30']].map(([a, b]) => (
+        {[['Coffee with Jamie', 'Thu 4:00 pm'], ['Dentist', 'Wed 9:30 am'], ['Pottery class', 'kept · Tue 6:30']].map(([a, b]) => (
           <div key={a} className="flex items-center justify-between py-[3px]">
             <span className="flex items-center gap-2 text-[0.7rem]"><span className="w-1 h-3.5 rounded-full bg-ink/70" />{a}</span>
             <span className={`${label} text-ink/70`}>{b}</span>
@@ -134,15 +134,15 @@ function RunScene() {
 function UpdateScene() {
   return (
     <div className="grid grid-cols-6 gap-2.5">
-      <Surface title="Draft · Investor update" meta="v2" className="col-span-4">
-        <p className="font-display font-bold text-[0.95rem] leading-tight mb-1.5">November update</p>
-        <p className="text-[0.66rem] leading-relaxed text-ink-soft mb-2">Revenue grew for the fourth straight month. Two pilots converted, and the hiring plan is on track for January.</p>
+      <Surface title="Draft · Holiday letter" meta="v2" className="col-span-4">
+        <p className="font-display font-bold text-[0.95rem] leading-tight mb-1.5">Dear friends,</p>
+        <p className="text-[0.66rem] leading-relaxed text-ink-soft mb-2">This was the year of the half marathon, the walnut bookshelf and a reunion ten years in the making.</p>
         <div className="space-y-1.5">
           {[100, 92, 96, 70].map((w, i) => <span key={i} className="block h-[5px] rounded-full bg-ink/[0.08]" style={{ width: `${w}%` }} />)}
         </div>
       </Surface>
-      <Surface title="This month" tone="ink" delay={0.07} className="col-span-2">
-        {[['MRR', '$48.2k', '+11%'], ['Pilots', '2 won', ''], ['Runway', '19 mo', '']].map(([k, v, d]) => (
+      <Surface title="This year" tone="ink" delay={0.07} className="col-span-2">
+        {[['Runs', '61', '+18'], ['Books', '14', ''], ['Trips', '3', '']].map(([k, v, d]) => (
           <div key={k} className="flex items-baseline justify-between py-[3px]">
             <span className="text-[0.6rem] text-paper/60">{k}</span>
             <span className="text-[0.72rem] font-semibold">{v} {d && <span className="text-sky font-mono text-[0.56rem]">{d}</span>}</span>
@@ -151,7 +151,7 @@ function UpdateScene() {
       </Surface>
       <Surface title="Before it sends" tone="sand" delay={0.14} className="col-span-6">
         <div className="flex flex-wrap gap-x-5 gap-y-1">
-          {[['Numbers checked against Stripe', true], ['Tone matches October', true], ['Your approval', false]].map(([t, done]) => (
+          {[['Dates checked against your calendar', true], ['Sounds like last year’s', true], ['Your approval', false]].map(([t, done]) => (
             <span key={t as string} className="flex items-center gap-1.5 text-[0.68rem]">
               <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center ${done ? 'bg-copper text-paper' : 'border border-copper/60'}`}>{done && <Icon.check className="w-2.5 h-2.5" />}</span>{t}
             </span>
@@ -248,7 +248,7 @@ function ShelfScene() {
 }
 
 /** Spend by category, as bars. Used on the web canvas and inline in the mobile chat. */
-export const SPEND: [string, number][] = [['Dev & hosting', 156], ['Design tools', 124], ['AI', 72], ['Other', 60]]
+export const SPEND: [string, number][] = [['Streaming', 62], ['Gym', 58], ['Storage & apps', 52], ['Other', 40]]
 export function SpendBars({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? 'space-y-1' : 'space-y-1.5'}>
@@ -256,7 +256,7 @@ export function SpendBars({ compact = false }: { compact?: boolean }) {
         <div key={k} className={`grid ${compact ? 'grid-cols-[3.5rem_1fr_auto]' : 'grid-cols-[4.6rem_1fr_auto]'} items-center gap-2`}>
           <span className={`${compact ? 'text-[0.56rem]' : 'text-[0.64rem]'} text-ink-soft truncate`}>{k}</span>
           <span className="h-[7px] rounded-full bg-ink/[0.06] overflow-hidden">
-            <motion.span initial={{ width: 0 }} animate={{ width: `${(v / 156) * 100}%` }} transition={{ duration: 0.6, delay: 0.15 + i * 0.07, ease: 'easeOut' }} className="block h-full rounded-full bg-gradient-to-r from-sky to-accent" />
+            <motion.span initial={{ width: 0 }} animate={{ width: `${(v / 62) * 100}%` }} transition={{ duration: 0.6, delay: 0.15 + i * 0.07, ease: 'easeOut' }} className="block h-full rounded-full bg-gradient-to-r from-sky to-accent" />
           </span>
           <span className={`${compact ? 'text-[0.56rem]' : 'text-[0.64rem]'} font-semibold text-ink tabular-nums`}>${v}</span>
         </div>
@@ -268,15 +268,15 @@ export function SpendBars({ compact = false }: { compact?: boolean }) {
 function FinanceScene() {
   return (
     <div className="grid grid-cols-6 gap-2.5">
-      <Surface title="Software spend · October" className="col-span-4">
+      <Surface title="Subscriptions · October" className="col-span-4">
         <div className="flex items-baseline gap-2 mb-2.5">
-          <p className="font-display font-bold text-2xl leading-none">$412</p>
-          <p className="text-[0.62rem] text-ink-soft">9 subscriptions · up $38 from September</p>
+          <p className="font-display font-bold text-2xl leading-none">$212</p>
+          <p className="text-[0.62rem] text-ink-soft">9 subscriptions · up $18 from September</p>
         </div>
         <SpendBars />
       </Surface>
       <Surface title="Renewing this week" tone="ink" delay={0.07} className="col-span-2">
-        {[['Cloud hosting', '$96', 'Wed'], ['Design suite', '$45', 'Fri']].map(([k, v, d]) => (
+        {[['Gym', '$45', 'Wed'], ['Cloud storage', '$10', 'Fri']].map(([k, v, d]) => (
           <div key={k} className="py-1 border-b border-white/10 last:border-0">
             <p className="text-[0.7rem] font-semibold flex justify-between"><span>{k}</span><span>{v}</span></p>
             <p className={`${label} text-sky !text-[0.5rem] mt-0.5`}>{d}</p>
@@ -295,9 +295,9 @@ function FinanceScene() {
 }
 
 export const SCENES = [
-  { id: 'run', title: 'Half marathon week', ask: 'Plan my week around the half marathon.', reply: 'Three runs are on your calendar, long run Sunday. I moved the proposal review to Thursday and kept pottery.', view: <RunScene /> },
-  { id: 'update', title: 'November investor update', ask: 'Draft the investor update from this month’s numbers.', reply: 'Draft is ready. Revenue is checked against Stripe. It needs your approval before it sends.', view: <UpdateScene /> },
-  { id: 'spend', title: 'Software spend', ask: 'What did I spend on software last month?', reply: '$412 across nine subscriptions, up $38 from September. Two renew this week.', view: <FinanceScene /> },
+  { id: 'run', title: 'Half marathon week', ask: 'Plan my week around the half marathon.', reply: 'Three runs are on your calendar, long run Sunday. I moved coffee with Jamie to Thursday and kept pottery.', view: <RunScene /> },
+  { id: 'update', title: 'Holiday letter', ask: 'Draft our holiday letter from this year’s journal.', reply: 'Draft is ready. Dates are checked against your calendar. It needs your approval before it goes out.', view: <UpdateScene /> },
+  { id: 'spend', title: 'Subscriptions', ask: 'What did I spend on subscriptions last month?', reply: '$212 across nine, up $18 from September. Two renew this week.', view: <FinanceScene /> },
   { id: 'study', title: 'O-Chem II study plan', ask: 'Build a study plan for Organic Chemistry II. The final is Dec 12.', reply: 'Four weeks, six hours a week, two practice exams at the end. First session is Tuesday at 8.', view: <StudyScene /> },
   { id: 'reunion', title: 'Reunion dinner', ask: 'Find a date for the reunion dinner. Eight of us.', reply: 'Saturday the 12th works for seven of eight. Six have confirmed. I’ll nudge the other two tomorrow.', view: <ReunionScene /> },
   { id: 'shelf', title: 'Walnut bookshelf', ask: 'I want to build a walnut bookshelf. What do I need?', reply: 'Here’s the cut list and materials. I blocked two Saturday afternoons in the shop.', view: <ShelfScene /> },

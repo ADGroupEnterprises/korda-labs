@@ -5,8 +5,6 @@ import { usePathname } from 'next/navigation'
 /* One quiet row that says who Centerboard is for. These pages are not in the Explore menu, so every
    Centerboard page carries this row. The page you are on is filled in. */
 const links = [
-  ['Founders', '/use-cases/founders'],
-  ['Freelancers', '/use-cases/freelancers'],
   ['Parents', '/use-cases/parents'],
   ['Students', '/use-cases/students'],
   ['Young professionals', '/use-cases/young-professionals'],

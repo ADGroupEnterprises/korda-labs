@@ -4,10 +4,11 @@ import Reveal from '@/components/Reveal'
 import { useScrub, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, HeroCopy, PageEnd, mono, WHO, type Agent, type Stage } from './kit'
 
-/* Young professionals. Work and life share one day: a two-lane strip where the crew moves the gym
-   when a review runs long, six parts of a life on one plan, and what you will wear later. */
+/* Young professionals. The job is a fixed block on the calendar; Centerboard is for everything around
+   it. A two-lane day where the crew moves the gym when work runs long, six parts of a life on one
+   plan, and what you will wear later. */
 
-type Block = { lane: 0 | 1; a: number; b: number; label: string; tone?: 'held' | 'late' | 'moved' }
+type Block = { lane: 0 | 1; a: number; b: number; label: string; tone?: 'busy' | 'late' | 'moved' }
 
 function useFlip(ms: number) {
   const [on, setOn] = useState(false)
@@ -21,10 +22,8 @@ function useFlip(ms: number) {
 
 function Strip({ from, to, late, className = '' }: { from: number; to: number; late: boolean; className?: string }) {
   const blocks: Block[] = [
-    { lane: 0, a: 9, b: 11, label: 'Deep work: Q4 deck', tone: 'held' },
-    { lane: 0, a: 11, b: 12, label: 'Standup' },
-    { lane: 0, a: 13.5, b: 15, label: '1:1s' },
-    { lane: 0, a: 16.5, b: late ? 18.75 : 17.5, label: 'Review', tone: late ? 'late' : undefined },
+    { lane: 0, a: 9, b: 12.25, label: 'At work', tone: 'busy' },
+    { lane: 0, a: 13.25, b: late ? 18.75 : 17.5, label: late ? 'At work, running late' : 'At work', tone: late ? 'late' : 'busy' },
     { lane: 1, a: 7, b: 8, label: 'Run' },
     { lane: 1, a: 12.25, b: 13.25, label: 'Lunch' },
     { lane: 1, a: late ? 19.25 : 18, b: late ? 20.25 : 19, label: 'Gym', tone: late ? 'moved' : undefined },
@@ -34,7 +33,7 @@ function Strip({ from, to, late, className = '' }: { from: number; to: number; l
   const pct = (h: number) => `${(clamp01((h - from) / span)) * 100}%`
   const hours = Array.from({ length: span + 1 }, (_, i) => from + i)
   const tone = (t?: Block['tone'], lane?: number) =>
-    t === 'held' ? 'bg-gradient-to-b from-[#5B86D6] to-accent text-paper border-accent'
+    t === 'busy' ? 'border-ink/10 text-ink-soft bg-[repeating-linear-gradient(135deg,rgba(15,41,66,0.07)_0_6px,rgba(15,41,66,0.02)_6px_12px)]'
     : t === 'late' ? 'bg-sand border-brass text-copper'
     : t === 'moved' ? 'bg-accent text-paper border-accent shadow-[0_10px_24px_-10px_rgba(61,100,174,0.9)]'
     : lane === 0 ? 'bg-sky-soft border-accent/20 text-ink' : 'bg-white border-ink/10 text-ink'
@@ -42,7 +41,7 @@ function Strip({ from, to, late, className = '' }: { from: number; to: number; l
     <div className={className}>
       {[0, 1].map((lane) => (
         <div key={lane} className="relative mb-2">
-          <span className={`${mono} text-ink-soft block mb-1`}>{lane === 0 ? 'Work' : 'Life'}</span>
+          <span className={`${mono} text-ink-soft block mb-1`}>{lane === 0 ? 'Your job' : 'Your life'}<span className="hidden sm:inline">{lane === 0 ? ' · from your calendar' : ' · kept by your crew'}</span></span>
           <div className="relative h-12 sm:h-14 rounded-xl bg-ink/[0.04]">
             {blocks.filter((b) => b.lane === lane && b.b > from && b.a < to).map((b) => (
               <span key={b.label} title={b.label} className={`absolute top-1 bottom-1 rounded-lg border px-1.5 sm:px-2 flex items-center text-[0.66rem] sm:text-xs font-semibold overflow-hidden whitespace-nowrap transition-all duration-[900ms] ease-[cubic-bezier(0.3,0.7,0.2,1)] ${tone(b.tone, lane)}`} style={{ left: pct(b.a), width: `calc(${pct(b.b)} - ${pct(b.a)} - 3px)` }}>
@@ -79,7 +78,7 @@ function Day() {
         <div className="flex items-start gap-3 rounded-[5px_22px_22px_22px] glass px-4 py-3 max-w-lg min-h-[4.3rem]">
           <Face agent="bob" />
           <p className="text-sm sm:text-[0.95rem] text-ink"><span className={`${mono} text-accent block mb-0.5`}>Bob · Tasks</span>
-            {late ? 'Your review ran long. Gym moved to 7:15. Still on.' : 'The deck is due Friday, so 9 to 11 is held for it.'}
+            {late ? 'Work ran long. Gym moved to 7:15. Still on.' : 'Gym at 6, Spanish at 8:30. Both fit around work today.'}
           </p>
         </div>
       </div>
@@ -90,15 +89,15 @@ function Day() {
 type Area = { name: string; src: string; agent: Agent; says: string; art: ReactNode }
 const dot = 'w-2.5 h-2.5 rounded-full'
 const AREAS: Area[] = [
-  { name: 'Work', src: 'Calendar · Gmail', agent: 'bob', says: 'The deck is due Friday, so 9 to 11 is held.',
-    art: <div className="flex gap-1.5 h-14">{['8', '9', '10', '11', '12', '1'].map((h, i) => <span key={h} className={`flex-1 rounded-lg flex items-end p-1.5 text-[0.6rem] font-mono ${i === 1 || i === 2 ? 'bg-accent text-paper' : 'bg-ink/[0.05] text-ink-soft'}`}>{h}</span>)}</div> },
   { name: 'Health', src: 'Oura · Apple Health · Strava', agent: 'zoe', says: 'Five hours of sleep. The hard workout moves to Thursday.',
     art: <div className="flex items-end gap-2 h-14">{[7.5, 7, 6.5, 8, 7, 7.5, 5].map((h, i) => <span key={i} className={`flex-1 rounded-t-lg ${i === 6 ? 'bg-gradient-to-t from-brass to-blush' : 'bg-sky'}`} style={{ height: `${(h / 8) * 100}%` }} />)}</div> },
   { name: 'Money', src: 'Calendar · Files', agent: 'research', says: 'The lease decision is due Friday. Three places, compared.',
     art: <ul className="space-y-1.5 text-sm">{[['Elm St', '$1,780', 'laundry'], ['Near the Blue Line', '$1,850', '8 min walk'], ['Oak Ave', '$1,895', 'laundry']].map(([a, p, n]) => <li key={a} className="flex items-center justify-between rounded-lg bg-white border border-ink/[0.06] px-3 py-1.5"><span className="font-medium text-ink">{a}</span><span className="text-ink-soft"><span className="font-mono text-xs text-ink mr-2">{p}</span>{n}</span></li>)}</ul> },
   { name: 'Friends', src: 'Calendar', agent: 'bob', says: 'Priya’s birthday is the 9th. Gift reminder set for the 5th.',
     art: <div className="flex items-center gap-3"><span className="w-14 h-14 rounded-2xl bg-white border border-ink/[0.07] shadow-sm flex flex-col items-center justify-center"><span className="font-mono text-[0.5rem] uppercase text-copper">Sat</span><span className="font-display font-bold text-2xl leading-none text-ink">9</span></span><span className="rounded-full bg-sky-soft border border-accent/20 px-3 py-1.5 text-sm font-medium text-ink">Gift · the 5th</span></div> },
-  { name: 'Side project', src: 'Goals', agent: 'compass', says: 'Saturday 9 to 11 is protected for the shop.',
+  { name: 'Home', src: 'Calendar · Gmail', agent: 'bob', says: 'Renter’s insurance renews on the 12th. Reminder set, and the policy is in your files.',
+    art: <ul className="space-y-1.5 text-sm">{[['Renter’s insurance', 'renews the 12th'], ['Air filter', 'every 3 months'], ['Plants', 'Sundays']].map(([a, n]) => <li key={a} className="flex items-center justify-between rounded-lg bg-white border border-ink/[0.06] px-3 py-1.5"><span className="font-medium text-ink">{a}</span><span className="text-ink-soft">{n}</span></li>)}</ul> },
+  { name: 'Hobbies', src: 'Goals', agent: 'compass', says: 'Saturday 9 to 11 is protected for pottery.',
     art: <div className="flex gap-1.5">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i} className={`flex-1 rounded-xl py-3 text-center text-xs font-semibold ${i === 5 ? 'bg-accent text-paper btn-pillow' : 'bg-ink/[0.05] text-ink-soft'}`}>{d}</span>)}</div> },
   { name: 'Learning', src: 'Goals', agent: 'compass', says: 'Spanish went quiet for nine days. Fifteen minutes at 8?',
     art: <div className="flex items-center gap-2">{Array.from({ length: 9 }).map((_, i) => <span key={i} className={`${dot} border border-ink/25`} />)}<span className={`${dot} bg-accent plan-pulse`} /><span className="ml-1 font-mono text-[0.62rem] uppercase tracking-wider text-accent">Tomorrow 8:00</span></div> },
@@ -231,7 +230,7 @@ export default function YoungPros() {
   return (
     <div className="min-h-screen">
       <section className="relative px-6 pt-20 pb-20 sm:pt-28 sm:pb-24">
-        <HeroCopy center eyebrow="For young professionals" title={['Do it all.', 'Without holding it all.']} lead="Work, health, friends, the side project. Centerboard holds them. Your crew moves the pieces when the day does." />
+        <HeroCopy center eyebrow="For young professionals" title={['Do it all.', 'Without holding it all.']} lead="Health, friends, money, the things you keep meaning to do. Centerboard holds them. Your crew fits them around the job." />
         <Day />
       </section>
       <Life />

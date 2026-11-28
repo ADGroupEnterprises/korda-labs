@@ -29,7 +29,7 @@ function WidgetMock() {
     <div className="grid grid-cols-2 gap-2.5">
       <div className="rounded-3xl bg-white/85 border border-white shadow-sm p-3.5 col-span-2">
         <p className="font-mono text-[0.6rem] uppercase tracking-wider text-accent mb-2">Today</p>
-        {['Deep work · 9–11', 'Review proposal · 2pm'].map((t) => (
+        {['Long run · 9–11', 'Call the venue · 2pm'].map((t) => (
           <div key={t} className="flex items-center gap-2 py-1">
             <span className="w-1 h-4 rounded-full bg-accent" />
             <span className="text-xs text-ink">{t}</span>
@@ -147,7 +147,7 @@ function NotebookMock() {
         <span className="w-1.5 h-1.5 rounded-full bg-accent" />
       </div>
       <div className="flex-1 rounded-2xl bg-white/85 border border-white shadow-sm p-3">
-        {['Call the venue', 'Draft the brief'].map((t) => (
+        {['Call the venue', 'Order the boards'].map((t) => (
           <div key={t} className="flex items-center gap-2 py-1">
             <span className="w-1 h-4 rounded-full bg-accent" />
             <span className="text-xs text-ink">{t}</span>

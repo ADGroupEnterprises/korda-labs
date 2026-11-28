@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Centerboard vs. Akiflow — Korda Labs',
-  description: 'Akiflow organizes your work. On Centerboard, a crew does it. Feature by feature.',
+  description: 'Akiflow organizes your workday. Centerboard is built for your life. Feature by feature.',
 }
 
 const rows = [
@@ -52,9 +52,9 @@ export default function KeelVsAkiflowPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Centerboard vs. Akiflow
           </h1>
-          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your work. On Centerboard, a crew does it.</p>
+          <p className="text-accent font-medium text-base mb-4">Akiflow organizes your workday. Centerboard is built for your life.</p>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Akiflow is excellent at pulling tasks together. On Centerboard, a crew plans the day too, then does the work.
+            Akiflow is excellent at pulling work tasks together. Centerboard holds the rest of your life, and a crew does the legwork.
           </p>
         </div>
       </section>

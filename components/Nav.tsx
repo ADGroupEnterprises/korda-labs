@@ -14,8 +14,8 @@ const korda = [
   { label: 'Products', href: '/products' },
   { label: 'Blog', href: '/blog' },
 ]
-// Centerboard fills two columns under one left-aligned header. Daily planning, For founders and
-// For freelancers are reached from the Centerboard pages themselves (see UseCaseLinks).
+// Centerboard fills two columns under one left-aligned header. Daily planning and the audience
+// pages are reached from the Centerboard pages themselves (see UseCaseLinks).
 const keel = [
   [
     { label: 'Overview', href: '/products/centerboard' },

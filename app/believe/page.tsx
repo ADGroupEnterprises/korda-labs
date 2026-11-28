@@ -54,7 +54,7 @@ const beliefs = [
     body: (
       <>
         What you are working toward is <span className="hl">nobody else&apos;s business</span>. Your data is never
-        used for training and never sold. You decide what each connection can see, and sensitive work can stay on
+        used for training and never sold. You decide what each connection can see, and sensitive things can stay on
         your own machine.
       </>
     ),
@@ -84,8 +84,8 @@ const beliefs = [
     title: 'The point is your life.',
     body: (
       <>
-        The measure is not how much you asked an AI. It is what changed off the screen: the proposal sent, the goal
-        you kept, <span className="hl">the run you didn&apos;t skip</span>.
+        Plenty of AI is built for your job. We build for everything around it. The measure is what changed off the
+        screen: the trip booked, the goal you kept, <span className="hl">the run you didn&apos;t skip</span>.
       </>
     ),
   },

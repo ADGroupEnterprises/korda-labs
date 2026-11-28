@@ -14,11 +14,11 @@ import { Zoe, ZoeBadge, CrewMark, ProductLockup, ProductMark } from '@/component
 // --- Lens component (compact version) ---
 // --- Task Manager Animation ---
 const TM_TASKS = [
-  { id: 'a', label: 'Read research paper', pri: 0, time: null as string | null },
+  { id: 'a', label: 'Read two chapters', pri: 0, time: null as string | null },
   { id: 'b', label: 'Reply to Jamie', pri: 1, time: null as string | null },
-  { id: 'c', label: 'Team standup', pri: 1, time: '11am' },
-  { id: 'd', label: 'Review proposal', pri: 2, time: '2pm' },
-  { id: 'e', label: 'Deep work session', pri: 2, time: '9–11am' },
+  { id: 'c', label: 'Dentist', pri: 1, time: '11am' },
+  { id: 'd', label: 'Call the venue', pri: 2, time: '2pm' },
+  { id: 'e', label: 'Long run', pri: 2, time: '9–11am' },
 ]
 const UNSORTED = ['c', 'a', 'e', 'b', 'd']
 const SORTED   = ['e', 'd', 'c', 'b', 'a']
@@ -225,7 +225,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'Set a goal. Get a plan.',
-    description: "A marathon, a book, a launch. Say it once. Compass breaks it into steps and Bob puts them on your calendar.",
+    description: "A marathon, a book, a move. Say it once. Compass breaks it into steps and Bob puts them on your calendar.",
   },
   {
     accent: 'blue' as const,
@@ -332,8 +332,8 @@ const keelSteps = [
 
 // --- Adaptive Memory Animation ---
 const memoryItems = [
-  { key: 'schedule', label: 'Prefers deep work before 11am', icon: '◑', color: 'blue' },
-  { key: 'calendar', label: 'Avoids meetings on Fridays', icon: '◑', color: 'blue' },
+  { key: 'schedule', label: 'Runs best before 8am', icon: '◑', color: 'blue' },
+  { key: 'calendar', label: 'Keeps Sundays free', icon: '◑', color: 'blue' },
   { key: 'tasks', label: 'Processes email in batches, not live', icon: '◑', color: 'blue' },
   { key: 'health', label: 'Workout best after 6pm on weekdays', icon: '◑', color: 'blue' },
   { key: 'focus', label: 'Focus blocks: 90min max, then break', icon: '◑', color: 'blue' },
@@ -394,7 +394,7 @@ function AdaptiveMemoryAnimation() {
           transition={{ delay: 0.3 }}
           className="mt-3 p-2.5 rounded-lg bg-mist border border-ink/[0.08] text-[10px] text-accent font-mono"
         >
-          ↑ Rescheduled tomorrow&apos;s standup — you have a focus block at 9am.
+          ↑ Moved Saturday&apos;s shop. Your long run is at 9.
         </motion.div>
       )}
     </div>
@@ -490,9 +490,9 @@ export default function KeelPage() {
             transition={{ duration: 0.7 }}
             className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-ink"
           >
-            Your crew plans the work.
+            Not for your job.
             <br />
-            <span className="text-ink">Then does it.</span>
+            <span className="text-accent">For the rest of your life.</span>
           </motion.p>
         </div>
       </section>
@@ -545,7 +545,7 @@ export default function KeelPage() {
                 </div>
                 <div className="space-y-2.5">
                   {[
-                    { me: true, text: 'Open the Q2 launch file on my computer.' },
+                    { me: true, text: 'Open the lease PDF on my computer.' },
                     { me: false, text: 'Found it. Opening it for you now.' },
                     { me: true, text: 'Save today’s notes to my Documents folder.' },
                     { me: false, text: 'Saved.' },
@@ -619,7 +619,7 @@ export default function KeelPage() {
               <span className="text-ink">you already use.</span>
             </h2>
             <p className="text-ink max-w-xl mx-auto mb-12">
-              Health, fitness, calendar and productivity apps. More are on the way.
+              Health, fitness, calendar and everyday apps. More are on the way.
             </p>
           </motion.div>
 

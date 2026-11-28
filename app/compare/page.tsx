@@ -5,33 +5,31 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Compare Centerboard — Korda Labs',
-  description: 'See how Centerboard compares to Akiflow, Motion, and other productivity tools.',
+  description: 'See how Centerboard compares to Akiflow, Motion, and other planners.',
 }
 
 const comparisons = [
   {
     opponent: 'Akiflow',
     href: '/compare/centerboard-vs-akiflow',
-    description: "Akiflow gathers your tasks. On Centerboard, a crew plans, schedules and does them.",
-    angle: 'Same problem. Completely different approach.',
+    description: "Akiflow gathers your work tasks. Centerboard holds the rest of your life, and a crew does the legwork.",
+    angle: 'One for the workday. One for everything else.',
   },
   {
     opponent: 'Motion',
     href: '/compare/centerboard-vs-motion',
-    description: "Motion schedules your work calendar. Centerboard holds your goals, health and life in the same place.",
+    description: "Motion schedules your workday. Centerboard holds your goals, health and life in one place.",
     angle: 'AI scheduling that goes beyond your calendar.',
   },
   {
     opponent: 'Sunsama',
     href: '/compare/centerboard-vs-sunsama',
-    description: "Sunsama guides daily planning. Centerboard adds a crew of agents and your personal goals.",
+    description: "Sunsama guides a calm workday. Centerboard adds a crew and the rest of your life.",
     angle: 'Daily planning that connects to your whole life.',
   },
 ]
 
 const useCases = [
-  { label: 'For founders', href: '/use-cases/founders', description: "Run the company. Your crew runs the day." },
-  { label: 'For freelancers', href: '/use-cases/freelancers', description: 'Clients, deadlines, calendar. One app.' },
   { label: 'For parents', href: '/use-cases/parents', description: 'The whole house, in one place.' },
   { label: 'For students', href: '/use-cases/students', description: 'Classes, deadlines, a life. One plan.' },
   { label: 'For young professionals', href: '/use-cases/young-professionals', description: 'Do it all. Without holding it all.' },

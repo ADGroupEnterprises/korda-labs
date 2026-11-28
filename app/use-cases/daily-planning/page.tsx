@@ -66,7 +66,7 @@ export default function DailyPlanningPage() {
               <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Manual daily planning</p>
               <ul className="space-y-2.5 text-sm text-ink leading-relaxed">
                 <li>— Open 4+ apps to see what's due</li>
-                <li>— Manually decide what to work on first</li>
+                <li>— Decide by hand what comes first</li>
                 <li>— Drag tasks onto your calendar one by one</li>
                 <li>— Re-plan mid-day when priorities shift</li>
                 <li>— Do it all again tomorrow</li>

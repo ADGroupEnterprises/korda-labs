@@ -15,3 +15,9 @@
 /compare/keel-vs-motion/ /compare/centerboard-vs-motion/ 301
 /compare/keel-vs-sunsama /compare/centerboard-vs-sunsama 301
 /compare/keel-vs-sunsama/ /compare/centerboard-vs-sunsama/ 301
+
+# Centerboard is personal: the work-facing audience pages are retired
+/use-cases/founders /products/centerboard 301
+/use-cases/founders/ /products/centerboard/ 301
+/use-cases/freelancers /products/centerboard 301
+/use-cases/freelancers/ /products/centerboard/ 301

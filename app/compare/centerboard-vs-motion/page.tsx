@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Centerboard vs. Motion — Korda Labs',
-  description: 'Motion schedules when you do the work. On Centerboard, a crew does the work. Feature by feature.',
+  description: 'Motion schedules your workday. Centerboard is built for your life. Feature by feature.',
 }
 
 const rows = [
@@ -48,7 +48,7 @@ export default function KeelVsMotionPage() {
             Centerboard vs. Motion
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Motion is excellent at scheduling work tasks. On Centerboard, a crew schedules too, against your goals and health as well as your calendar.
+            Motion is excellent at scheduling work tasks. Centerboard plans the rest of your life, against your goals and health as well as your calendar.
           </p>
         </div>
       </section>

@@ -89,19 +89,19 @@ function Reunion() {
 
 function Update() {
   const u = useUid()
-  const line = 'M-2 74 C 14 70, 22 62, 36 64 S 56 50, 70 46 S 92 36, 104 24 S 122 14, 132 8'
   return (
     <svg {...box}>
       <defs>
         <linearGradient id={`pa-up${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E7F0FA" /></linearGradient>
-        <linearGradient id={`pa-up-a${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3D64AE" stopOpacity="0.45" /><stop offset="1" stopColor="#A7D7FF" stopOpacity="0" /></linearGradient>
-        <linearGradient id={`pa-up-l${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#A7D7FF" /><stop offset="1" stopColor="#3D64AE" /></linearGradient>
+        <linearGradient id={`pa-up-l${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FBEBDC" /><stop offset="1" stopColor="#F2B8AE" /></linearGradient>
       </defs>
       <rect width="128" height="96" fill={`url(#pa-up${u})`} />
-      {[24, 44, 64].map((y) => <path key={y} d={`M0 ${y}H128`} stroke="#0F2942" strokeOpacity="0.06" />)}
-      <path d={`${line} V100 H-2Z`} fill={`url(#pa-up-a${u})`} />
-      <path d={line} fill="none" stroke={`url(#pa-up-l${u})`} strokeWidth="3" strokeLinecap="round" />
-      <circle cx="104" cy="24" r="8" fill="#3D64AE" opacity="0.18" /><circle cx="104" cy="24" r="4" fill="#3D64AE" stroke="#fff" strokeWidth="2" />
+      <g transform="rotate(-9 96 40)">
+        <rect x="62" y="16" width="62" height="42" rx="5" fill="#fff" stroke="#3D64AE" strokeOpacity="0.4" />
+        <rect x="106" y="21" width="12" height="14" rx="2" fill={`url(#pa-up-l${u})`} />
+        <path d="M70 34h26M70 41h20M70 48h14" stroke="#0F2942" strokeOpacity="0.16" strokeWidth="2.5" strokeLinecap="round" />
+      </g>
+      <circle cx="112" cy="78" r="16" fill="#A7D7FF" opacity="0.35" />
     </svg>
   )
 }

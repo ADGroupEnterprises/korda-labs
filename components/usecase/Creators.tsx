@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal'
 import { useScrub, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, Buttons, PageEnd, mono, type Agent, type Stage } from './kit'
 
-/* Creators. The work is a pipeline, so the page is one: a board with a card on the move, the
+/* Creators. Making things is a pipeline, so the page is one: a board with a card on the move, the
    paperwork your crew takes off the desk, and a look through the glasses you might wear later. */
 
 type Card = { t: string; meta?: string; agent?: Agent; flag?: string }
@@ -12,7 +12,7 @@ const COLS: { name: string; slot?: boolean; cards: Card[] }[] = [
   { name: 'Ideas', cards: [{ t: 'Why your wrists hurt' }, { t: 'One-bag travel setup' }] },
   { name: 'Script', slot: true, cards: [{ t: 'Standing desks: what people ask', meta: 'Brief attached · 4 sources', agent: 'research' }] },
   { name: 'Shoot', cards: [{ t: 'Cable management', meta: 'Tue · 10 to 1' }] },
-  { name: 'Edit', cards: [{ t: 'Budget monitors', meta: 'Thu · 1 to 5, held', agent: 'bob', flag: 'Sponsor draft due Thu' }] },
+  { name: 'Edit', cards: [{ t: 'Budget monitors', meta: 'Thu · 1 to 5, held', agent: 'bob' }] },
   { name: 'Publish', cards: [{ t: 'Keyboard sounds', meta: 'Fri · 9:00 am' }] },
 ]
 
@@ -69,7 +69,7 @@ function Desk() {
         <Reveal className="text-center mb-12 sm:mb-16">
           <div className="mb-4"><When k="now" /></div>
           <h2 className="font-display font-bold text-ink text-3xl sm:text-5xl tracking-tight">Off your desk.</h2>
-          <p className="text-ink-soft text-lg mt-3">You make. Your crew looks things up, chases and schedules.</p>
+          <p className="text-ink-soft text-lg mt-3">You make. Your crew looks things up and keeps the time clear.</p>
         </Reveal>
         <div ref={ref} className="fan relative space-y-6 lg:space-y-0 lg:h-[23rem]" style={{ ['--p' as string]: 0 }}>
           <div className={paper} style={{ ['--dx' as string]: '-19.5rem', ['--r0' as string]: '-7deg', ['--r1' as string]: '-3deg', ['--rm' as string]: '-1.5deg' }}>
@@ -79,16 +79,16 @@ function Desk() {
             <p className="mt-4 pt-3 border-t border-ink/[0.07] text-xs text-ink-soft">6 questions · 4 sources</p>
           </div>
           <div className={`${paper} lg:z-10`} style={{ ['--dx' as string]: '0rem', ['--r0' as string]: '2deg', ['--r1' as string]: '0deg', ['--rm' as string]: '1deg' }}>
-            <p className={`${mono} text-accent flex items-center gap-2 mb-3`}><Face agent="bob" size={22} />Partners · Bob</p>
+            <p className={`${mono} text-accent flex items-center gap-2 mb-3`}><Face agent="bob" size={22} />The week · Bob</p>
             <ul className="text-sm">
-              {[['Northdesk', 'Draft', 'Thu', true], ['Lumen Audio', 'Final cut', 'Dec 2', false], ['Oak & Iron', 'Invoice', 'Dec 5', false]].map(([n, w, d, hot]) => (
+              {[['Shoot', 'Tue', '10 to 1', false], ['Edit', 'Thu', '1 to 5', true], ['Publish', 'Fri', '9:00 am', false]].map(([n, d, t, hot]) => (
                 <li key={String(n)} className="flex items-center gap-2 py-2.5 border-b border-ink/[0.07] last:border-0">
-                  <span className={`w-2 h-2 rounded-full ${hot ? 'bg-brass plan-pulse' : 'bg-ink/15'}`} />
-                  <span className="font-semibold text-ink flex-1">{n}</span><span className="text-ink-soft">{w}</span><span className={`font-mono text-xs w-12 text-right ${hot ? 'text-copper font-semibold' : 'text-ink-soft'}`}>{d}</span>
+                  <span className={`w-2 h-2 rounded-full ${hot ? 'bg-accent plan-pulse' : 'bg-ink/15'}`} />
+                  <span className="font-semibold text-ink flex-1">{n}</span><span className="text-ink-soft">{d}</span><span className={`font-mono text-xs w-16 text-right ${hot ? 'text-accent font-semibold' : 'text-ink-soft'}`}>{t}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-ink-soft">Northdesk wants a draft the day you edit.</p>
+            <p className="mt-3 text-xs text-ink-soft">Thursday afternoon is held. Nothing else lands in it.</p>
           </div>
           <div className={paper} style={{ ['--dx' as string]: '19.5rem', ['--r0' as string]: '8deg', ['--r1' as string]: '3deg', ['--rm' as string]: '-1deg' }}>
             <p className={`${mono} text-accent mb-3`}>Shot list · from your script</p>
@@ -111,7 +111,7 @@ const NEXT: { glyph: string; name: string; k: Stage; line: string }[] = [
   { glyph: 'camera', name: 'Camera and drive', k: 'later', line: 'Footage lands. The edit task opens itself.' },
   { glyph: 'robot', name: 'Camera rig', k: 'later', line: 'It moves to the next shot on your list by itself.' },
   { glyph: 'share', name: 'Your channels', k: 'later', line: 'One publish time, everywhere you post.' },
-  { glyph: 'crews', name: 'Sponsor crews', k: 'next', line: 'Your crew and theirs agree the draft date.' },
+  { glyph: 'crews', name: 'Collaborator crews', k: 'next', line: 'Your crew and a friend’s crew find a shoot day.' },
   { glyph: 'text', name: 'Text', k: 'next', line: 'An idea at a red light goes to the backlog.' },
   { glyph: 'notebook', name: 'Notebook', k: 'next', line: 'A storyboard on paper becomes the shot list.' },
 ]

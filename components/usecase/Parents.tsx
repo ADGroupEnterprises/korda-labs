@@ -16,7 +16,7 @@ const PEOPLE = [
 ]
 type Ev = { p: number; d: number; t: string; w: string; state?: 'clash' | 'ghost' | 'note' }
 const EVENTS: Ev[] = [
-  { p: 0, d: 0, t: '2:00', w: 'Budget review' },
+  { p: 0, d: 0, t: '7:00', w: 'Book club' },
   { p: 0, d: 2, t: '5:30', w: 'Parent-teacher' },
   { p: 0, d: 3, t: '3:30', w: 'Dentist, Maya' },
   { p: 0, d: 3, t: '3:45', w: 'Soccer pickup', state: 'clash' },

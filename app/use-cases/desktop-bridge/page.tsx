@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const features = [
   { title: 'Local file access', body: "Read and organize files on your home computer, even when you're away. Only the folders you approve." },
-  { title: 'Run things at home', body: 'Start a script, an export or an app on your computer from wherever you are.' },
+  { title: 'Run things at home', body: 'Start a backup, a download or an app on your computer from wherever you are.' },
   { title: 'iCloud & local storage', body: 'Save to iCloud Drive and folders on your computer. No extra sign-in needed.' },
   { title: 'Encrypted', body: 'Everything Bridge sends is encrypted, and only you hold the keys. Our servers never see what is in your files.' },
   { title: 'Always on', body: 'Bridge stays connected, so work reaches your computer and results come back right away.' },
@@ -31,7 +31,7 @@ export default function DesktopBridgePage() {
             <span className="text-ink">from anywhere.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Bridge connects your home computer to Centerboard. From your phone or the office, your crew can open your files, tidy folders and start tasks there.
+            Bridge connects your home computer to Centerboard. From your phone, wherever you are, your crew can open your files, tidy folders and start tasks there.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
@@ -51,7 +51,7 @@ export default function DesktopBridgePage() {
             <div className="p-6 rounded-2xl glass">
               <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Every other AI tool</p>
               <p className="text-ink text-sm leading-relaxed">
-                Lives in the cloud. Can&apos;t touch your local files. Can&apos;t run your scripts. Can&apos;t access the apps
+                Lives in the cloud. Can&apos;t touch your local files. Can&apos;t access the apps
                 installed on your machine. The moment you close the browser, it stops.
               </p>
             </div>
@@ -85,11 +85,11 @@ export default function DesktopBridgePage() {
             <p className="text-xs font-medium tracking-widest uppercase text-ink mb-6">Example workflow</p>
             <div className="space-y-3">
               {[
-                { label: 'You\'re at the office', detail: 'Phone in hand. Home machine sitting at your desk.' },
-                { label: "Ask Zoe: \"Run my weekly export\"", detail: 'Typed or spoken, from your phone.' },
+                { label: 'You\'re at the airport', detail: 'Phone in hand. Your computer is at home.' },
+                { label: "Ask Zoe: \"Send me my passport scan\"", detail: 'Typed or spoken, from your phone.' },
                 { label: 'Bridge receives the task', detail: 'Sent to your computer right away.' },
-                { label: 'It runs in the folder you approved', detail: 'The result is saved and logged.' },
-                { label: 'Results delivered to your phone', detail: 'CSV exported, notification sent, task marked complete.' },
+                { label: 'It looks in the folder you approved', detail: 'Nowhere else.' },
+                { label: 'The file arrives on your phone', detail: 'Found, sent and logged.' },
               ].map((step, i) => (
                 <div key={i} className="flex gap-4">
                   <span className="text-ink text-xs font-mono flex-shrink-0 mt-0.5">{String(i + 1).padStart(2, '0')}</span>

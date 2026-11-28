@@ -60,7 +60,7 @@ export default function KeelVsSunsamaPage() {
             Centerboard vs. Sunsama
           </h1>
           <p className="text-ink text-lg leading-relaxed max-w-2xl mx-auto">
-            Sunsama is excellent at mindful daily planning. On Centerboard, a crew plans the day too, with your goals in view, then does the work.
+            Sunsama is excellent at a calm, mindful workday. Centerboard plans the rest of your life, with your goals in view and a crew to do the legwork.
           </p>
         </div>
       </section>

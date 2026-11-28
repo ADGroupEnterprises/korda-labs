@@ -18,10 +18,10 @@ const posts = [
   },
   {
     slug: 'why-time-blocking-isnt-enough',
-    title: 'Why scheduling your work isn\'t the same as doing your work',
-    excerpt: "Motion blocks time. Akiflow gathers tasks. The research, the brief and the follow-ups are still yours, unless a crew takes them.",
+    title: 'Why planning your week is not the same as living it',
+    excerpt: "A calendar blocks time. A to-do app gathers tasks. The errands, the bookings and the follow-ups are still yours, unless a crew takes them.",
     date: 'Coming soon',
-    tag: 'Productivity',
+    tag: 'Everyday',
   },
   {
     slug: 'proactive-ai-what-7am-briefings-actually-look-like',
@@ -38,9 +38,9 @@ const posts = [
     tag: 'Security',
   },
   {
-    slug: 'akiflow-motion-notion-why-professionals-still-feel-scattered',
-    title: 'Akiflow, Motion, Notion — why organizing work isn\'t the same as finishing it',
-    excerpt: "Three tools, each excellent at what they do. None of them do the work. That gap is where a crew comes in.",
+    slug: 'work-planners-and-the-rest-of-your-week',
+    title: 'Work planners are built for work. What about the rest of your week?',
+    excerpt: "Three tools, each excellent at the workday. None was built for the school run, the lease or the reunion. That gap is where a crew comes in.",
     date: 'Coming soon',
     tag: 'Comparison',
   },

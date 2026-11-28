@@ -11,7 +11,7 @@ export const PINS = [
   { id: 'goal', dark: true, title: 'Goal', big: '62%', sub: 'Half marathon' },
   { id: 'study', dark: false, title: 'O-Chem II', big: 'Tue 8:00', sub: 'Ch. 7 · 60 min' },
   { id: 'reunion', dark: false, title: 'Reunion', big: '6 of 8', sub: 'Sat, Dec 12' },
-  { id: 'update', dark: false, title: 'Investor update', big: 'Draft v2', sub: 'Needs your OK' },
+  { id: 'update', dark: false, title: 'Holiday letter', big: 'Draft v2', sub: 'Needs your OK' },
   { id: 'shelf', dark: true, title: 'Bookshelf', big: '11 parts', sub: 'Shop · Sat 2 pm' },
 ] as const
 

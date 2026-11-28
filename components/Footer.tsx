@@ -23,8 +23,6 @@ const columns = [
   {
     title: 'Who it is for',
     links: [
-      { label: 'Founders', href: '/use-cases/founders' },
-      { label: 'Freelancers', href: '/use-cases/freelancers' },
       { label: 'Parents', href: '/use-cases/parents' },
       { label: 'Students', href: '/use-cases/students' },
       { label: 'Young professionals', href: '/use-cases/young-professionals' },

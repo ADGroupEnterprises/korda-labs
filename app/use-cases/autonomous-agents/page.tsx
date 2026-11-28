@@ -6,7 +6,7 @@ import UseCaseLinks from '@/components/UseCaseLinks'
 
 export const metadata: Metadata = {
   title: 'Autonomous Agents — Centerboard by Korda Labs',
-  description: "Agents that research, write and finish the job. Nothing runs without your say, and every step is logged.",
+  description: "Agents that research, write and get things done. Nothing runs without your say, and every step is logged.",
 }
 
 const capabilities = [
@@ -25,7 +25,7 @@ const capabilities = [
   {
     tag: 'Integrations',
     title: 'Connect to anything',
-    body: "Calendar, Notion, Todoist, Gmail, Apple Health, Strava, Spotify, GitHub, Zapier and more.",
+    body: "Calendar, Notion, Todoist, Gmail, Apple Health, Strava, Spotify, Kindle and more.",
     detail: "Each connection is off until you turn it on.",
   },
   {
@@ -55,7 +55,7 @@ const workflowExamples = [
     ],
   },
   {
-    name: 'Founder weekly review',
+    name: 'Sunday reset',
     steps: [
       'Every Sunday, your crew reviews your week',
       'Analyzes completed tasks, goal progress, and time spent',
@@ -66,14 +66,14 @@ const workflowExamples = [
     ],
   },
   {
-    name: 'Freelancer client workflow',
+    name: 'Moving apartments',
     steps: [
-      'New client project added to Notion',
-      'Bob breaks it into deliverables',
-      'Schedules work blocks around your other commitments',
-      'Bob tracks deadlines and sends reminders',
-      'Research agent prepares briefs when needed',
-      'You do the work. Your crew manages the logistics',
+      'You say: "We move on the 28th"',
+      'Bob breaks it into a checklist',
+      'Fits the boxes, the truck and the address changes around your week',
+      'Bob tracks the dates and sends reminders',
+      'A researcher compares three movers',
+      'You pack. Your crew manages the logistics',
     ],
   },
 ]
@@ -88,10 +88,10 @@ export default function AutonomousAgentsPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Agents that
             <br />
-            <span className="text-ink">finish the job.</span>
+            <span className="text-ink">get it done.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Hand off a job and get it back finished. The result lands in your storage. Nothing runs without your say, and every step is logged.
+            Hand something off and get it back finished. The result lands in your storage. Nothing runs without your say, and every step is logged.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
