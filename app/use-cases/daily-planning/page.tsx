@@ -32,7 +32,7 @@ export default function DailyPlanningPage() {
       {/* Hero */}
       <section className="relative py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-accent eyebrow mb-4">Use case</p>
+          <p className="text-copper eyebrow mb-4">Use case</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             A briefing at 7.
             <br />
@@ -73,7 +73,7 @@ export default function DailyPlanningPage() {
               </ul>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">With a crew</p>
+              <p className="eyebrow text-copper mb-3">With a crew</p>
               <ul className="space-y-2.5 text-sm text-ink leading-relaxed">
                 <li>✓ Agents review your goals, calendar, and health overnight</li>
                 <li>✓ Wake up to a prioritized, scheduled day</li>
@@ -90,7 +90,7 @@ export default function DailyPlanningPage() {
       <section className="py-8 px-6 pb-32">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16">
-            <p className="text-accent eyebrow mb-4">The ritual — automated</p>
+            <p className="text-copper eyebrow mb-4">The ritual — automated</p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
               The planning that used to take
               <br />

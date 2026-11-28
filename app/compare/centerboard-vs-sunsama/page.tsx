@@ -55,7 +55,7 @@ export default function KeelVsSunsamaPage() {
       {/* Hero */}
       <section className="relative py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-accent eyebrow mb-4">Compare</p>
+          <p className="text-copper eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Centerboard vs. Sunsama
           </h1>
@@ -77,7 +77,7 @@ export default function KeelVsSunsamaPage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">Centerboard</p>
+              <p className="eyebrow text-copper mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
                 Plans the day like Sunsama, then connects it to your goals,
                 health and life. Your crew plans against all of it.
@@ -93,7 +93,7 @@ export default function KeelVsSunsamaPage() {
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
             <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
             <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Sunsama</div>
-            <div className="eyebrow text-accent text-center">Centerboard</div>
+            <div className="eyebrow text-copper text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">

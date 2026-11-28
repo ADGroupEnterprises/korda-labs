@@ -45,7 +45,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/70 bg-white/45 backdrop-blur-md pt-16 pb-10 px-6">
+    <footer className="relative border-t border-copper/15 bg-white/45 backdrop-blur-md pt-16 pb-10 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-14">
           <div className="col-span-2">
@@ -57,11 +57,11 @@ export default function Footer() {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="eyebrow text-ink-soft mb-4">{col.title}</p>
+              <p className="eyebrow text-copper mb-4">{col.title}</p>
               <ul className="space-y-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-ink hover:text-accent transition-colors">
+                    <Link href={l.href} className="text-sm text-ink hover:text-copper transition-colors">
                       {l.label}
                     </Link>
                   </li>
@@ -71,7 +71,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-8 border-t border-ink/[0.08]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-8 border-t border-copper/15">
           {/* Trust-moment signature: "Centerboard by Korda Labs" */}
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-2">
@@ -87,13 +87,13 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             <a href="https://www.linkedin.com/company/korda-labs/about/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-              className="text-ink-soft hover:text-accent transition-colors">
+              className="text-ink-soft hover:text-copper transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
               </svg>
             </a>
             <a href="https://x.com/KordaLabs" target="_blank" rel="noopener noreferrer" aria-label="X"
-              className="text-ink-soft hover:text-accent transition-colors">
+              className="text-ink-soft hover:text-copper transition-colors">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>

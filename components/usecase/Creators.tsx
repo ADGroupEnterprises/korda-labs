@@ -164,7 +164,7 @@ export default function Creators() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] gap-8 lg:gap-14 items-end">
             <div>
-              <p style={{ animationDelay: '0.05s' }} className="rise text-accent eyebrow mb-4">For creators</p>
+              <p style={{ animationDelay: '0.05s' }} className="rise text-copper eyebrow mb-4">For creators</p>
               <h1 style={{ animationDelay: '0.12s' }} className="rise text-[2.6rem] sm:text-6xl xl:text-7xl font-display font-bold tracking-tight leading-[1.02]">
                 Make the thing.
                 <br />

@@ -3,6 +3,8 @@ import Hero from '@/components/Hero'
 import AppCloud from '@/components/AppCloud'
 import UseCaseLinks from '@/components/UseCaseLinks'
 import ScrollStory from '@/components/ScrollStory'
+import PrivacyDeck from '@/components/PrivacyDeck'
+import Reveal from '@/components/Reveal'
 import { APP_SIGNUP_URL } from '@/lib/links'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
@@ -151,7 +153,7 @@ const integrationCategories = [
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-accent eyebrow mb-4">{children}</p>
+    <p className="text-copper eyebrow mb-4">{children}</p>
   )
 }
 
@@ -286,7 +288,7 @@ function KeelFeaturesHeader() {
       transition={{ duration: 0.6 }}
       className="text-center mb-16"
     >
-      <p className="text-accent eyebrow mb-4">What it does</p>
+      <p className="text-copper eyebrow mb-4">What it does</p>
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
         Your whole day.
         <br />
@@ -439,7 +441,7 @@ function KeelHowItWorksHeader() {
       transition={{ duration: 0.6 }}
       className="text-center mb-20"
     >
-      <p className="text-accent eyebrow mb-4">How it works</p>
+      <p className="text-copper eyebrow mb-4">How it works</p>
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
         Five steps.
         <br />
@@ -453,8 +455,6 @@ export default function KeelPage() {
   const heroRef = useRef(null)
   const bridgeRef = useRef(null)
   const bridgeInView = useInView(bridgeRef, { once: true, margin: '-100px' })
-  const privacyRef = useRef(null)
-  const privacyInView = useInView(privacyRef, { once: true, margin: '-100px' })
   const intRef = useRef(null)
   const intInView = useInView(intRef, { once: true, margin: '-100px' })
 
@@ -541,7 +541,7 @@ export default function KeelPage() {
               <div className="relative rounded-3xl glass p-6 sm:p-8">
                 <div className="flex items-center gap-2 mb-5">
                   <span className="w-2 h-2 rounded-full bg-[#3FA672]" />
-                  <span className="eyebrow text-accent">Bridge · Connected</span>
+                  <span className="eyebrow text-copper">Bridge · Connected</span>
                 </div>
                 <div className="space-y-2.5">
                   {[
@@ -627,50 +627,25 @@ export default function KeelPage() {
         </div>
       </section>
 
-      {/* Privacy & Control */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      {/* Privacy & Control: floating cards, one open at a time */}
+      <section className="relative py-28 sm:py-32 px-6 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
-        <div className="max-w-5xl mx-auto" ref={privacyRef}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={privacyInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mb-6">
-                What private
-                <br />
-                <span className="text-accent">means here.</span>
-              </h2>
-              <p className="text-ink leading-relaxed">
-                Never sold. Never used for training. Off until you turn it on.
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={privacyInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="grid grid-cols-2 gap-3"
-            >
-              {[
-                { title: 'Never sold', desc: 'Your data is not for sale, to anyone.' },
-                { title: 'Bring your own models', desc: 'Use OpenAI, Anthropic, Gemini, or a model on your own machine.' },
-                { title: 'Use a plan you already have', desc: 'Where a provider allows it, sign in with the plan you already pay for, starting with Claude.' },
-                { title: 'Never used for training', desc: 'Your conversations and data are never used to train a model.' },
-                { title: 'Off until you turn it on', desc: 'Nothing runs on its own until you switch it on.' },
-                { title: 'You set the boundaries', desc: 'Choose the folders, sites and services each agent can touch.' },
-                { title: 'On the record', desc: 'Every action is logged, and you can review it.' },
-                { title: 'Leave with your work', desc: 'No lock-in. What you make is yours to take.' },
-                { title: 'Confidential stays home', plan: 'Apps', desc: 'Confidential work runs only on your own computer, through Bridge.' },
-              ].map((item, i) => (
-                <div key={i} className="p-4 rounded-xl glass">
-                  <div className="font-medium text-ink text-sm mb-1">{item.title}</div>
-                  <div className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-accent mb-1.5">{'plan' in item ? 'Apps plan' : 'Every plan'}</div>
-                  <div className="text-ink text-xs leading-relaxed">{item.desc}</div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-12 mb-10 lg:mb-4 max-w-[26rem] lg:max-w-none mx-auto">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
+              What private
+              <br />
+              <span className="text-accent">means here.</span>
+            </h2>
+            <p className="text-ink-soft leading-relaxed lg:text-right lg:pb-1.5">
+              Never sold. Never used for training. Off until you turn it on.
+              <br />
+              <span className="text-copper font-semibold">Pick a card to open it.</span>
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <PrivacyDeck />
+          </Reveal>
         </div>
       </section>
 

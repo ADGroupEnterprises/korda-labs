@@ -1,12 +1,14 @@
 'use client'
 import { useRef } from 'react'
-import { useScrub, smooth } from '@/lib/useScrub'
+import { useGlide, smooth } from '@/lib/useScrub'
 import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
 import { GLYPH, tones } from '@/components/AppCloud'
 
 /* How Centerboard is built, told by scrolling: the section pins, and the picture assembles in
-   five beats (backbone, apps, crew, channels, what comes next) as the page moves. Progress is written to CSS variables
-   once per frame; every moving part reads them, so there is no re-render while scrolling. */
+   five beats (backbone, apps, crew, channels, what comes next) as the page moves. Progress glides
+   toward the scroll position and is written to CSS variables once per frame; every moving part
+   reads them, so there is no re-render while scrolling. A button in the bottom right says there is
+   more and steps to the next beat, because a pinned screen can look like the end of the page. */
 
 const STEPS = [
   { title: 'One backbone.', body: 'Your goals, plans and information. Off until you turn it on.' },
@@ -15,6 +17,9 @@ const STEPS = [
   { title: 'Wherever you are.', body: 'Web today. Desktop and phone with Apps. Text soon.' },
   { title: 'Whatever you use.', body: 'A paper notebook. Your home. What comes after. On the horizon.' },
 ]
+
+// Where each beat has settled, as a share of the scroll run: the cue button steps to these.
+const STOPS = [0.25, 0.45, 0.7, 0.97]
 
 const HOLDS = ['Goals', 'Plans', 'Calendar', 'Memory', 'Permissions']
 
@@ -64,9 +69,14 @@ const part = (beat: string, i: number) => `clamp(0, calc(var(${beat}) * 2.4 - ${
 
 export default function ScrollStory() {
   const ref = useRef<HTMLElement>(null)
-  useScrub(ref, (rect, vh, still) => {
+  const cue = useRef<HTMLButtonElement>(null)
+  const cueLabel = useRef<HTMLSpanElement>(null)
+  const cueCount = useRef<HTMLSpanElement>(null)
+  const beat = useRef(-1)
+
+  useGlide(ref, (rect, vh) => -rect.top / Math.max(1, rect.height - vh), (p, still) => {
     const el = ref.current!
-    const raw = still ? 1 : -rect.top / Math.max(1, rect.height - vh)
+    const raw = still ? 1 : p
     const set = (k: string, v: number) => el.style.setProperty(k, v.toFixed(3))
     set('--s1', smooth((raw + 0.2) / 0.22))
     const apps = smooth((raw - 0.13) / 0.16), pull = smooth((raw - 0.5) / 0.08)
@@ -74,14 +84,36 @@ export default function ScrollStory() {
     set('--s3', smooth((raw - 0.33) / 0.16))
     set('--s4', smooth((raw - 0.57) / 0.17))
     set('--s5', smooth((raw - 0.8) / 0.16))
-    const to2 = smooth((raw - 0.12) / 0.06), to3 = smooth((raw - 0.32) / 0.06), to4 = smooth((raw - 0.53) / 0.06), to5 = smooth((raw - 0.78) / 0.06)
+    const to2 = smooth((raw - 0.11) / 0.08), to3 = smooth((raw - 0.31) / 0.08), to4 = smooth((raw - 0.52) / 0.08), to5 = smooth((raw - 0.77) / 0.08)
     set('--a1', still ? 1 : 1 - to2)
     set('--a2', still ? 1 : to2 * (1 - to3))
     set('--a3', still ? 1 : to3 * (1 - to4))
     set('--a4', still ? 1 : to4 * (1 - to5))
     set('--a5', still ? 1 : to5)
     set('--bar', Math.min(1, Math.max(0, raw)))
+
+    // The cue: up while the story is pinned, and it names the beat you are on.
+    const on = !still && raw > -0.04 && raw < 0.99
+    const now = !on ? -1 : raw < 0.15 ? 0 : raw < 0.35 ? 1 : raw < 0.56 ? 2 : raw < 0.81 ? 3 : 4
+    if (now !== beat.current && cue.current) {
+      beat.current = now
+      cue.current.dataset.on = on ? '1' : '0'
+      cue.current.tabIndex = on ? 0 : -1
+      if (on) {
+        if (cueCount.current) cueCount.current.textContent = `${now + 1} / ${STEPS.length}`
+        if (cueLabel.current) cueLabel.current.textContent = now === STEPS.length - 1 ? 'More below' : 'Keep scrolling'
+      }
+    }
   })
+
+  // The cue is also a button: it moves the page to the next beat, and past the story after the last.
+  const next = () => {
+    const el = ref.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY, run = el.offsetHeight - window.innerHeight
+    const to = beat.current >= STOPS.length ? top + el.offsetHeight - 80 : top + run * STOPS[Math.max(0, beat.current)]
+    window.scrollTo({ top: to, behavior: 'smooth' })
+  }
 
   return (
     <section ref={ref} id="how-it-is-built" className="story relative px-6" style={{ ['--s1' as string]: 0, ['--s2' as string]: 0, ['--s3' as string]: 0, ['--s4' as string]: 0, ['--s5' as string]: 0, ['--a5' as string]: 0, ['--a1' as string]: 1, ['--a2' as string]: 0, ['--a3' as string]: 0, ['--a4' as string]: 0, ['--bar' as string]: 0 }}>
@@ -89,7 +121,7 @@ export default function ScrollStory() {
         {/* The three beats */}
         <div className="relative lg:pl-7">
           <span className="hidden lg:block absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-ink/10 overflow-hidden" aria-hidden="true">
-            <span className="block w-full h-full bg-accent origin-top" style={{ transform: 'scaleY(var(--bar))' }} />
+            <span className="block w-full h-full bg-copper origin-top" style={{ transform: 'scaleY(var(--bar))' }} />
           </span>
           <ol className="story-steps">
             {STEPS.map((s, i) => (
@@ -182,6 +214,16 @@ export default function ScrollStory() {
           ))}
         </div>
       </div>
+
+      <button ref={cue} type="button" onClick={next} data-on="0" tabIndex={-1} className="story-cue" aria-label="Keep scrolling. Go to the next step.">
+        <span className="story-cue-text">
+          <span ref={cueLabel}>Keep scrolling</span>
+          <span ref={cueCount} className="story-cue-count">1 / 5</span>
+        </span>
+        <span className="story-cue-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2.5v10.5M3.5 8.8L8 13.2l4.5-4.4" /></svg>
+        </span>
+      </button>
     </section>
   )
 }

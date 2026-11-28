@@ -84,7 +84,7 @@ export default function AutonomousAgentsPage() {
       {/* Hero */}
       <section className="relative py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-accent eyebrow mb-4">Autonomous agents</p>
+          <p className="text-copper eyebrow mb-4">Autonomous agents</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Agents that
             <br />
@@ -111,7 +111,7 @@ export default function AutonomousAgentsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-24">
             {capabilities.map((cap, i) => (
               <div key={i} className="p-6 rounded-2xl glass">
-                <p className="text-accent eyebrow mb-3">{cap.tag}</p>
+                <p className="text-copper eyebrow mb-3">{cap.tag}</p>
                 <h3 className="text-ink font-medium mb-2">{cap.title}</h3>
                 <p className="text-ink text-sm leading-relaxed mb-3">{cap.body}</p>
                 <p className="text-ink text-xs leading-relaxed border-t border-ink/[0.08] pt-3">{cap.detail}</p>
@@ -150,7 +150,7 @@ export default function AutonomousAgentsPage() {
 
           {/* Safety note */}
           <div className="p-6 rounded-2xl glass mb-12">
-            <p className="eyebrow text-accent mb-3">Built-in safety model</p>
+            <p className="eyebrow text-copper mb-3">Built-in safety model</p>
             <p className="text-ink text-sm leading-relaxed">
               Everything is off until you turn it on. You choose what each agent can reach and where work is saved.
               Every action is logged. One tap stops a running agent.

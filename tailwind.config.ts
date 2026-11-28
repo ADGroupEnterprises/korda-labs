@@ -2,7 +2,8 @@ import type { Config } from 'tailwindcss'
 
 // Harbor palette (brand architecture v2.0) — drawn from Zoe the otter and the Keel mark.
 // Sailcloth ground, deep-navy ink, coat-blue accent, sky + mist surfaces,
-// copper/brass kept as the small warm accent (Korda compass, Keel wordmark, Zoe's fur).
+// Brown is the Korda Labs logo's own colour: it marks the company and the wayfinding (labels,
+// progress, 'you are here'). Blue stays the product and the action.
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -31,7 +32,9 @@ const config: Config = {
           DEFAULT: '#0F2942', // Deep water — text
           soft: '#49617B',
         },
-        copper: '#9A6646',    // Keel wordmark / fur — warm accent, small doses
+        copper: '#8A4E28',    // Korda Labs logo brown — labels, wayfinding, the company
+        walnut: '#3D2817',    // Korda Labs wordmark — brown at its darkest
+        oak: '#F4E7DA',       // brown as a tint, for quiet fills
         brass: '#E0A96D',     // cap badge
         blush: '#F2B8AE',
         sand: '#FBEBDC',

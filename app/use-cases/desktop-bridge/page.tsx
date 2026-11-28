@@ -24,7 +24,7 @@ export default function DesktopBridgePage() {
       {/* Hero */}
       <section className="relative py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-accent eyebrow mb-4">Bridge</p>
+          <p className="text-copper eyebrow mb-4">Bridge</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Your home machine,
             <br />
@@ -56,7 +56,7 @@ export default function DesktopBridgePage() {
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-accent mb-3">Centerboard + Bridge</p>
+              <p className="eyebrow text-copper mb-3">Centerboard + Bridge</p>
               <p className="text-ink text-sm leading-relaxed">
                 Your home computer is there when your crew needs it: your files, your apps.
                 Encrypted, and limited to the folders you approve.

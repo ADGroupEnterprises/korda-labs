@@ -23,7 +23,7 @@ export function KordaHero() {
         </div>
         <h1 style={{ animationDelay: '0.2s' }} className="rise font-display font-bold text-ink text-[2.75rem] leading-[1.02] sm:text-7xl xl:text-[5.25rem] mb-7">
           Bridging AI to the life{' '}
-          <span className="text-accent sm:block">you already live.</span>
+          <span className="text-copper sm:block">you already live.</span>
         </h1>
         <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-2xl leading-relaxed text-ink-soft max-w-3xl mx-auto mb-10">
           A new world of AI is arriving fast. Korda Labs builds the products that bring it to you: personal, private, and <span className="text-ink">built around what you do.</span>
@@ -32,7 +32,7 @@ export function KordaHero() {
           <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300">
             Meet Centerboard
           </Link>
-          <Link href="/believe" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full btn-glass text-ink hover:text-accent transition-all duration-300">
+          <Link href="/believe" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full btn-glass text-ink hover:text-copper transition-all duration-300">
             What we believe
           </Link>
         </div>
@@ -48,7 +48,7 @@ export function BridgeSection() {
     <section className="relative px-6 py-24 sm:py-32">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-ink mb-7">
-          Two worlds. <span className="hl">One crossing.</span>
+          Two worlds. <span className="hl-warm">One crossing.</span>
         </h2>
         <p className="text-xl sm:text-2xl leading-relaxed text-ink-soft">
           AI gets more capable by the month. Putting it to use still takes time most people don&apos;t have. We build the crossing, so the new tools reach <span className="text-ink">the life you already have.</span>
@@ -90,7 +90,7 @@ export function KordaSection() {
       </div>
 
       <p className="relative text-center mt-12">
-        <Link href="/believe" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full btn-glass text-ink font-semibold hover:text-accent transition-colors">
+        <Link href="/believe" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full btn-glass text-ink font-semibold hover:text-copper transition-colors">
           What we believe <Arrow />
         </Link>
       </p>

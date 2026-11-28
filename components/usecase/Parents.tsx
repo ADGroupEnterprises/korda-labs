@@ -1,7 +1,7 @@
 'use client'
 import { useRef, type ReactNode } from 'react'
 import Reveal from '@/components/Reveal'
-import { useScrub, clamp01 } from '@/lib/useScrub'
+import { useGlide, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, HeroCopy, PageEnd, You, Says, mono, type Stage } from './kit'
 
 /* Parents. The page is the house: first the week by person, with the clash the crew caught, then a
@@ -113,10 +113,9 @@ const Sms = ({ you, reply }: { you: string; reply: string }) => (
 function House() {
   const ref = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  useScrub(ref, (rect, vh, still) => {
+  useGlide(ref, (rect, vh) => clamp01(-rect.top / Math.max(1, rect.height - vh)), (p, still) => {
     if (still) return
     const el = ref.current!, t = track.current!
-    const p = clamp01(-rect.top / Math.max(1, rect.height - vh))
     const max = Math.max(0, t.scrollWidth - el.clientWidth)
     t.style.transform = `translate3d(${-p * max}px, 0, 0)`
     el.style.setProperty('--p', p.toFixed(3))
@@ -130,7 +129,7 @@ function House() {
             <p className="text-ink-soft text-lg mt-2">Where the plan is headed, room by room.</p>
           </div>
           <span className="hidden sm:block w-40 h-[3px] rounded-full bg-ink/10 overflow-hidden mb-3" aria-hidden="true">
-            <span className="block h-full bg-accent origin-left" style={{ transform: 'scaleX(var(--p))' }} />
+            <span className="block h-full bg-copper origin-left" style={{ transform: 'scaleX(var(--p))' }} />
           </span>
         </div>
         <div ref={track} className="rail-track flex gap-4 sm:gap-5 w-max px-6 lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] will-change-transform">

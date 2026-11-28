@@ -131,7 +131,7 @@ export default function BelievePage() {
         <div className="max-w-xl mx-auto mt-24 sm:mt-32 space-y-20 sm:space-y-24">
           {beliefs.map((b) => (
             <section key={b.n}>
-              <p className="font-mono text-sm text-accent mb-4">{b.n}</p>
+              <p className="font-mono text-sm font-semibold text-copper mb-4">{b.n}</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-ink mb-5">{b.title}</h2>
               <p className="text-xl sm:text-2xl leading-relaxed text-ink">{b.body}</p>
             </section>
@@ -146,7 +146,7 @@ export default function BelievePage() {
           <p className="font-display font-bold text-ink text-4xl sm:text-6xl leading-[1.02] mb-10">
             AI that takes orders.
             <br />
-            <span className="text-accent">So you can get on with it.</span>
+            <span className="text-copper">So you can get on with it.</span>
           </p>
           <p className="text-lg text-ink-soft mb-8">Centerboard is the first product we built on these.</p>
           <a

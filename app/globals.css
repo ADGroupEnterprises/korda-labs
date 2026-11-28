@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Harbor palette (brand architecture v2.0): sailcloth, deep-navy ink, coat blue,
-   sky + mist surfaces, copper/brass as the small warm accent. */
+/* Harbor palette (brand architecture v2.0): sailcloth, deep-navy ink, coat blue, sky + mist
+   surfaces. Brown (#8A4E28, the Korda Labs logo) marks the company and the wayfinding: labels,
+   progress, "you are here". Blue stays the product and the action. */
 :root {
   --background: #FBF9F4;
   --foreground: #0F2942;
@@ -29,8 +30,8 @@ body {
 }
 
 ::selection {
-  background: #A7D7FF;
-  color: #0F2942;
+  background: #F0D9C4;
+  color: #3D2817;
 }
 
 ::-webkit-scrollbar {
@@ -44,7 +45,7 @@ body {
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3D64AE;
+  background: #8A4E28;
 }
 
 /* ── Soft glass (branch: glass) ──────────────────────────────────────────────
@@ -136,7 +137,7 @@ body::before {
     padding: 0 0.12em;
   }
   .hl-warm {
-    background: linear-gradient(180deg, transparent 58%, rgba(224, 169, 109, 0.55) 58%, rgba(224, 169, 109, 0.55) 92%, transparent 92%);
+    background: linear-gradient(180deg, transparent 58%, rgba(214, 160, 110, 0.5) 58%, rgba(214, 160, 110, 0.5) 92%, transparent 92%);
     padding: 0 0.12em;
   }
   /* Tinted glass for nested chips / quiet fills inside a glass card. */
@@ -307,3 +308,60 @@ body::before {
 .hud-box { animation: hud-box 9s ease infinite; }
 @keyframes hud-box { 0%, 100% { opacity: 0; transform: scale(1.08); } 10%, 85% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pipe-tag, .hud-1, .hud-2, .hud-box { opacity: 1; } }
+
+/* Scroll story cue: a brown button in the bottom right while the story is pinned. It says there
+   is more, counts the beats and steps to the next one. */
+.story-cue { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 0.7rem; padding: 0.4rem 0.4rem 0.4rem 1.05rem; border-radius: 999px; background: linear-gradient(180deg, #9C5B32, #8A4E28 55%, #7A4422); color: #FBF9F4; font-weight: 600; font-size: 0.875rem; line-height: 1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 30px -10px rgba(61, 40, 23, 0.6); opacity: 0; transform: translateY(18px) scale(0.9); pointer-events: none; transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35); }
+.story-cue[data-on='1'] { opacity: 1; transform: none; pointer-events: auto; }
+.story-cue:hover { background: linear-gradient(180deg, #8A4E28, #6E3D1E); }
+.story-cue:focus-visible { outline: 2px solid #3D64AE; outline-offset: 3px; }
+.story-cue-text { display: flex; align-items: baseline; gap: 0.6rem; white-space: nowrap; }
+.story-cue-count { font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; opacity: 0.75; }
+.story-cue-arrow { width: 2.25rem; height: 2.25rem; border-radius: 999px; background: rgba(255, 255, 255, 0.18); display: grid; place-items: center; flex: none; }
+.story-cue-arrow svg { animation: cue-bob 1.5s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (min-width: 640px) { .story-cue { right: 1.75rem; bottom: 1.75rem; font-size: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) { .story-cue { display: none; } }
+
+/* What private means: cards that float around a centre. Picking one flies it to the middle and
+   opens it; the one that was open goes home. Each card has two faces of fixed size, so no text
+   reflows while the box changes shape. */
+.pv-stage { --sw: min(9.4rem, calc(46vw - 1.4rem)); --sh: 3.75rem; --bw: min(calc(100vw - 3rem), 26rem); --bh: 16.5rem; position: relative; height: 43rem; max-width: 26rem; margin: 0 auto; }
+.pv-glow { position: absolute; left: 50%; top: calc(var(--bh) / 2 + 0.4rem); width: 130%; height: 24rem; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(167, 215, 255, 0.5), rgba(167, 215, 255, 0)); pointer-events: none; }
+.pv-orbit { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pv-card, .pv-ghost { position: absolute; left: var(--mx); top: var(--my); width: var(--sw); height: var(--sh); border-radius: 1.15rem; }
+.pv-ghost { transform: translate(-50%, -50%) rotate(var(--r)); border: 1.5px dashed rgba(15, 41, 66, 0.18); opacity: 0; transition: opacity 0.4s ease 0.15s; pointer-events: none; }
+.pv-ghost[data-on='1'] { opacity: 1; }
+.pv-card { --ease: cubic-bezier(0.3, 0.75, 0.2, 1); z-index: 1; overflow: hidden; color: #0F2942; transform: translate(-50%, -50%) rotate(var(--r)) scale(var(--k)); transition: left 0.65s var(--ease), top 0.65s var(--ease), width 0.65s var(--ease), height 0.65s var(--ease), transform 0.65s var(--ease), border-radius 0.65s var(--ease), box-shadow 0.4s ease, background-color 0.4s ease; animation: pv-drift var(--dur) ease-in-out var(--dl) infinite; }
+@keyframes pv-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.pv-card[data-on='0']:hover { z-index: 2; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1.5px rgba(61, 100, 174, 0.4), 0 18px 34px -14px rgba(15, 41, 66, 0.3); }
+.pv-card[data-on='1'] { left: 50%; top: calc(var(--bh) / 2 + 0.4rem); width: var(--bw); height: var(--bh); z-index: 5; border-radius: 1.75rem; transform: translate(-50%, -50%); animation: none; background: rgba(255, 255, 255, 0.92); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, 0.9), 0 36px 70px -30px rgba(15, 41, 66, 0.45); }
+.pv-small, .pv-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.pv-small { width: var(--sw); height: var(--sh); display: flex; align-items: center; gap: 0.55rem; padding: 0 0.85rem; text-align: left; cursor: pointer; border-radius: 1.15rem; transition: opacity 0.25s ease 0.3s; }
+.pv-small:focus-visible { outline: 2px solid #3D64AE; outline-offset: -3px; }
+.pv-small-title { font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
+.pv-big { width: var(--bw); height: var(--bh); display: flex; flex-direction: column; padding: 1.25rem 1.35rem 1.15rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.pv-card[data-on='1'] .pv-small { opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+.pv-card[data-on='1'] .pv-big { opacity: 1; pointer-events: auto; transition: opacity 0.4s ease 0.25s; }
+.pv-step { width: 2.1rem; height: 2.1rem; border-radius: 999px; display: grid; place-items: center; color: #27405A; background: rgba(15, 41, 66, 0.05); transition: background-color 0.2s ease, color 0.2s ease; }
+.pv-step:hover { background: #3D64AE; color: #FBF9F4; }
+.pv-step:focus-visible { outline: 2px solid #3D64AE; outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .pv-stage { --sw: 10.5rem; --sh: 4rem; --bw: 22rem; height: 31rem; max-width: none; }
+  .pv-glow { top: 50%; width: 46rem; height: 30rem; }
+  .pv-orbit { display: block; }
+  .pv-card, .pv-ghost { left: var(--x); top: var(--y); }
+  .pv-card[data-on='1'] { left: 50%; top: 50%; }
+  .pv-small-title { font-size: 0.86rem; }
+}
+
+/* Centerboard for: photo cards. */
+.for-card { box-shadow: 0 1px 2px rgba(15, 41, 66, 0.06), 0 22px 44px -24px rgba(61, 40, 23, 0.55); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease; }
+.for-card img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) {
+  .for-card:hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgba(15, 41, 66, 0.06), 0 34px 54px -24px rgba(61, 40, 23, 0.7); }
+  .for-card:hover img { transform: scale(1.06); }
+  .for-card:hover .for-go { background: #FBF9F4; color: #3D2817; transform: translate(2px, -2px); }
+}
+.for-card:focus-visible { outline: 2px solid #3D64AE; outline-offset: 4px; }
+.for-go { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; }

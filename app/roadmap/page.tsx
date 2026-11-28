@@ -205,7 +205,7 @@ export default function RoadmapPage() {
       <section className="px-6 pt-20 sm:pt-28 pb-14">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <div>
-            <p className="eyebrow text-accent mb-5">Roadmap</p>
+            <p className="eyebrow text-copper mb-5">Roadmap</p>
             <h1 className="font-display font-bold text-ink text-5xl sm:text-7xl leading-[1.0] mb-5">What&apos;s next.</h1>
             <p className="text-lg sm:text-xl text-ink-soft max-w-md">
               Six things we are building toward. No dates yet.
@@ -225,7 +225,7 @@ export default function RoadmapPage() {
               <div className={`grid gap-8 items-center ${it.wide ? 'md:grid-cols-2' : ''}`}>
                 <div>
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-xs font-semibold text-copper">{String(i + 1).padStart(2, '0')}</span>
                     <span className="font-mono text-[0.68rem] uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent/[0.08] text-accent">
                       {it.tag}
                     </span>

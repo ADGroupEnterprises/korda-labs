@@ -43,7 +43,7 @@ export default function ComparePage() {
       {/* Hero */}
       <section className="relative py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-2xl mx-auto">
-          <p className="text-accent eyebrow mb-4">Compare</p>
+          <p className="text-copper eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight mb-6">
             Centerboard, side by side.
           </h1>

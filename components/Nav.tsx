@@ -30,11 +30,12 @@ const keel = [
   ],
 ]
 
-function MenuLink({ label, href, close }: { label: string; href: string; close: () => void }) {
+// The company's links warm to brown on hover, the product's to blue.
+function MenuLink({ label, href, close, warm = false }: { label: string; href: string; close: () => void; warm?: boolean }) {
   return (
     <li>
-      <Link href={href} onClick={close} className="group block px-3 py-2.5 rounded-2xl hover:bg-accent/[0.07] transition-colors">
-        <span className="text-sm font-semibold text-ink group-hover:text-accent transition-colors">{label}</span>
+      <Link href={href} onClick={close} className={`group block px-3 py-2.5 rounded-2xl transition-colors ${warm ? 'hover:bg-copper/[0.08]' : 'hover:bg-accent/[0.07]'}`}>
+        <span className={`text-sm font-semibold text-ink transition-colors ${warm ? 'group-hover:text-copper' : 'group-hover:text-accent'}`}>{label}</span>
       </Link>
     </li>
   )
@@ -116,7 +117,7 @@ export default function Nav() {
                   <KordaMark size={28} />
                   <span className="font-display font-bold text-lg text-ink">Korda Labs</span>
                 </p>
-                <ul>{korda.map((l) => <MenuLink key={l.href} {...l} close={() => setOpen(false)} />)}</ul>
+                <ul>{korda.map((l) => <MenuLink key={l.href} {...l} warm close={() => setOpen(false)} />)}</ul>
               </div>
 
               {/* Centerboard */}
