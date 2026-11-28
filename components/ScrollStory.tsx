@@ -5,7 +5,8 @@ import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
 import { GLYPH, tones } from '@/components/AppCloud'
 
 /* How Centerboard is built, told by scrolling: the section pins, and the picture assembles in
-   five beats (backbone, apps, crew, channels, what comes next) as the page moves. Progress glides
+   five beats (backbone, apps, crew, channels, what comes next) as the page moves. In the crew beat
+   the agents Zoe brings in leave from her badge, so the picture says the crew can grow. Progress glides
    toward the scroll position and is written to CSS variables once per frame; every moving part
    reads them, so there is no re-render while scrolling. A button in the bottom right says there is
    more and steps to the next beat, because a pinned screen can look like the end of the page. */
@@ -13,13 +14,13 @@ import { GLYPH, tones } from '@/components/AppCloud'
 const STEPS = [
   { title: 'One backbone.', body: 'Your goals, plans and information. Off until you turn it on.' },
   { title: 'Your apps, connected.', body: 'Calendar, mail, notes, health and more. Each one is your call.' },
-  { title: 'A small crew.', body: 'Zoe, Compass and Bob. One job each.' },
+  { title: 'A small crew.', body: 'Zoe, Compass and Bob. Zoe brings in more agents when a job needs them.' },
   { title: 'Wherever you are.', body: 'Web today. Desktop and phone with Apps. Text soon.' },
   { title: 'Whatever you use.', body: 'A paper notebook. Your home. What comes after. On the horizon.' },
 ]
 
 // Where each beat has settled, as a share of the scroll run: the cue button steps to these.
-const STOPS = [0.25, 0.45, 0.7, 0.97]
+const STOPS = [0.25, 0.47, 0.7, 0.97]
 
 const HOLDS = ['Goals', 'Plans', 'Calendar', 'Memory', 'Permissions']
 
@@ -28,6 +29,20 @@ const CREW = [
   { name: 'Compass', role: 'Goals', x: 17, y: 56, mark: <CrewMark agent="compass" size={34} /> },
   { name: 'Bob', role: 'Tasks', x: 83, y: 56, mark: <CrewMark agent="task-manager" size={34} /> },
 ]
+
+// The agents Zoe brings in for a bigger job: unnamed, so they are drawn as small marks, not badges.
+// They leave from Zoe and settle in two wings beside her; a pill above says there are more than
+// are drawn. Angles are measured up from the horizontal on each side, so no two share a line.
+const ZOE = { x: 50, y: 13.6 }
+const WING: [number, number, 0 | 1 | 2][] = [[-11, 12.2, 1], [8, 17.4, 0], [27, 12.6, 2], [38, 17.8, 1]]
+const AGENTS = WING.flatMap(([deg, r, size]) => {
+  const dx = r * Math.cos((deg * Math.PI) / 180), dy = -r * Math.sin((deg * Math.PI) / 180)
+  return [{ x: ZOE.x - dx, y: ZOE.y + dy, size }, { x: ZOE.x + dx, y: ZOE.y + dy, size }]
+})
+const MORE = { x: 50, y: -1.6 }
+const AGENT_SIZE = ['w-2.5 h-2.5 sm:w-3.5 sm:h-3.5', 'w-3 h-3 sm:w-[1.1rem] sm:h-[1.1rem]', 'w-3.5 h-3.5 sm:w-[1.4rem] sm:h-[1.4rem]']
+// An agent's own 0..1: after the crew has arrived, one at a time.
+const hatch = (j: number) => `clamp(0, calc(var(--s3) * 3.4 - 1.3 - ${(j * 0.1).toFixed(2)}), 1)`
 
 const glyph = {
   web: <><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18" /></>,
@@ -139,6 +154,10 @@ export default function ScrollStory() {
             {CREW.map((c, i) => (
               <line key={c.name} {...edge(c.x, c.y)} x2={c.x} y2={c.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.45" strokeWidth="0.45" strokeDasharray="1" style={{ strokeDashoffset: `calc(1 - ${part('--s3', i)})` }} />
             ))}
+            {AGENTS.map((a, j) => (
+              <line key={j} x1={ZOE.x} y1={ZOE.y} x2={a.x} y2={a.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.38" strokeWidth="0.28" strokeDasharray="1" style={{ strokeDashoffset: `calc(1 - ${hatch(j)})` }} />
+            ))}
+            <line x1={ZOE.x} y1={ZOE.y} x2={MORE.x} y2={MORE.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.38" strokeWidth="0.28" strokeDasharray="1" style={{ strokeDashoffset: `calc(1 - ${hatch(AGENTS.length)})` }} />
             {CHANNELS.map((c, i) => (
               <line key={c.name} {...edge(c.x, c.y)} x2={c.x} y2={c.y} pathLength={1} stroke="#3D64AE" strokeOpacity="0.55" strokeWidth="0.55" strokeDasharray={c.soon ? '0.03 0.03' : '1'} style={c.soon ? { opacity: part('--s4', i) } : { strokeDashoffset: `calc(1 - ${part('--s4', i)})` }} />
             ))}
@@ -173,6 +192,14 @@ export default function ScrollStory() {
               </div>
             </div></div>
           </div>
+
+          {/* The agents Zoe brings in */}
+          {AGENTS.map((a, j) => (
+            <span key={j} className={`absolute rounded-full bg-white shadow-[0_5px_12px_-5px_rgba(15,41,66,0.55)] ring-1 ring-accent/20 flex items-center justify-center ${AGENT_SIZE[a.size]}`} style={{ left: `calc(${ZOE.x}% + (${(a.x - ZOE.x).toFixed(2)}%) * ${hatch(j)})`, top: `calc(${ZOE.y}% + (${(a.y - ZOE.y).toFixed(2)}%) * ${hatch(j)})`, opacity: `min(1, calc(${hatch(j)} * 2.5))`, transform: `translate(-50%, -50%) scale(calc(0.3 + 0.7 * ${hatch(j)}))` }}>
+              <span className="w-[42%] h-[42%] rounded-full bg-gradient-to-br from-[#6C96E0] to-[#3D64AE]" />
+            </span>
+          ))}
+          <span className="absolute whitespace-nowrap rounded-full bg-white ring-1 ring-accent/25 shadow-[0_6px_14px_-6px_rgba(61,100,174,0.6)] px-2 py-[0.2rem] sm:px-2.5 sm:py-1 text-[0.56rem] sm:text-[0.7rem] font-semibold leading-none text-accent" style={{ left: `${MORE.x}%`, top: `calc(${ZOE.y}% + (${(MORE.y - ZOE.y).toFixed(2)}%) * ${hatch(AGENTS.length)})`, opacity: `min(1, calc(${hatch(AGENTS.length)} * 2.5))`, transform: `translate(-50%, -50%) scale(calc(0.5 + 0.5 * ${hatch(AGENTS.length)}))` }}>+ more agents</span>
 
           {/* Crew */}
           {CREW.map((c, i) => (

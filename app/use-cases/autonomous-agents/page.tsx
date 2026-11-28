@@ -3,10 +3,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import UseCaseLinks from '@/components/UseCaseLinks'
+import AgentFan from '@/components/AgentFan'
 
 export const metadata: Metadata = {
   title: 'Autonomous Agents — Centerboard by Korda Labs',
   description: "Agents that research, write and get things done. Nothing runs without your say, and every step is logged.",
+}
+
+// The agents Zoe brings in: shown first and full width, above what any agent can do.
+const more = {
+  tag: 'More agents',
+  title: 'Zoe brings in the agents a job needs',
+  body: 'Researcher. Writer. Analyst. Builder. Zoe creates them as needed, runs them, and hands you one answer.',
+  detail: 'They work with Compass and Bob, so they know your goals and schedule.',
 }
 
 const capabilities = [
@@ -27,12 +36,6 @@ const capabilities = [
     title: 'Connect to anything',
     body: "Calendar, Notion, Todoist, Gmail, Apple Health, Strava, Spotify, Kindle and more.",
     detail: "Each connection is off until you turn it on.",
-  },
-  {
-    tag: "Specialists",
-    title: 'Specialist agents created as needed',
-    body: "Researcher. Writer. Analyst. Builder. Zoe brings in the right specialist for the job.",
-    detail: "Specialists work with Compass and Bob, so they know your goals and schedule.",
   },
   {
     tag: 'Desktop access',
@@ -91,7 +94,7 @@ export default function AutonomousAgentsPage() {
             <span className="text-ink">get it done.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-10">
-            Hand something off and get it back finished. The result lands in your storage. Nothing runs without your say, and every step is logged.
+            Hand something off and get it back finished. Zoe brings in the agents a job needs and runs them. The result lands in your storage. Nothing runs without your say, and every step is logged.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={APP_SIGNUP_URL} className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full bg-accent text-paper btn-pillow hover:bg-navy transition-all duration-300">
@@ -109,6 +112,15 @@ export default function AutonomousAgentsPage() {
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-medium tracking-widest uppercase text-ink mb-10">What agents can do</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-24">
+            <div className="sm:col-span-2 p-6 rounded-2xl glass flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="flex-1">
+                <p className="text-copper eyebrow mb-3">{more.tag}</p>
+                <h3 className="text-ink font-medium mb-2">{more.title}</h3>
+                <p className="text-ink text-sm leading-relaxed mb-3">{more.body}</p>
+                <p className="text-ink text-xs leading-relaxed border-t border-ink/[0.08] pt-3">{more.detail}</p>
+              </div>
+              <AgentFan className="h-16 sm:h-20 w-auto flex-shrink-0 self-center" />
+            </div>
             {capabilities.map((cap, i) => (
               <div key={i} className="p-6 rounded-2xl glass">
                 <p className="text-copper eyebrow mb-3">{cap.tag}</p>

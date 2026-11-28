@@ -4,6 +4,7 @@ import AppCloud from '@/components/AppCloud'
 import UseCaseLinks from '@/components/UseCaseLinks'
 import ScrollStory from '@/components/ScrollStory'
 import PrivacyDeck from '@/components/PrivacyDeck'
+import AgentFan from '@/components/AgentFan'
 import Reveal from '@/components/Reveal'
 import { APP_SIGNUP_URL } from '@/lib/links'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
@@ -106,7 +107,7 @@ const agents = [
         <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
       </svg>
     ),
-    description: 'Zoe runs the crew. She takes what you ask and hands the work to Compass, Bob and the specialists.',
+    description: 'Zoe runs the crew. She takes what you ask, hands the work to Compass and Bob, and brings in more agents when a job needs them.',
     skills: ['Natural language understanding', 'Cross-agent coordination', 'Contextual memory', 'Proactive recommendations'],
   },
   {
@@ -240,7 +241,7 @@ const keelFeatures = [
       </svg>
     ),
     title: 'A crew, on call',
-    description: "Each job goes to the agent built for it. All of them report to you.",
+    description: "Each job goes to the agent built for it. Zoe brings in more when a job needs them. All of them report to you.",
   },
   {
     accent: 'green' as const,
@@ -517,10 +518,11 @@ export default function KeelPage() {
               <AgentCard key={agent.name} agent={agent} index={i} />
             ))}
           </div>
-          {/* Connection callout */}
-          <div className="mt-8 p-5 rounded-xl glass text-center">
-            <p className="text-ink text-sm">
-              All three work from the same place. One picture, three jobs.
+          {/* The crew can grow: the agents Zoe brings in */}
+          <div className="mt-8 px-6 py-5 rounded-2xl glass flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">
+            <AgentFan className="h-12 sm:h-14 w-auto flex-shrink-0" />
+            <p className="text-ink text-sm sm:text-base leading-relaxed max-w-md">
+              For a bigger job, Zoe brings in more agents and runs them. <span className="text-ink-soft">All of them work from the same place.</span>
             </p>
           </div>
         </div>
