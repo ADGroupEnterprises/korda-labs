@@ -33,7 +33,7 @@ function Pipeline() {
       <div className="relative rounded-[1.75rem] glass p-4 sm:p-6 shadow-[0_30px_70px_-34px_rgba(15,41,66,0.5)]">
         <div className="flex items-center justify-between mb-4">
           <p className="font-display font-bold text-ink text-lg">This week</p>
-          <When k="now" />
+          <When k="next" />
         </div>
         <div className="grid grid-flow-col auto-cols-[11.5rem] lg:auto-cols-fr gap-3 overflow-x-auto lg:overflow-visible pb-2 -mx-1 px-1">
           {COLS.map((col, ci) => (
@@ -67,7 +67,7 @@ function Desk() {
     <section className="relative px-6 py-24 sm:py-32 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center mb-12 sm:mb-16">
-          <div className="mb-4"><When k="now" /></div>
+          <div className="mb-4"><When k="next" /></div>
           <h2 className="font-display font-bold text-ink text-3xl sm:text-5xl tracking-tight">Off your desk.</h2>
           <p className="text-ink-soft text-lg mt-3">You make. Your crew looks things up and keeps the time clear.</p>
         </Reveal>
