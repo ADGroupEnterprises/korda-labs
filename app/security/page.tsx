@@ -17,7 +17,7 @@ const principles = [
   { tag: 'Record', title: 'Everything is on the record', body: "Every action is logged with the time, the result and the cost, whether it ran or was blocked. The log cannot be edited, and is kept at least 30 days." },
   { tag: 'Stop', title: 'Stop any time', body: "One tap stops a running agent. You see what it finished first." },
   { tag: 'Encryption', title: 'Your keys are locked up', body: 'The keys and sign-ins you connect are stored encrypted, never as plain text.' },
-  { tag: 'Confidential', title: 'Private work stays home', body: 'Mark a task confidential and it runs only on a model on your own computer, through Bridge. It never goes to a cloud model.' },
+  { tag: 'Confidential', title: 'Private work stays home', body: 'Mark a task confidential and it runs only on a model on your own computer, through Bridge. It never goes to a cloud model. Comes with Apps.' },
   { tag: 'Models', title: 'Your models', body: 'Bring your own keys for OpenAI, Anthropic, Gemini or a model on your own machine. You pay the provider directly.' },
   { tag: 'Sign-in', title: 'Signed in safely on every device', body: 'On the web, on desktop and on your phone, your sign-in is kept in the secure storage that device provides.' },
   { tag: 'Web', title: 'Careful on the web', body: 'Web pages are cleaned before an agent reads them, so a page cannot slip in instructions or code.' },

@@ -1,4 +1,4 @@
-/* Brand marks — brand architecture v2.0.
+/* Brand marks — brand architecture v3.0.
    Korda Labs = the company (compass). Centerboard = the product (sailboat). Zoe = the otter, who orchestrates the crew.
    All files in /public/brand are reproduced from Marketing/01 - Assets; do not recolour or redraw. */
 
@@ -19,16 +19,11 @@ export function ProductMark({ size = 28, className }: { size?: number; className
   return <img src="/brand/centerboard-mark.svg" width={size} height={size} alt="" aria-hidden="true" className={className} />
 }
 
-/** Centerboard horizontal lockup: the sailboat mark with the name set in the display face.
-    Stand-in until a drawn Centerboard wordmark exists. Inline SVG so it sizes by height like the
-    old image lockup and takes filters (e.g. brightness-0 invert on dark cards). */
+/** Centerboard horizontal lockup: the sailboat mark with the Centerboard wordmark (founder pick,
+    2026-11-28: option B, copper). The file is outlined, so it needs no font. Sizes by height and
+    takes filters (e.g. brightness-0 invert on dark cards). Under 28px tall, use ProductMark alone. */
 export function ProductLockup({ className = 'h-9 w-auto', alt = 'Centerboard' }: ImgProps) {
-  return (
-    <svg viewBox="0 0 520 100" role="img" aria-label={alt} className={className}>
-      <image href="/brand/centerboard-mark.svg" x="0" y="4" width="92" height="92" />
-      <text x="108" y="71" fontSize="66" fontWeight="700" letterSpacing="-1.5" fill="#27405A" style={{ fontFamily: 'var(--font-display), system-ui, sans-serif' }}>Centerboard</text>
-    </svg>
-  )
+  return <img src="/brand/centerboard-lockup.svg" alt={alt} className={className} />
 }
 
 /** Zoe at the helm — her badge. Use as the assistant avatar wherever Zoe "speaks". */

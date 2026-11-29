@@ -1,6 +1,6 @@
 # korda-labs
 
-Marketing site for **Korda Labs** (kordalabs.com) and its product **Keel** — one app for tasks & calendars, powered by AI that does them. **Zoe** is the otter who skippers the AI crew.
+Marketing site for **Korda Labs** (kordalabs.com) and its product **Centerboard** — simple, private AI: one place for your goals, plans and information, with a small crew of agents that works from it. **Zoe** is the otter who runs the crew; Compass and Bob are the other two core agents.
 
 - Next.js static export (`output: 'export'`) → Cloudflare Pages (`out/`).
 - `npm run dev` · `npm run build` · `npm run deploy`
