@@ -55,7 +55,7 @@ const CHANNELS: { name: string; note: string; x: number; y: number; icon: keyof 
   { name: 'Web', note: 'Free', x: 13, y: 13, icon: 'web' },
   { name: 'Desktop', note: 'Apps', x: 87, y: 13, icon: 'desktop' },
   { name: 'Phone', note: 'Apps', x: 22, y: 91, icon: 'phone' },
-  { name: 'Text', note: 'On the roadmap', x: 78, y: 91, icon: 'text', soon: true },
+  { name: 'Text', note: 'Soon', x: 78, y: 91, icon: 'text', soon: true },
 ]
 
 // Further out, and further off: things Centerboard is meant to reach one day. Always drawn dashed.

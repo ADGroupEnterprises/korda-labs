@@ -24,3 +24,7 @@
 
 # The product mark file was renamed with the product
 /brand/keel-mark.svg /brand/centerboard-mark.svg 301
+
+# The blog has no posts yet; it is out of the menu until it does (founder, 2026-11-28)
+/blog / 302
+/blog/ / 302

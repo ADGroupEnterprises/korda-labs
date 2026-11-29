@@ -112,7 +112,7 @@ const NEXT: { glyph: string; name: string; k: Stage; line: string }[] = [
   { glyph: 'robot', name: 'Camera rig', k: 'later', line: 'It moves to the next shot on your list by itself.' },
   { glyph: 'share', name: 'Your channels', k: 'later', line: 'One publish time, everywhere you post.' },
   { glyph: 'crews', name: 'Collaborator crews', k: 'next', line: 'Your crew and a friend’s crew find a shoot day.' },
-  { glyph: 'text', name: 'Text', k: 'next', line: 'An idea at a red light goes to the backlog.' },
+  { glyph: 'text', name: 'Text', k: 'soon', line: 'An idea at a red light goes to the backlog.' },
   { glyph: 'notebook', name: 'Notebook', k: 'next', line: 'A storyboard on paper becomes the shot list.' },
 ]
 

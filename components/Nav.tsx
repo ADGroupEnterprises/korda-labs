@@ -12,7 +12,6 @@ const korda = [
   { label: 'What we believe', href: '/believe' },
   { label: 'Roadmap', href: '/roadmap' },
   { label: 'Products', href: '/products' },
-  { label: 'Blog', href: '/blog' },
 ]
 // Centerboard fills two columns under one left-aligned header. Daily planning and the audience
 // pages are reached from the Centerboard pages themselves (see UseCaseLinks).

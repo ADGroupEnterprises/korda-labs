@@ -31,13 +31,14 @@ export function Face({ agent, size = 36, className = '' }: { agent: Agent; size?
   )
 }
 
-/* Today, On the roadmap, or Later. Every forward-looking example wears one. */
-export type Stage = 'now' | 'next' | 'later'
+/* Today, Soon, On the roadmap, or Later. Every forward-looking example wears one.
+   'Soon' is for text only (founder ruling 2026-11-28): the site says "Text soon" everywhere. */
+export type Stage = 'now' | 'soon' | 'next' | 'later'
 export function When({ k, dark = false }: { k: Stage; dark?: boolean }) {
-  const label = k === 'now' ? 'Today' : k === 'next' ? 'On the roadmap' : 'Later'
+  const label = k === 'now' ? 'Today' : k === 'soon' ? 'Soon' : k === 'next' ? 'On the roadmap' : 'Later'
   const cls = dark
-    ? k === 'now' ? 'bg-sky text-ink border-sky' : k === 'next' ? 'border-sky/60 text-sky' : 'border-dashed border-paper/40 text-paper/70'
-    : k === 'now' ? 'bg-accent text-paper border-accent' : k === 'next' ? 'border-accent/50 text-accent bg-white/60' : 'border-dashed border-ink/35 text-ink-soft bg-white/40'
+    ? k === 'now' ? 'bg-sky text-ink border-sky' : k === 'next' || k === 'soon' ? 'border-sky/60 text-sky' : 'border-dashed border-paper/40 text-paper/70'
+    : k === 'now' ? 'bg-accent text-paper border-accent' : k === 'next' || k === 'soon' ? 'border-accent/50 text-accent bg-white/60' : 'border-dashed border-ink/35 text-ink-soft bg-white/40'
   return <span className={`inline-flex items-center whitespace-nowrap font-mono text-[0.54rem] uppercase tracking-[0.14em] font-semibold rounded-full border px-2 py-[3px] ${cls}`}>{label}</span>
 }
 

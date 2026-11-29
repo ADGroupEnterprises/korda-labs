@@ -35,7 +35,6 @@ const columns = [
       { label: 'What we believe', href: '/believe' },
       { label: 'Roadmap', href: '/roadmap' },
       { label: 'Products', href: '/products' },
-      { label: 'Blog', href: '/blog' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
       { label: 'SMS terms', href: '/text' },

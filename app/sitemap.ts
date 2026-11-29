@@ -26,7 +26,6 @@ const paths = [
   '/use-cases/creators/',
   '/believe/',
   '/roadmap/',
-  '/blog/',
   '/privacy/',
   '/terms/',
   '/text/',
