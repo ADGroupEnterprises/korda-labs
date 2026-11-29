@@ -16,7 +16,7 @@ export function KordaLockup({ className = 'h-9 w-auto', alt = 'Korda Labs' }: Im
 
 /** Centerboard sailboat mark — product surfaces: app icon, product pages, pricing, compare. */
 export function ProductMark({ size = 28, className }: { size?: number; className?: string }) {
-  return <img src="/brand/keel-mark.svg" width={size} height={size} alt="" aria-hidden="true" className={className} />
+  return <img src="/brand/centerboard-mark.svg" width={size} height={size} alt="" aria-hidden="true" className={className} />
 }
 
 /** Centerboard horizontal lockup: the sailboat mark with the name set in the display face.
@@ -25,7 +25,7 @@ export function ProductMark({ size = 28, className }: { size?: number; className
 export function ProductLockup({ className = 'h-9 w-auto', alt = 'Centerboard' }: ImgProps) {
   return (
     <svg viewBox="0 0 520 100" role="img" aria-label={alt} className={className}>
-      <image href="/brand/keel-mark.svg" x="0" y="4" width="92" height="92" />
+      <image href="/brand/centerboard-mark.svg" x="0" y="4" width="92" height="92" />
       <text x="108" y="71" fontSize="66" fontWeight="700" letterSpacing="-1.5" fill="#27405A" style={{ fontFamily: 'var(--font-display), system-ui, sans-serif' }}>Centerboard</text>
     </svg>
   )

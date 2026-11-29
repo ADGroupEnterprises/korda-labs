@@ -64,7 +64,7 @@ export default function PricingPage() {
             <p className="text-sm text-ink-soft mb-6">The web app. Your models.</p>
             <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold bg-accent text-paper btn-pillow mb-8">Get Centerboard</Link>
             <Items items={[
-              'Centerboard on the web at keel.kordalabs.com',
+              'Centerboard on the web at centerboard.kordalabs.com',
               'Goals, planning and agents',
               'All integrations',
               'Bring your own model keys, any supported provider',

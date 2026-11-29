@@ -21,3 +21,6 @@
 /use-cases/founders/ /products/centerboard/ 301
 /use-cases/freelancers /products/centerboard 301
 /use-cases/freelancers/ /products/centerboard/ 301
+
+# The product mark file was renamed with the product
+/brand/keel-mark.svg /brand/centerboard-mark.svg 301
