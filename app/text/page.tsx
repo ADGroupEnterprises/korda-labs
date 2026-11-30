@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: 'How Centerboard text messages work: how you opt in, what you get, how to stop, and the SMS terms.',
 }
 
-const SUPPORT = 'legal@kordalabs.com'
+const SUPPORT = 'support@kordalabs.com'
 
 const VERIFY = "Your Centerboard code is 123456. Enter it in the app to turn on texts. If you didn't ask for this, ignore it."
 const CONFIRM = "Centerboard by Korda Labs: texts are on. You'll get texts about your Centerboard tasks, goals and reminders. Msg frequency varies, up to 20 a day. Msg & data rates may apply. Reply HELP for help, STOP to cancel."
