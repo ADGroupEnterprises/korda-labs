@@ -5,7 +5,7 @@ import { APP_SIGNUP_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
   title: 'Roadmap — Centerboard by Korda Labs',
-  description: 'What we are building next for Centerboard: text messaging, home-screen widgets, on-phone models, crew-to-crew, custom themes, and a notebook.',
+  description: 'What we are building next for Centerboard: text messaging, home-screen widgets, AI that runs on your phone, crew-to-crew, custom themes, and a notebook.',
 }
 
 // ─── Small glass "widget" mocks. Illustrations of intent, not screenshots. ─────
@@ -173,9 +173,9 @@ const items = [
     mock: <WidgetMock />,
   },
   {
-    tag: 'On-phone models',
-    title: 'A model in your pocket.',
-    body: 'Run the model on the phone itself, so sensitive work never leaves it.',
+    tag: 'On your phone',
+    title: 'AI in your pocket.',
+    body: 'Run the AI on the phone itself, so sensitive work never leaves it.',
     mock: <PhoneModelMock />,
   },
   {

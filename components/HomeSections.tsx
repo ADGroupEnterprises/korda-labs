@@ -26,7 +26,7 @@ export function KordaHero() {
           <span className="text-copper sm:block">you already live.</span>
         </h1>
         <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-2xl leading-relaxed text-ink-soft max-w-3xl mx-auto mb-10">
-          A new world of AI is arriving fast. Korda Labs builds the products that bring it to you: personal, private, and <span className="text-ink">built around what you do.</span>
+          AI is moving fast. Korda Labs makes it work for regular people: simple, private, and <span className="text-ink">built around what you already do.</span>
         </p>
         <div style={{ animationDelay: '0.5s' }} className="rise flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/products/centerboard" className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-full bg-accent text-paper btn-pillow transition-all duration-300">
@@ -48,10 +48,10 @@ export function BridgeSection() {
     <section className="relative px-6 py-24 sm:py-32">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-ink mb-7">
-          Two worlds. <span className="hl-warm">One crossing.</span>
+          AI for <span className="hl-warm">regular people.</span>
         </h2>
         <p className="text-xl sm:text-2xl leading-relaxed text-ink-soft">
-          AI gets more capable by the month. Putting it to use still takes time most people don&apos;t have. We build the crossing, so the new tools reach <span className="text-ink">the life you already have.</span>
+          AI gets more capable by the month. Putting it to use still takes time and know-how most people don&apos;t have. We do that part, so it just works in <span className="text-ink">the life you already have.</span>
         </p>
       </div>
     </section>
@@ -61,7 +61,7 @@ export function BridgeSection() {
 // ─── Personal products ────────────────────────────────────────────────────────
 
 const beliefs = [
-  { title: 'Starts with what you do.', line: 'Every product begins with a real day: the errands, the plans, the people in it.' },
+  { title: 'No manual needed.', line: 'It has to work for someone who never reads a how-to. If it takes an expert, we are not done.' },
   { title: 'Fits your life.', line: 'It connects to the tools and habits you already have. Nothing to move into.' },
   { title: 'Yours to keep.', line: 'Your data, your choice of AI, your work. Leave whenever you like.' },
   { title: 'Then log off.', line: 'The point is the run, the dinner, the thing you made.' },

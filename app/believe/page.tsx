@@ -4,27 +4,27 @@ import { Zoe } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
   title: 'What we believe — Korda Labs',
-  description: 'Korda Labs bridges the new world of AI to the life you already live. Products that are personal, private, and built around what you do.',
+  description: 'Korda Labs makes AI for regular people: simple, private, and built around the life you already live.',
 }
 
 const beliefs = [
   {
     n: '01',
-    title: 'Start with what people do.',
+    title: 'Built for regular people.',
     body: (
       <>
-        Everything we build starts from a real day: the work, the errands, the plans already in motion. The product
-        fits around that, and has to <span className="hl">earn its place in it</span>.
+        It has to work for someone who will never read a prompt guide. If it takes an expert to get the value out,{' '}
+        <span className="hl-warm">we are not done</span>.
       </>
     ),
   },
   {
     n: '02',
-    title: 'Built for the average person.',
+    title: 'Start with what people do.',
     body: (
       <>
-        It has to work for someone who will never read a prompt guide. If it takes an expert to get the value out,{' '}
-        <span className="hl-warm">we are not done</span>.
+        Everything we build starts from a real day: the work, the errands, the plans already in motion. The product
+        fits around that, and has to <span className="hl">earn its place in it</span>.
       </>
     ),
   },
@@ -64,7 +64,7 @@ const beliefs = [
     title: 'No lock-in.',
     body: (
       <>
-        Bring your own models. Swap them when something better ships. Finished work lands in your own storage. We
+        Use the AI you like. Switch when something better comes along. Finished work lands in your own storage. We
         would rather <span className="hl-warm">earn next month</span> than trap it.
       </>
     ),
