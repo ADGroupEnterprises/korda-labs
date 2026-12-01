@@ -67,7 +67,7 @@ export default function ProactiveAIPage() {
             <span className="text-ink">before you ask.</span>
           </h1>
           <p className="text-ink text-xl leading-relaxed max-w-2xl mb-6">
-            Seven triggers keep your work and goals moving without you opening the app.
+            Seven triggers keep your work and goals moving without you opening Centerboard.
           </p>
           <p className="text-ink text-sm mb-10">
             Morning briefings at 7am. Stale task alerts after 4 hours. Weekly retrospectives every Sunday. All automatic.

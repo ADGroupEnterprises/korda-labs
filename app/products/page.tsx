@@ -40,14 +40,14 @@ export default function ProductsPage() {
                 <h2 className="text-3xl font-display font-bold text-ink mb-1">Centerboard</h2>
                 <p className="text-accent text-sm font-medium mb-4">Simple, private AI</p>
                 <p className="text-ink leading-relaxed max-w-xl mb-6">
-                  Our first product. One place for your life, and a small crew that works from it.
+                  Our first product. One home for everything AI does for you, private when it matters.
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
                   {[
                     'Connects to 20+ personal apps and services',
                     'Core agents always by your side, plus task-specific agents for every need',
                     'Bridge: reach your computer from your phone',
-                    'Your models, your keys, your data',
+                    'Your choice of AI. Your data.',
                   ].map((f, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-ink">
                       <span className="mt-0.5 w-4 h-4 flex-shrink-0 rounded-full flex items-center justify-center bg-mist">

@@ -12,9 +12,9 @@ import { GLYPH, tones } from '@/components/AppCloud'
    more and steps to the next beat, because a pinned screen can look like the end of the page. */
 
 const STEPS = [
-  { title: 'One backbone.', body: 'Your goals, plans and information. Off until you turn it on.' },
-  { title: 'Your apps, connected.', body: 'Calendar, mail, notes, health and more. Each one is your call.' },
-  { title: 'A small crew.', body: 'Zoe, Compass and Bob. Zoe brings in more agents when a job needs them.' },
+  { title: 'One place that knows you.', body: 'Your goals, plans and information. Off until you turn it on.' },
+  { title: 'Connected to what you use.', body: 'Calendar, mail, notes, health and more. Each one is your call.' },
+  { title: 'A small crew.', body: 'Zoe, Compass and Bob, and more agents when a job needs them. Each job goes to the AI that fits it.' },
   { title: 'Wherever you are.', body: 'Web today. Desktop and phone with Apps. Text soon.' },
   { title: 'Whatever you use.', body: 'A paper notebook. Your home. What comes after. On the horizon.' },
 ]

@@ -75,7 +75,7 @@ function LockScreen() {
         <Reveal className="lg:order-2 lg:pl-8">
           <div className="mb-4"><When k="now" /></div>
           <h2 className="font-display font-bold text-ink text-3xl sm:text-5xl tracking-tight leading-[1.05]">It finds you<br /><span className="text-accent">between classes.</span></h2>
-          <p className="text-ink-soft text-lg mt-4 max-w-sm">Four nudges in a day. You never opened the app.</p>
+          <p className="text-ink-soft text-lg mt-4 max-w-sm">Four nudges in a day. You never opened Centerboard.</p>
         </Reveal>
         <div className="relative mx-auto w-[17.5rem] lg:order-1">
           <div className="rounded-[2.7rem] bg-ink p-2 shadow-[0_40px_80px_-30px_rgba(15,41,66,0.7)]">

@@ -24,7 +24,7 @@ export default function Hero() {
           </h1>
 
           <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-xl text-ink-soft max-w-2xl mb-9 leading-relaxed">
-            One place for your life. <span className="text-ink">A small crew that works from it.</span>
+            One home for everything AI does for you. <span className="text-ink">Private when it matters.</span>
           </p>
 
           <div style={{ animationDelay: '0.5s' }} className="rise flex flex-col sm:flex-row gap-3 w-full sm:w-auto">

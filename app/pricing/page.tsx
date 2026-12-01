@@ -8,7 +8,7 @@ import { Zoe } from '@/components/marks/Brand'
 // Source: Centerboard plans readout, 2026-11-16 (founder-locked prices, Nov 15). USD.
 export const metadata: Metadata = {
   title: 'Pricing — Centerboard by Korda Labs',
-  description: 'Centerboard is free on web. Add Apps for desktop, mobile and your local node. Add Managed for Centerboard-supplied models with a fixed monthly allowance.',
+  description: 'Centerboard is free on web. Add Apps for desktop, mobile and AI that runs on your own computer. Add Managed and Centerboard supplies the AI, with a fixed monthly allowance.',
 }
 
 const managed = [
@@ -61,14 +61,14 @@ export default function PricingPage() {
           <div className="glass rounded-[1.75rem] p-8 flex flex-col">
             <p className="eyebrow text-copper mb-5">Base</p>
             <p className="font-display font-bold text-5xl text-ink mb-2">Free</p>
-            <p className="text-sm text-ink-soft mb-6">The web app. Your models.</p>
+            <p className="text-sm text-ink-soft mb-6">On the web. Bring your own AI.</p>
             <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold bg-accent text-paper btn-pillow mb-8">Get Centerboard</Link>
             <Items items={[
               'Centerboard on the web at centerboard.kordalabs.com',
               'Goals, planning and agents',
               'All integrations',
-              'Bring your own model keys, any supported provider',
-              'Hosted Claude Code: sign in with your own Claude plan and run your crew on it',
+              'Use your own AI keys, from any supported provider',
+              'Or sign in with your own Claude plan and run your crew on it',
             ]} />
             <p className="mt-auto pt-6 text-xs text-ink-soft leading-relaxed">
               Anthropic bills your Claude usage. Confidential mode needs a local node, which comes with Apps.
@@ -87,8 +87,8 @@ export default function PricingPage() {
             <Items items={[
               'Everything in Base',
               'Desktop and mobile apps',
-              'Your local node: run local models on your own machine',
-              'Confidential work stays on your hardware',
+              'Run AI on your own computer',
+              'Confidential work stays on your own computer',
               'Offline-first',
             ]} />
           </div>
@@ -101,7 +101,7 @@ export default function PricingPage() {
               <span className="font-display font-bold text-5xl text-ink">$10</span>
               <span className="text-sm text-ink-soft ml-2">/ month</span>
             </p>
-            <p className="text-sm text-ink-soft mb-6">Centerboard supplies the models. No keys.</p>
+            <p className="text-sm text-ink-soft mb-6">Centerboard supplies the AI. Nothing to set up.</p>
             <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold btn-glass text-ink mb-8">Get Centerboard</Link>
             <div className="rounded-2xl bg-white/70 border border-white divide-y divide-ink/[0.07] mb-6">
               {managed.map((m) => (
@@ -131,8 +131,8 @@ export default function PricingPage() {
           <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mb-10 max-w-xl">A fixed allowance. Nothing on top.</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { t: 'Measured at list price', b: 'Usage is counted at the model providers’ list prices. The included amount is the most you can spend.' },
-              { t: 'It stretches', b: 'Everyday requests go to efficient models. Frontier models are kept for the hard steps. On standard models an allowance goes 10 to 40 times further.' },
+              { t: 'Measured at list price', b: 'Usage is counted at the AI providers’ list prices. The included amount is the most you can spend.' },
+              { t: 'It stretches', b: 'Everyday requests go to fast, efficient AI. The most capable AI is kept for the hard steps. On everyday AI an allowance goes 10 to 40 times further.' },
               { t: 'When it runs out', b: 'You get a heads-up. Move up a size, wait for the month to reset, or add your own keys and keep going.' },
             ].map((x) => (
               <div key={x.t} className="glass rounded-2xl p-6">
@@ -163,9 +163,6 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <p className="mt-12 text-center text-sm text-ink-soft">
-            <Link href="/compare" className="text-accent font-semibold hover:text-ink transition-colors">Compare Centerboard →</Link>
-          </p>
         </div>
       </section>
 

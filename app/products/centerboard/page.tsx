@@ -216,8 +216,8 @@ const keelFeatures = [
         <line x1="3" y1="10" x2="21" y2="10"/>
       </svg>
     ),
-    title: 'Calendar, health, habits. One view.',
-    description: 'Calendar, health, fitness and more. Your crew plans against the whole picture.',
+    title: 'It knows you',
+    description: 'Your goals, plans, calendar and preferences live in one place. Everything works from the same picture, and every connection is your call.',
   },
   {
     accent: 'green' as const,
@@ -227,8 +227,8 @@ const keelFeatures = [
         <polyline points="12 6 12 12 16 14"/>
       </svg>
     ),
-    title: 'Set a goal. Get a plan.',
-    description: "A marathon, a book, a move. Say it once. Compass breaks it into steps and Bob puts them on your calendar.",
+    title: 'The right AI for each job',
+    description: "Everyday requests go to fast, efficient AI. Hard ones go to the most capable.",
   },
   {
     accent: 'blue' as const,
@@ -240,8 +240,8 @@ const keelFeatures = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
     ),
-    title: 'A crew, on call',
-    description: "Each job goes to the agent built for it. Zoe brings in more when a job needs them. All of them report to you.",
+    title: 'Private when it matters',
+    description: "Never sold and never used for training, on every plan. With Apps, confidential work stays on your own computer.",
   },
   {
     accent: 'green' as const,
@@ -251,8 +251,8 @@ const keelFeatures = [
         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
     ),
-    title: 'You decide what Centerboard knows',
-    description: "Your priorities drive the plan. Your data stays yours. Every integration is opt-in.",
+    title: 'A crew that does the work',
+    description: "A marathon, a book, a move. Say it once. Compass breaks it into steps, Bob puts them on your calendar, and Zoe brings in more agents for bigger jobs.",
   },
 ]
 
@@ -291,9 +291,9 @@ function KeelFeaturesHeader() {
     >
       <p className="text-copper eyebrow mb-4">What it does</p>
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
-        Your whole day.
+        Everything AI does for you.
         <br />
-        <span className="text-ink">One app.</span>
+        <span className="text-ink">One home.</span>
       </h2>
     </motion.div>
   )
