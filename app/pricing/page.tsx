@@ -71,7 +71,7 @@ export default function PricingPage() {
               'Or sign in with your own Claude plan and run your crew on it',
             ]} />
             <p className="mt-auto pt-6 text-xs text-ink-soft leading-relaxed">
-              Anthropic bills your Claude usage. Confidential mode needs a local node, which comes with Apps.
+              Anthropic bills your Claude usage. Confidential mode runs on your own computer, which comes with Apps.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function PricingPage() {
                   <span className="w-8 h-8 rounded-full bg-ink text-paper font-display font-bold text-sm flex items-center justify-center">{m.size}</span>
                   <span>
                     <span className="block text-sm font-semibold text-ink">{m.usage} of model usage a month</span>
-                    <span className="block text-xs text-ink-soft">about {m.approx} frontier-class requests</span>
+                    <span className="block text-xs text-ink-soft">about {m.approx} requests to the most capable AI</span>
                   </span>
                   <span className="font-display font-bold text-lg text-ink">{m.price}</span>
                 </div>

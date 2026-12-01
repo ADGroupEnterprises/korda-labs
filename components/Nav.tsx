@@ -20,7 +20,6 @@ const keel = [
     { label: 'Overview', href: '/products/centerboard' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Security', href: '/security' },
-    { label: 'Compare', href: '/compare' },
   ],
   [
     { label: 'Autonomous agents', href: '/use-cases/autonomous-agents' },

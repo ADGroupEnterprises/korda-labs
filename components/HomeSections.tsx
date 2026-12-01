@@ -63,7 +63,7 @@ export function BridgeSection() {
 const beliefs = [
   { title: 'Starts with what you do.', line: 'Every product begins with a real day: the errands, the plans, the people in it.' },
   { title: 'Fits your life.', line: 'It connects to the tools and habits you already have. Nothing to move into.' },
-  { title: 'Yours to keep.', line: 'Your data, your models, your work. Leave whenever you like.' },
+  { title: 'Yours to keep.', line: 'Your data, your choice of AI, your work. Leave whenever you like.' },
   { title: 'Then log off.', line: 'The point is the run, the dinner, the thing you made.' },
 ]
 
