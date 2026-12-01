@@ -4,13 +4,13 @@ import { Zoe } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
   title: 'What we believe — Korda Labs',
-  description: 'Korda Labs makes AI for regular people: simple, private, and built around the life you already live.',
+  description: 'Korda Labs makes AI anyone can use: simple, private, and built around the life you already live.',
 }
 
 const beliefs = [
   {
     n: '01',
-    title: 'Built for regular people.',
+    title: 'Built for everyone.',
     body: (
       <>
         It has to work for someone who will never read a prompt guide. If it takes an expert to get the value out,{' '}

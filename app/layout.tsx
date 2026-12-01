@@ -26,12 +26,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Korda Labs — Bridging AI to the life you already live',
-  description: 'Korda Labs makes AI for regular people: simple, private products that fit the life you already live. Our first is Centerboard.',
+  description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
   metadataBase: new URL('https://kordalabs.com'),
   applicationName: 'Korda Labs',
   openGraph: {
     title: 'Korda Labs',
-    description: 'Korda Labs makes AI for regular people: simple, private products that fit the life you already live. Our first is Centerboard.',
+    description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
     type: 'website',
     url: 'https://kordalabs.com',
     siteName: 'Korda Labs',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Korda Labs',
-    description: 'Korda Labs makes AI for regular people: simple, private products that fit the life you already live. Our first is Centerboard.',
+    description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
     images: ['/og-image.jpg'],
   },
 }
