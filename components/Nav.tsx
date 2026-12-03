@@ -13,8 +13,8 @@ const korda = [
   { label: 'Roadmap', href: '/roadmap' },
   { label: 'Products', href: '/products' },
 ]
-// Centerboard fills two columns under one left-aligned header. Daily planning and the audience
-// pages are reached from the Centerboard pages themselves (see UseCaseLinks).
+// Centerboard fills two columns under one left-aligned header. The audience pages and the
+// use-case pages are reached from the Centerboard pages themselves (see UseCaseLinks).
 const keel = [
   [
     { label: 'Overview', href: '/products/centerboard' },
