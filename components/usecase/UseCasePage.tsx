@@ -1,10 +1,10 @@
 'use client'
 import Reveal from '@/components/Reveal'
 import type { UseCase, Board } from '@/lib/usecases'
-import { Face, When, Glyph, HeroCopy, PageEnd, You, mono, WHO } from './kit'
+import { Face, When, Glyph, Buttons, PageEnd, You, mono, WHO } from './kit'
 
 /* The page behind each use-case pill. One worked example, start to finish: what you say, what the
-   crew says back, what you are left holding, what it keeps doing, and what comes later. The middle
+   crew says back, what you are left holding and what it keeps doing, then what comes later. The middle
    section changes shape with the job: a run of weeks, a week of days, or a set of lists. */
 
 function Exchange({ u }: { u: UseCase }) {
@@ -36,7 +36,7 @@ function Weeks({ b }: { b: Extract<Board, { kind: 'weeks' }> }) {
           <span className={`absolute left-0 top-1.5 w-5 h-5 rounded-full border-2 ${i === b.rows.length - 1 ? 'bg-copper border-copper' : 'bg-paper border-accent'}`} aria-hidden="true" />
           <Reveal delay={i * 90}>
             <p className={`${mono} text-copper mb-1`}>{r.when}</p>
-            <p className="font-display font-bold text-ink text-2xl sm:text-3xl leading-tight">{r.what}</p>
+            <p className="font-display font-bold text-ink text-xl sm:text-2xl leading-tight">{r.what}</p>
             {r.note && <p className="text-ink-soft mt-1">{r.note}</p>}
           </Reveal>
         </li>
@@ -52,7 +52,7 @@ function Days({ b }: { b: Extract<Board, { kind: 'days' }> }) {
         <Reveal key={d.d} delay={i * 60}>
           <div className={`h-full rounded-2xl p-4 border ${d.note ? 'glass' : 'bg-white/40 border-white/70'}`}>
             <p className={`${mono} text-copper mb-3`}>{d.d}</p>
-            <p className="font-display font-bold text-ink text-lg leading-tight">{d.what}</p>
+            <p className="font-display font-bold text-ink text-base leading-tight">{d.what}</p>
             {d.note && <p className="text-ink-soft text-sm mt-1.5">{d.note}</p>}
           </div>
         </Reveal>
@@ -70,7 +70,7 @@ function Lists({ b }: { b: Extract<Board, { kind: 'lists' }> }) {
             <p className={`${mono} text-copper mb-4`}>{g.name}</p>
             <ul className="space-y-3">
               {g.items.map((it) => (
-                <li key={it} className="flex items-start gap-2.5 text-ink leading-snug">
+                <li key={it} className="flex items-start gap-2.5 text-ink text-[0.95rem] leading-snug">
                   <span className="mt-[0.3rem] w-3.5 h-3.5 rounded-[5px] border-[1.5px] border-accent/60 flex-shrink-0" aria-hidden="true" />
                   {it}
                 </li>
@@ -91,34 +91,34 @@ export default function UseCasePage({ u }: { u: UseCase }) {
       <section className="relative px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
         <div className="absolute inset-0 bg-chart [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-12 lg:gap-16 items-center">
-          <HeroCopy eyebrow={u.pill} title={u.title} lead={u.lead} />
+          <div>
+            <p style={{ animationDelay: '0.05s' }} className="rise text-copper eyebrow mb-4">{u.pill}</p>
+            <h1 style={{ animationDelay: '0.12s' }} className="rise text-4xl sm:text-5xl xl:text-[3.5rem] font-display font-bold tracking-tight leading-[1.04] mb-5">
+              {u.title[0]} <span className="text-accent">{u.title[1]}</span>
+            </h1>
+            <p style={{ animationDelay: '0.24s' }} className="rise text-ink-soft text-lg leading-relaxed mb-8 max-w-xl">{u.lead}</p>
+            <div style={{ animationDelay: '0.36s' }} className="rise"><Buttons /></div>
+          </div>
           <div style={{ animationDelay: '0.3s' }} className="rise"><Exchange u={u} /></div>
         </div>
       </section>
 
       {/* What you are left holding */}
-      <section className="relative px-6 py-20 sm:py-28">
+      <section className="relative px-6 py-16 sm:py-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-10 sm:mb-14">
-            <h2 className="font-display font-bold text-ink text-3xl sm:text-5xl tracking-tight">{b.title}</h2>
+            <h2 className="font-display font-bold text-ink text-3xl sm:text-4xl tracking-tight">{b.title}</h2>
             <When k="now" />
           </Reveal>
           {b.kind === 'weeks' ? (
             <div className="max-w-2xl"><Weeks b={b} /></div>
           ) : b.kind === 'days' ? <Days b={b} /> : <Lists b={b} />}
-        </div>
-      </section>
-
-      {/* What it keeps doing */}
-      <section className="relative px-6 py-20 sm:py-24">
-        <div className="max-w-6xl mx-auto rounded-[2rem] bg-gradient-to-br from-accent to-navy text-paper p-8 sm:p-12">
-          <Reveal><h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight mb-8 sm:mb-10">And it keeps going.</h2></Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6 mt-14 sm:mt-20">
             {u.keeps.map((k, i) => (
               <Reveal key={k.title} delay={i * 90}>
-                <div className="border-t border-paper/25 pt-5">
-                  <p className="font-display font-bold text-xl mb-1.5">{k.title}</p>
-                  <p className="text-paper/80 leading-relaxed">{k.line}</p>
+                <div className="border-t border-ink/10 pt-5">
+                  <p className="font-display font-bold text-ink text-lg mb-1">{k.title}</p>
+                  <p className="text-ink-soft leading-relaxed">{k.line}</p>
                 </div>
               </Reveal>
             ))}
@@ -131,7 +131,6 @@ export default function UseCasePage({ u }: { u: UseCase }) {
         <div className="max-w-6xl mx-auto">
           <Reveal className="mb-10">
             <h2 className="font-display font-bold text-ink text-3xl sm:text-4xl tracking-tight">Where this goes.</h2>
-            <p className="text-ink-soft text-lg mt-2">Not all here yet. Each one says when.</p>
           </Reveal>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8">
             {u.next.map((n, i) => (

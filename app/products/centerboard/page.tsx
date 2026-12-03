@@ -289,7 +289,6 @@ function KeelFeaturesHeader() {
       transition={{ duration: 0.6 }}
       className="text-center mb-16"
     >
-      <p className="text-copper eyebrow mb-4">What it does</p>
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
         Everything AI does for you.
         <br />
@@ -503,7 +502,6 @@ export default function KeelPage() {
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <SectionLabel>The crew</SectionLabel>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
               Three agents.
               <br />

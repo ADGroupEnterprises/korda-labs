@@ -369,3 +369,6 @@ body::before {
 /* Use-case pills: one row that scrolls sideways, fading out at the right edge. */
 .pill-row { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-top: 4px; padding-bottom: 12px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 56px), transparent 100%); }
 .pill-row::-webkit-scrollbar { display: none; }
+
+/* Headings wrap evenly, so no single word is left alone on the last line. */
+h1, h2, h3 { text-wrap: balance; }
