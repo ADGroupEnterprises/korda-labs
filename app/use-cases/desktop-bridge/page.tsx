@@ -22,9 +22,8 @@ export default function DesktopBridgePage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Bridge</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Your home machine,
             <br />
@@ -49,14 +48,14 @@ export default function DesktopBridgePage() {
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20">
             <div className="p-6 rounded-2xl glass">
-              <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Every other AI tool</p>
+              <p className="font-display font-bold text-ink text-xl mb-3">Every other AI tool</p>
               <p className="text-ink text-sm leading-relaxed">
                 Lives in the cloud. Can&apos;t touch your local files. Can&apos;t access the apps
                 installed on your machine. The moment you close the browser, it stops.
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-copper mb-3">Centerboard + Bridge</p>
+              <p className="font-display font-bold text-ink text-lg mb-3">Centerboard + Bridge</p>
               <p className="text-ink text-sm leading-relaxed">
                 Your home computer is there when your crew needs it: your files, your apps.
                 Encrypted, and limited to the folders you approve.
@@ -69,7 +68,7 @@ export default function DesktopBridgePage() {
       {/* Features */}
       <section className="py-8 px-6">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-10">What the bridge enables</p>
+          <p className="font-display font-bold text-ink text-xl mb-10">What the bridge enables</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20">
             {features.map((f, i) => (
               <div key={i} className="p-6 rounded-2xl glass">
@@ -82,7 +81,7 @@ export default function DesktopBridgePage() {
 
           {/* Example workflow */}
           <div className="p-8 rounded-2xl glass mb-16">
-            <p className="text-xs font-medium tracking-widest uppercase text-ink mb-6">Example workflow</p>
+            <p className="font-display font-bold text-ink text-xl mb-6">Example workflow</p>
             <div className="space-y-3">
               {[
                 { label: 'You\'re at the airport', detail: 'Phone in hand. Your computer is at home.' },

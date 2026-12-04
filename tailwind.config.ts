@@ -39,10 +39,43 @@ const config: Config = {
         blush: '#F2B8AE',
         sand: '#FBEBDC',
       },
+      /* Dark mode. Text, background and border colours read from CSS variables set in
+         globals.css, so one data-theme attribute on <html> re-colours the site. They are split by
+         use on purpose: 'text-paper' stays light (it sits on blue and brown buttons and on
+         photographs), while 'bg-paper' follows the page ground. */
+      textColor: {
+        ink: { DEFAULT: 'rgb(var(--fg) / <alpha-value>)', soft: 'rgb(var(--fg-soft) / <alpha-value>)' },
+        accent: { DEFAULT: 'rgb(var(--fg-accent) / <alpha-value>)', dark: 'rgb(var(--fg-navy) / <alpha-value>)' },
+        navy: 'rgb(var(--fg-navy) / <alpha-value>)',
+        copper: 'rgb(var(--fg-copper) / <alpha-value>)',
+        walnut: 'rgb(var(--fg-walnut) / <alpha-value>)',
+      },
+      backgroundColor: {
+        paper: { DEFAULT: 'rgb(var(--bg) / <alpha-value>)', 100: 'rgb(var(--bg-100) / <alpha-value>)', 200: 'rgb(var(--bg-200) / <alpha-value>)' },
+        mist: 'rgb(var(--bg-200) / <alpha-value>)',
+        white: 'rgb(var(--surface) / <alpha-value>)',
+        oak: 'rgb(var(--bg-oak) / <alpha-value>)',
+        sand: 'rgb(var(--bg-sand) / <alpha-value>)',
+        sky: { DEFAULT: 'rgb(var(--bg-sky) / <alpha-value>)', soft: 'rgb(var(--bg-sky-soft) / <alpha-value>)' },
+        ink: { DEFAULT: 'rgb(var(--bg-ink) / <alpha-value>)', soft: 'rgb(var(--fg-soft) / <alpha-value>)' },
+      },
+      gradientColorStops: {
+        paper: { DEFAULT: 'rgb(var(--bg) / <alpha-value>)', 100: 'rgb(var(--bg-100) / <alpha-value>)', 200: 'rgb(var(--bg-200) / <alpha-value>)' },
+        mist: 'rgb(var(--bg-200) / <alpha-value>)',
+        sand: 'rgb(var(--bg-sand) / <alpha-value>)',
+        sky: { DEFAULT: 'rgb(var(--bg-sky) / <alpha-value>)', soft: 'rgb(var(--bg-sky-soft) / <alpha-value>)' },
+      },
+      borderColor: {
+        ink: { DEFAULT: 'rgb(var(--fg) / <alpha-value>)', soft: 'rgb(var(--fg-soft) / <alpha-value>)' },
+        white: 'rgb(var(--rim) / <alpha-value>)',
+        accent: { DEFAULT: 'rgb(var(--fg-accent) / <alpha-value>)', dark: 'rgb(var(--fg-navy) / <alpha-value>)' },
+      },
       fontFamily: {
         sans: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'Bricolage Grotesque', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        // Two families only (display + sans). 'font-mono' is kept as a class name so the product
+        // mock-ups do not need rewriting, but it now resolves to the sans face.
+        mono: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         hero: ['72px', { lineHeight: '76px', fontWeight: '700' }],

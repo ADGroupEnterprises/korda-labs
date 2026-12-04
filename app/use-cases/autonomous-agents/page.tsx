@@ -85,9 +85,8 @@ export default function AutonomousAgentsPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Autonomous agents</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Agents that
             <br />
@@ -110,11 +109,10 @@ export default function AutonomousAgentsPage() {
       {/* Capabilities */}
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-10">What agents can do</p>
+          <p className="font-display font-bold text-ink text-xl mb-10">What agents can do</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-24">
             <div className="sm:col-span-2 p-6 rounded-2xl glass flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
               <div className="flex-1">
-                <p className="text-copper eyebrow mb-3">{more.tag}</p>
                 <h3 className="text-ink font-medium mb-2">{more.title}</h3>
                 <p className="text-ink text-sm leading-relaxed mb-3">{more.body}</p>
                 <p className="text-ink text-xs leading-relaxed border-t border-ink/[0.08] pt-3">{more.detail}</p>
@@ -123,7 +121,6 @@ export default function AutonomousAgentsPage() {
             </div>
             {capabilities.map((cap, i) => (
               <div key={i} className="p-6 rounded-2xl glass">
-                <p className="text-copper eyebrow mb-3">{cap.tag}</p>
                 <h3 className="text-ink font-medium mb-2">{cap.title}</h3>
                 <p className="text-ink text-sm leading-relaxed mb-3">{cap.body}</p>
                 <p className="text-ink text-xs leading-relaxed border-t border-ink/[0.08] pt-3">{cap.detail}</p>
@@ -137,7 +134,7 @@ export default function AutonomousAgentsPage() {
       <section className="py-8 px-6 pb-24">
         <div className="max-w-4xl mx-auto">
           <div className="mb-12">
-            <p className="text-xs font-medium tracking-widest uppercase text-ink mb-4">End-to-end examples</p>
+            <p className="font-display font-bold text-ink text-xl mb-4">End-to-end examples</p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
               The job,
               <br />
@@ -162,7 +159,7 @@ export default function AutonomousAgentsPage() {
 
           {/* Safety note */}
           <div className="p-6 rounded-2xl glass mb-12">
-            <p className="eyebrow text-copper mb-3">Built-in safety model</p>
+            <p className="font-display font-bold text-ink text-lg mb-3">Built-in safety model</p>
             <p className="text-ink text-sm leading-relaxed">
               Everything is off until you turn it on. You choose what each agent can reach and where work is saved.
               Every action is logged. One tap stops a running agent.

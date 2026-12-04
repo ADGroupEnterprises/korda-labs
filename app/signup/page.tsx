@@ -27,7 +27,7 @@ const proof = [
 export default function SignupPage() {
   return (
     <main className="min-h-screen">
-      <section className="max-w-content mx-auto px-5 md:px-20 py-20 md:py-32">
+      <section className="max-w-content mx-auto px-5 md:px-20 py-24 sm:py-32 md:py-24 sm:py-32">
         <div className="max-w-xl mx-auto text-center">
           <div className="flex justify-center mb-6">
             <Zoe pose="salute-right" eager className="w-36 h-auto" />

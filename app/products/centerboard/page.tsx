@@ -152,12 +152,6 @@ const integrationCategories = [
   },
 ]
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-copper eyebrow mb-4">{children}</p>
-  )
-}
-
 function AgentCard({ agent, index }: { agent: typeof agents[0]; index: number }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
@@ -441,7 +435,6 @@ function KeelHowItWorksHeader() {
       transition={{ duration: 0.6 }}
       className="text-center mb-20"
     >
-      <p className="text-copper eyebrow mb-4">How it works</p>
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight">
         Five steps.
         <br />
@@ -481,7 +474,7 @@ export default function KeelPage() {
       </section>
 
       {/* Statement */}
-      <section className="relative py-24 px-6">
+      <section className="relative py-24 sm:py-32 px-6">
         <div className="max-w-4xl mx-auto">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -498,7 +491,7 @@ export default function KeelPage() {
       </section>
 
       {/* Core Agents */}
-      <section className="relative py-32 px-6">
+      <section className="relative py-24 sm:py-32 px-6">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
@@ -527,7 +520,7 @@ export default function KeelPage() {
       </section>
 
       {/* Bridge */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="max-w-5xl mx-auto" ref={bridgeRef}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -541,7 +534,7 @@ export default function KeelPage() {
               <div className="relative rounded-3xl glass p-6 sm:p-8">
                 <div className="flex items-center gap-2 mb-5">
                   <span className="w-2 h-2 rounded-full bg-[#3FA672]" />
-                  <span className="eyebrow text-copper">Bridge · Connected</span>
+                  <span className="text-xs font-semibold text-copper">Bridge · Connected</span>
                 </div>
                 <div className="space-y-2.5">
                   {[
@@ -605,7 +598,7 @@ export default function KeelPage() {
       </section>
 
       {/* Integrations */}
-      <section className="relative py-32 px-6">
+      <section className="relative py-24 sm:py-32 px-6">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="max-w-5xl mx-auto text-center" ref={intRef}>
           <motion.div
@@ -628,7 +621,7 @@ export default function KeelPage() {
       </section>
 
       {/* Privacy & Control: floating cards, one open at a time */}
-      <section className="relative py-28 sm:py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="max-w-6xl mx-auto">
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:gap-12 mb-10 lg:mb-4 max-w-[26rem] lg:max-w-none mx-auto">
@@ -652,7 +645,7 @@ export default function KeelPage() {
       <UseCaseLinks />
 
       {/* Final CTA */}
-      <section className="relative py-40 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
         <div className="relative max-w-2xl mx-auto">
           <div className="flex justify-center mb-8">

@@ -97,7 +97,7 @@ export default function BelievePage() {
       <article className="px-6">
         {/* Title */}
         <header className="max-w-3xl mx-auto pt-24 sm:pt-36 pb-20 sm:pb-28 text-center">
-          <h1 className="font-display font-bold text-ink text-[3.25rem] leading-[0.98] sm:text-8xl">
+          <h1 className="font-display font-bold text-ink text-[2.75rem] leading-[1.02] sm:text-7xl">
             What we
             <br />
             believe.

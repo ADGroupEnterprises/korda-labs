@@ -41,9 +41,8 @@ export default function ComparePage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-2xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight mb-6">
             Centerboard, side by side.
           </h1>
@@ -56,11 +55,11 @@ export default function ComparePage() {
       {/* Comparisons */}
       <section className="py-8 px-6 pb-20">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-8">Head-to-head</p>
+          <p className="font-display font-bold text-ink text-xl mb-8">Head-to-head</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
             {comparisons.map((c, i) => (
               <Link key={i} href={c.href} className="group block p-8 rounded-2xl glass hover:border-accent/40 transition-all duration-300">
-                <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Centerboard vs.</p>
+                <p className="font-display font-bold text-ink text-xl mb-3">Centerboard vs.</p>
                 <h2 className="text-2xl font-display font-bold text-ink mb-2 group-hover:text-accent transition-colors">{c.opponent}</h2>
                 <p className="text-accent text-sm font-medium mb-3">{c.angle}</p>
                 <p className="text-ink text-sm leading-relaxed mb-5">{c.description}</p>
@@ -75,7 +74,7 @@ export default function ComparePage() {
           </div>
 
           {/* Use cases */}
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-8">By use case</p>
+          <p className="font-display font-bold text-ink text-xl mb-8">By use case</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-20">
             {useCases.map((u, i) => (
               <Link key={i} href={u.href} className="group block p-6 rounded-2xl glass hover:border-accent/40 transition-all duration-300">

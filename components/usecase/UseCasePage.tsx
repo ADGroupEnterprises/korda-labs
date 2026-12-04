@@ -92,7 +92,6 @@ export default function UseCasePage({ u }: { u: UseCase }) {
         <div className="absolute inset-0 bg-chart [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-12 lg:gap-16 items-center">
           <div>
-            <p style={{ animationDelay: '0.05s' }} className="rise text-copper eyebrow mb-4">{u.pill}</p>
             <h1 style={{ animationDelay: '0.12s' }} className="rise text-4xl sm:text-5xl xl:text-[3.5rem] font-display font-bold tracking-tight leading-[1.04] mb-5">
               {u.title[0]} <span className="text-accent">{u.title[1]}</span>
             </h1>
@@ -104,7 +103,7 @@ export default function UseCasePage({ u }: { u: UseCase }) {
       </section>
 
       {/* What you are left holding */}
-      <section className="relative px-6 py-16 sm:py-24">
+      <section className="relative px-6 py-24 sm:py-32 sm:py-32">
         <div className="max-w-6xl mx-auto">
           <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-10 sm:mb-14">
             <h2 className="font-display font-bold text-ink text-3xl sm:text-4xl tracking-tight">{b.title}</h2>
@@ -127,7 +126,7 @@ export default function UseCasePage({ u }: { u: UseCase }) {
       </section>
 
       {/* Further out */}
-      <section className="relative px-6 py-20 sm:py-24">
+      <section className="relative px-6 py-24 sm:py-32">
         <div className="max-w-6xl mx-auto">
           <Reveal className="mb-10">
             <h2 className="font-display font-bold text-ink text-3xl sm:text-4xl tracking-tight">Where this goes.</h2>

@@ -30,9 +30,8 @@ export default function DailyPlanningPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Use case</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             A briefing at 7.
             <br />
@@ -63,7 +62,7 @@ export default function DailyPlanningPage() {
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-24">
             <div className="p-6 rounded-2xl glass">
-              <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Manual daily planning</p>
+              <p className="font-display font-bold text-ink text-xl mb-3">Manual daily planning</p>
               <ul className="space-y-2.5 text-sm text-ink leading-relaxed">
                 <li>— Open 4+ apps to see what's due</li>
                 <li>— Decide by hand what comes first</li>
@@ -73,7 +72,7 @@ export default function DailyPlanningPage() {
               </ul>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-copper mb-3">With a crew</p>
+              <p className="font-display font-bold text-ink text-lg mb-3">With a crew</p>
               <ul className="space-y-2.5 text-sm text-ink leading-relaxed">
                 <li>✓ Agents review your goals, calendar, and health overnight</li>
                 <li>✓ Wake up to a prioritized, scheduled day</li>
@@ -90,7 +89,6 @@ export default function DailyPlanningPage() {
       <section className="py-8 px-6 pb-32">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16">
-            <p className="text-copper eyebrow mb-4">The ritual — automated</p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
               The planning that used to take
               <br />
@@ -102,7 +100,7 @@ export default function DailyPlanningPage() {
             {morningSteps.map((step, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-6 rounded-2xl glass">
                 <div>
-                  <span className="inline-block text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-full glass text-ink">
+                  <span className="inline-block text-sm font-semibold px-3 py-1 rounded-full glass text-ink">
                     {step.time}
                   </span>
                 </div>

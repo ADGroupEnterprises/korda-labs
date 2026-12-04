@@ -14,7 +14,6 @@ export default function Hero() {
         {/* Copy */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
           <div style={{ animationDelay: '0.1s' }} className="rise mb-7">
-            <p className="eyebrow text-ink-soft mb-3">Introducing</p>
             <ProductLockup className="h-10 w-auto mx-auto" />
           </div>
 
@@ -23,7 +22,7 @@ export default function Hero() {
             <span className="text-accent">private AI.</span>
           </h1>
 
-          <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-xl text-ink-soft max-w-2xl mb-9 leading-relaxed">
+          <p style={{ animationDelay: '0.35s' }} className="rise text-lg text-ink-soft max-w-2xl mb-9 leading-relaxed">
             One home for everything AI does for you. <span className="text-ink">Private when it matters.</span>
           </p>
 
@@ -42,13 +41,13 @@ export default function Hero() {
             </Link>
           </div>
 
-          <p style={{ animationDelay: '0.75s' }} className="rise eyebrow text-ink-soft mt-6">
+          <p style={{ animationDelay: '0.75s' }} className="rise text-sm text-ink-soft mt-6">
             Free on web <span className="text-accent">·</span> Never sold <span className="text-accent">·</span> Never trained on
           </p>
         </div>
 
         {/* Showcase: chat + canvas window, and Centerboard over text */}
-        <div style={{ animationDelay: '0.5s' }} className="rise mt-14 lg:mt-20 min-h-[30rem]">
+        <div style={{ animationDelay: '0.5s' }} className="theme-light rise mt-14 lg:mt-20 min-h-[30rem] xl:scale-[1.12] xl:origin-top xl:mb-20">
           <HeroShowcase />
         </div>
       </div>

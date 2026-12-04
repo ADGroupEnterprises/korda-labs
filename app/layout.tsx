@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import './globals.css'
 import PageSky from '@/components/PageSky'
 import Nav from '@/components/Nav'
@@ -17,12 +17,6 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-// JetBrains Mono — eyebrows, labels, code, log lines.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Korda Labs — Bridging AI to the life you already live',
@@ -54,8 +48,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${dmSans.variable} ${jetbrainsMono.variable} text-ink antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Runs before first paint: pick the theme (saved choice, else the device setting) and skip
+            the preloader after the first page of a visit. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{if(sessionStorage.getItem('kl-loaded')){d.classList.add('pre-seen')}else{sessionStorage.setItem('kl-loaded','1')}}catch(e){}})()` }} />
+      </head>
+      <body className={`${display.variable} ${dmSans.variable} text-ink antialiased`}>
+        <div id="kl-pre" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/korda-labs-mark.svg" alt="" width={56} height={56} />
+        </div>
         <Nav />
         <div className="relative isolate pt-20">
           <PageSky />

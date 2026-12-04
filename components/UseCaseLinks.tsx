@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal'
 import { PILLS } from '@/lib/usecases'
 
 /* Who and what Centerboard is for. Four audience cards ride a wide arc and swing along it as the
-   page scrolls (the "orbit"), then a row of use-case pills scrolls sideways. These pages are not in
+   page scrolls (the "orbit") and can be pulled round by hand, then a row of use-case pills scrolls sideways. These pages are not in
    the Explore menu, so every Centerboard page carries this block; the page you are on is marked.
    Photographs are from Unsplash under the Unsplash License: see PHOTO_CREDITS.md at the repo root. */
 const cards = [
@@ -20,6 +20,8 @@ const cards = [
 export default function UseCaseLinks() {
   const path = (usePathname() || '').replace(/\/$/, '')
   const stage = useRef<HTMLDivElement>(null)
+  const pills = useRef<HTMLElement>(null)
+  const dragRef = useRef(0)
 
   // The orbit: turn the arc by how far the block has travelled up the screen. One write per frame.
   useEffect(() => {
@@ -33,13 +35,63 @@ export default function UseCaseLinks() {
       // 0 when the block's top reaches the bottom of the screen, 1 when it is near the top.
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)))
       const sweep = parseFloat(getComputedStyle(el).getPropertyValue('--sweep')) || 0
-      el.style.setProperty('--orb', `${(sweep * (1 - 2 * p)).toFixed(2)}deg`)
+      el.style.setProperty('--orb', `${(sweep * (1 - 2 * p) + dragRef.current).toFixed(2)}deg`)
     }
     const on = () => { if (!raf) raf = requestAnimationFrame(run) }
     run()
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('resize', on)
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+
+    // Drag: pull the arc round by hand. The pull is added on top of the scroll position.
+    let startX = 0, startDrag = 0, moved = false, active = false
+    const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; active = true; moved = false; startX = e.clientX; startDrag = dragRef.current }
+    const move = (e: PointerEvent) => {
+      if (!active) return
+      const dx = e.clientX - startX
+      if (!moved && Math.abs(dx) < 6) return
+      moved = true
+      el.classList.add('dragging')
+      const r = parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 900
+      dragRef.current = Math.max(-40, Math.min(40, startDrag + (dx / r) * 57.3))
+      on()
+    }
+    const up = () => { if (!active) return; active = false; setTimeout(() => el.classList.remove('dragging'), 0) }
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false } }
+    el.addEventListener('pointerdown', down)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+    el.addEventListener('click', click, true)
+    return () => {
+      window.removeEventListener('scroll', on); window.removeEventListener('resize', on)
+      el.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up)
+      el.removeEventListener('click', click, true)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  // Drag the pill row sideways with a mouse (touch already scrolls it).
+  useEffect(() => {
+    const el = pills.current
+    if (!el) return
+    let startX = 0, startLeft = 0, active = false, moved = false
+    const down = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; active = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft }
+    const move = (e: PointerEvent) => {
+      if (!active) return
+      const dx = e.clientX - startX
+      if (!moved && Math.abs(dx) < 6) return
+      moved = true
+      el.classList.add('dragging')
+      el.scrollLeft = startLeft - dx
+    }
+    const up = () => { if (!active) return; active = false; setTimeout(() => el.classList.remove('dragging'), 0) }
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false } }
+    el.addEventListener('pointerdown', down)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    el.addEventListener('click', click, true)
+    return () => { el.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); el.removeEventListener('click', click, true) }
   }, [])
 
   return (
@@ -57,7 +109,7 @@ export default function UseCaseLinks() {
             <div key={c.href} className="orbit-item" style={{ ['--i' as string]: i - (cards.length - 1) / 2 } as CSSProperties}>
               <Link href={c.href} aria-current={on ? 'page' : undefined} className="for-card group relative block overflow-hidden rounded-[1.4rem] sm:rounded-[1.9rem] aspect-[4/5] bg-walnut">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.img} alt={c.alt} width={800} height={1000} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+                <img src={c.img} alt={c.alt} width={800} height={1000} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#1F140C]/90 via-[#1F140C]/20 to-transparent" aria-hidden="true" />
                 {on ? (
                   <span className="absolute left-3 top-3 sm:left-4 sm:top-4 rounded-full bg-copper text-paper text-[0.68rem] sm:text-xs font-semibold px-2.5 py-1">You are here</span>
@@ -79,7 +131,7 @@ export default function UseCaseLinks() {
       {/* Use cases: one row, scrolls sideways */}
       <div className="max-w-5xl mx-auto px-6">
         <Reveal delay={120}>
-          <nav aria-label="More ways to use Centerboard" className="pill-row mt-2 sm:mt-4 -mx-6 px-6">
+          <nav ref={pills} aria-label="More ways to use Centerboard" className="pill-row mt-2 sm:mt-4 -mx-6 px-6">
             <ul className="flex gap-2.5 w-max pr-10">
               {PILLS.map((p) => {
                 const on = path === p.href

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { KordaLockup, KordaMark, ProductMark } from '@/components/marks/Brand'
+import ThemeSwitch from '@/components/ThemeSwitch'
 import { APP_SIGNIN_URL } from '@/lib/links'
 
 // One menu, two sides: the studio on the left, the product on the right.
@@ -73,6 +74,8 @@ export default function Nav() {
           </Link>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            {/* On a phone the header has no room: the switch is in the footer there. */}
+            <ThemeSwitch className="hidden sm:inline-flex" />
             <button
               type="button"
               onClick={() => setOpen(v => !v)}

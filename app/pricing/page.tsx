@@ -41,7 +41,6 @@ export default function PricingPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-16 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Pricing</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Free on web.
             <br />
@@ -59,7 +58,7 @@ export default function PricingPage() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
           {/* Base */}
           <div className="glass rounded-[1.75rem] p-8 flex flex-col">
-            <p className="eyebrow text-copper mb-5">Base</p>
+            <p className="font-display font-bold text-ink text-2xl mb-5">Base</p>
             <p className="font-display font-bold text-5xl text-ink mb-2">Free</p>
             <p className="text-sm text-ink-soft mb-6">On the web. Bring your own AI.</p>
             <Link href={APP_SIGNUP_URL} className="block text-center px-6 py-3 rounded-full text-sm font-semibold bg-accent text-paper btn-pillow mb-8">Get Centerboard</Link>
@@ -77,7 +76,7 @@ export default function PricingPage() {
 
           {/* Apps */}
           <div className="glass rounded-[1.75rem] p-8 flex flex-col">
-            <p className="eyebrow text-copper mb-5">Apps</p>
+            <p className="font-display font-bold text-ink text-2xl mb-5">Apps</p>
             <p className="mb-2">
               <span className="font-display font-bold text-5xl text-ink">$8.99</span>
               <span className="text-sm text-ink-soft ml-2">/ month</span>
@@ -95,7 +94,7 @@ export default function PricingPage() {
 
           {/* Managed */}
           <div className="glass rounded-[1.75rem] p-8 flex flex-col">
-            <p className="eyebrow text-copper mb-5">Managed</p>
+            <p className="font-display font-bold text-ink text-2xl mb-5">Managed</p>
             <p className="mb-2">
               <span className="text-sm text-ink-soft mr-2">from</span>
               <span className="font-display font-bold text-5xl text-ink">$10</span>
@@ -125,9 +124,8 @@ export default function PricingPage() {
       </section>
 
       {/* Included usage */}
-      <section className="py-20 px-6">
+      <section className="py-24 sm:py-32 px-6">
         <div className="max-w-5xl mx-auto">
-          <p className="eyebrow text-copper mb-4">Included usage</p>
           <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mb-10 max-w-xl">A fixed allowance. Nothing on top.</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
@@ -146,9 +144,9 @@ export default function PricingPage() {
       </section>
 
       {/* Billing */}
-      <section className="py-20 px-6 bg-white/40 border-y border-white/70">
+      <section className="py-24 sm:py-32 px-6 bg-white/40 border-y border-white/70">
         <div className="max-w-5xl mx-auto">
-          <p className="eyebrow text-copper mb-4">Billing</p>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight mb-10">Billing</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { t: 'Cancel any time', b: 'Monthly plans run month to month. Apps annual is prepaid for 12 months.' },

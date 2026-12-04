@@ -29,10 +29,9 @@ export default function SecurityPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
           <Zoe pose="walk-left" eager className="hidden md:block absolute right-0 bottom-0 w-32 lg:w-40 h-auto" />
-          <p className="text-copper eyebrow mb-4">Security & trust</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             Your crew acts in the world.
             <br />
@@ -50,7 +49,6 @@ export default function SecurityPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20">
             {principles.map((p, i) => (
               <div key={i} className="p-6 rounded-2xl glass">
-                <p className="text-copper eyebrow mb-3">{p.tag}</p>
                 <h3 className="text-ink font-medium mb-2">{p.title}</h3>
                 <p className="text-ink text-sm leading-relaxed">{p.body}</p>
               </div>
@@ -59,7 +57,7 @@ export default function SecurityPage() {
 
           {/* Non-negotiables callout */}
           <div className="p-8 rounded-2xl glass mb-16">
-            <p className="eyebrow text-copper mb-4">The non-negotiables</p>
+            <p className="font-display font-bold text-ink text-2xl mb-4">The non-negotiables</p>
             <ul className="space-y-3">
               {[
                 'An AI model never decides what is safe. The software does.',

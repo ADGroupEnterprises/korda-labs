@@ -37,7 +37,6 @@ export default function TextPage() {
   return (
     <div className="min-h-screen">
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
-        <p className="eyebrow text-copper mb-4">Centerboard texts</p>
         <h1 className="font-display font-bold text-4xl sm:text-5xl text-ink leading-tight mb-5">Opt-in and SMS terms</h1>
         <p className="text-lg text-ink-soft leading-relaxed mb-3">
           Centerboard, by Korda Labs, can text you about your tasks, goals and reminders. Texts are off unless you turn them on. This page shows exactly what you agree to, what you will receive and how to stop.

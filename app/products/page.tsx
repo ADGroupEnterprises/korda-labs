@@ -11,7 +11,7 @@ export default function ProductsPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="relative py-32 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             AI that
@@ -33,7 +33,7 @@ export default function ProductsPage() {
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="inline-block text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-full glass text-accent">
+                  <span className="inline-block text-sm font-semibold px-3 py-1 rounded-full glass text-accent">
                     Available now
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export default function ProductsPage() {
           {/* Roadmap */}
           <div className="rounded-2xl glass p-8">
             <div className="mb-4">
-              <span className="inline-block text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-full glass text-ink">
+              <span className="inline-block text-sm font-semibold px-3 py-1 rounded-full glass text-ink">
                 On the roadmap
               </span>
             </div>

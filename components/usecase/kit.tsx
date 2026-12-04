@@ -19,7 +19,7 @@ export const WHO: Record<Agent, { name: string; role: string }> = {
   research: { name: 'Researcher', role: 'Specialist' },
 }
 
-export const mono = 'font-mono text-[0.58rem] uppercase tracking-[0.14em]'
+export const mono = 'text-xs font-semibold'
 
 export function Face({ agent, size = 36, className = '' }: { agent: Agent; size?: number; className?: string }) {
   return (
@@ -76,10 +76,9 @@ export function Buttons({ center = false }: { center?: boolean }) {
   )
 }
 
-export function HeroCopy({ eyebrow, title, lead, center = false }: { eyebrow: string; title: [string, string]; lead: string; center?: boolean }) {
+export function HeroCopy({ title, lead, center = false }: { eyebrow?: string; title: [string, string]; lead: string; center?: boolean }) {
   return (
     <div className={center ? 'text-center max-w-3xl mx-auto' : ''}>
-      <p style={{ animationDelay: '0.05s' }} className="rise text-copper eyebrow mb-4">{eyebrow}</p>
       <h1 style={{ animationDelay: '0.12s' }} className="rise text-[2.6rem] sm:text-6xl xl:text-7xl font-display font-bold tracking-tight leading-[1.02] mb-6">
         {title[0]}
         <br />

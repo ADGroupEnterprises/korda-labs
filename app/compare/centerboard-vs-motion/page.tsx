@@ -41,9 +41,8 @@ export default function KeelVsMotionPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Centerboard vs. Motion
           </h1>
@@ -58,14 +57,14 @@ export default function KeelVsMotionPage() {
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
             <div className="p-6 rounded-2xl glass">
-              <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Motion</p>
+              <p className="font-display font-bold text-ink text-xl mb-3">Motion</p>
               <p className="text-ink leading-relaxed">
                 Automatically schedules your work tasks into your calendar. Solid AI time-blocking,
                 project management, and meeting coordination — all within your work context.
               </p>
             </div>
             <div className="p-6 rounded-2xl glass">
-              <p className="eyebrow text-copper mb-3">Centerboard</p>
+              <p className="font-display font-bold text-ink text-lg mb-3">Centerboard</p>
               <p className="text-ink leading-relaxed">
                 Schedules like Motion, then connects it to your health,
                 goals and life. Your crew plans against all of it.
@@ -79,9 +78,9 @@ export default function KeelVsMotionPage() {
       <section className="py-4 px-6 pb-24">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
-            <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
-            <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Motion</div>
-            <div className="eyebrow text-copper text-center">Centerboard</div>
+            <div className="text-sm font-semibold text-ink">Feature</div>
+            <div className="text-sm font-semibold text-ink text-center">Motion</div>
+            <div className="font-display font-bold text-ink text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">

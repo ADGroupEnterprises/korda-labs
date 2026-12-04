@@ -46,9 +46,8 @@ export default function KeelVsAkiflowPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 text-center overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 text-center overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Compare</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">
             Centerboard vs. Akiflow
           </h1>
@@ -64,9 +63,9 @@ export default function KeelVsAkiflowPage() {
         <div className="max-w-4xl mx-auto">
           {/* Header row */}
           <div className="grid grid-cols-3 gap-4 mb-4 px-4">
-            <div className="text-xs font-medium tracking-widest uppercase text-ink">Feature</div>
-            <div className="text-xs font-medium tracking-widest uppercase text-ink text-center">Akiflow</div>
-            <div className="eyebrow text-copper text-center">Centerboard</div>
+            <div className="text-sm font-semibold text-ink">Feature</div>
+            <div className="text-sm font-semibold text-ink text-center">Akiflow</div>
+            <div className="font-display font-bold text-ink text-center">Centerboard</div>
           </div>
 
           <div className="rounded-2xl glass overflow-hidden">

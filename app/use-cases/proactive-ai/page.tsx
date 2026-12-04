@@ -58,9 +58,8 @@ export default function ProactiveAIPage() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative py-32 px-6 overflow-hidden">
+      <section className="relative py-24 sm:py-32 px-6 overflow-hidden">
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-copper eyebrow mb-4">Proactive engine</p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight mb-6 max-w-3xl">
             It runs
             <br />
@@ -86,12 +85,12 @@ export default function ProactiveAIPage() {
       {/* The 7 triggers */}
       <section className="py-16 px-6 pb-32">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-medium tracking-widest uppercase text-ink mb-10">7 proactive triggers</p>
+          <p className="font-display font-bold text-ink text-xl mb-10">7 proactive triggers</p>
           <div className="space-y-4 mb-20">
             {triggers.map((t, i) => (
               <div key={i} className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-6 rounded-2xl glass">
                 <div>
-                  <span className="inline-block text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-full glass text-ink mb-2">
+                  <span className="inline-block text-sm font-semibold px-3 py-1 rounded-full glass text-ink mb-2">
                     {t.time}
                   </span>
                   <p className="text-xs text-ink mt-2">Replaces: <em>{t.replaces}</em></p>
@@ -106,7 +105,7 @@ export default function ProactiveAIPage() {
 
           {/* Sensitivity note */}
           <div className="p-6 rounded-2xl glass mb-16">
-            <p className="text-xs font-medium tracking-widest uppercase text-ink mb-3">Your sensitivity, your control</p>
+            <p className="font-display font-bold text-ink text-xl mb-3">Your sensitivity, your control</p>
             <p className="text-ink text-sm leading-relaxed">
               Every trigger has a priority level. A single sensitivity slider (1–5) controls which priorities fire for you —
               from only urgent cost alerts, to the full proactive stack. Triggers deduplicate automatically and respect

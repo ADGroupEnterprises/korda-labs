@@ -21,11 +21,11 @@ export function KordaHero() {
             <span className="text-accent transition-transform group-hover:translate-x-0.5"><Arrow /></span>
           </Link>
         </div>
-        <h1 style={{ animationDelay: '0.2s' }} className="rise font-display font-bold text-ink text-[2.75rem] leading-[1.02] sm:text-7xl xl:text-[5.25rem] mb-7">
+        <h1 style={{ animationDelay: '0.2s' }} className="rise font-display font-bold text-ink text-[2.75rem] leading-[1.02] sm:text-7xl mb-7">
           Bridging AI to the life{' '}
           <span className="text-copper sm:block">you already live.</span>
         </h1>
-        <p style={{ animationDelay: '0.35s' }} className="rise text-lg sm:text-2xl leading-relaxed text-ink-soft max-w-3xl mx-auto mb-10">
+        <p style={{ animationDelay: '0.35s' }} className="rise text-lg leading-relaxed text-ink-soft max-w-3xl mx-auto mb-10">
           AI is moving fast. Korda Labs makes it work for you: simple, private, and <span className="text-ink">built around what you already do.</span>
         </p>
         <div style={{ animationDelay: '0.5s' }} className="rise flex flex-col sm:flex-row gap-3 justify-center">
@@ -50,7 +50,7 @@ export function BridgeSection() {
         <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-ink mb-7">
           AI for <span className="hl-warm">everyone.</span>
         </h2>
-        <p className="text-xl sm:text-2xl leading-relaxed text-ink-soft">
+        <p className="text-lg leading-relaxed text-ink-soft">
           AI gets more capable by the month. Putting it to use still takes time and know-how most people don&apos;t have. We do that part, so it just works in <span className="text-ink">the life you already have.</span>
         </p>
       </div>
@@ -75,7 +75,7 @@ export function KordaSection() {
         <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] text-ink mb-8">
           Products that are <span className="hl">personal.</span>
         </h2>
-        <p className="text-xl sm:text-2xl leading-relaxed text-ink-soft max-w-3xl mx-auto">
+        <p className="text-lg leading-relaxed text-ink-soft max-w-3xl mx-auto">
           Built for one person at a time. They learn how you work, take orders from you alone, and make what you already do <span className="text-ink">go further.</span>
         </p>
       </div>
