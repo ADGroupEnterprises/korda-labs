@@ -357,10 +357,10 @@ body::before {
 
 /* Centerboard for: photo cards. */
 .for-card { box-shadow: 0 1px 2px rgba(15, 41, 66, 0.06), 0 22px 44px -24px rgba(61, 40, 23, 0.55); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease; }
-.for-art { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.for-card img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (hover: hover) {
   .for-card:hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgba(15, 41, 66, 0.06), 0 34px 54px -24px rgba(61, 40, 23, 0.7); }
-  .for-card:hover .for-art { transform: translateY(-4px) scale(1.04); }
+  .for-card:hover img { transform: scale(1.06); }
   .for-card:hover .for-go { background: #FBF9F4; color: #3D2817; transform: translate(2px, -2px); }
 }
 .for-card:focus-visible { outline: 2px solid #3D64AE; outline-offset: 4px; }
@@ -372,3 +372,16 @@ body::before {
 
 /* Headings wrap evenly, so no single word is left alone on the last line. */
 h1, h2, h3 { text-wrap: balance; }
+
+/* Orbit: the audience cards sit on a wide circle whose centre is far below them. Each card is
+   turned about that centre by its place in the row plus --orb, which the page sets from the scroll
+   position, so the row swings along the arc as you scroll. --sweep is how far it swings each way. */
+.orbit { position: relative; --r: 620px; --step: 24deg; --cw: 200px; --sweep: 38deg; height: 400px; }
+.orbit-item { position: absolute; left: 50%; top: 20px; width: var(--cw); margin-left: calc(var(--cw) / -2); transform-origin: 50% var(--r); transform: rotate(calc(var(--i) * var(--step) + var(--orb, 0deg))); will-change: transform; }
+@media (min-width: 640px) { .orbit { --r: 900px; --step: 18deg; --cw: 230px; --sweep: 20deg; height: 500px; } }
+@media (min-width: 1024px) { .orbit { --r: 1150px; --step: 15deg; --cw: 260px; --sweep: 9deg; height: 560px; } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 64rem; margin-left: auto; margin-right: auto; padding: 0 1.5rem 2rem; }
+  .orbit-item { position: static; width: auto; margin: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) { .orbit { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
