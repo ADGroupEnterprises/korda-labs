@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
+import { Fraunces, DM_Sans } from 'next/font/google'
 import './globals.css'
 import PageSky from '@/components/PageSky'
 import Nav from '@/components/Nav'
 
-// Display: Bricolage Grotesque — chunky and a little playful, to sit with the Centerboard wordmark and Zoe.
-const display = Bricolage_Grotesque({
+// Display: Fraunces, a soft serif. Big, warm headlines over a plain sans body.
+const display = Fraunces({
   subsets: ['latin'],
+  axes: ['opsz'],
   variable: '--font-display',
   display: 'swap',
 })

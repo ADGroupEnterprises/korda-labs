@@ -460,16 +460,21 @@ export default function KeelPage() {
       {/* Backbone, crew, channels: pinned, assembled by scrolling */}
       <ScrollStory />
 
-      {/* What it does — Features */}
-      <section id="what-it-does" className="relative py-40 px-6 scroll-mt-24">
+      {/* What it does: heading held on the left, the four points scroll past on the right */}
+      <section id="what-it-does" className="relative py-28 sm:py-40 px-6 scroll-mt-24">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
-        <div className="max-w-5xl mx-auto">
-          <KeelFeaturesHeader />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {keelFeatures.map((feature, i) => (
-              <KeelFeatureCard key={i} feature={feature} index={i} />
+        <div className="max-w-6xl mx-auto split">
+          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-ink">
+            Everything AI does for you. <em className="italic font-normal text-copper">One home.</em>
+          </h2>
+          <ul className="split-list">
+            {keelFeatures.map((f) => (
+                <li key={f.title}>
+                  <h3 className="font-display font-bold text-3xl sm:text-4xl text-ink mb-3">{f.title}</h3>
+                  <p className="text-lg text-ink-soft leading-relaxed max-w-xl">{f.description}</p>
+                </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -481,7 +486,7 @@ export default function KeelPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.7 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-ink"
+            className="text-5xl sm:text-7xl font-display font-bold leading-[1] text-ink"
           >
             Not for your job.
             <br />
@@ -493,21 +498,21 @@ export default function KeelPage() {
       {/* Core Agents */}
       <section className="relative py-24 sm:py-32 px-6">
         <div className="absolute top-0 left-0 right-0 h-px bg-ink/[0.07]" />
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
-              Three agents.
-              <br />
-              <span className="text-ink">One crew.</span>
-            </h2>
-            <p className="text-ink mt-4 max-w-2xl mx-auto">
-              Zoe runs the crew. Compass holds your goals. Bob owns your day.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {agents.map((agent, i) => (
-              <AgentCard key={agent.name} agent={agent} index={i} />
-            ))}
+        <div className="max-w-6xl mx-auto">
+          <div className="split">
+            <div>
+              <h2 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-ink">
+                Three agents. <em className="italic font-normal text-copper">One crew.</em>
+              </h2>
+              <p className="text-lg text-ink-soft mt-6 max-w-md leading-relaxed">
+                Zoe runs the crew. Compass holds your goals. Bob owns your day.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-5">
+              {agents.map((agent, i) => (
+                <AgentCard key={agent.name} agent={agent} index={i} />
+              ))}
+            </div>
           </div>
           {/* The crew can grow: the agents Zoe brings in */}
           <div className="mt-8 px-6 py-5 rounded-2xl glass flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center sm:text-left">

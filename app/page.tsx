@@ -1,15 +1,9 @@
-import { KordaHero, BridgeSection, KordaSection } from '@/components/HomeSections'
-import HomeProduct from '@/components/HomeProduct'
-import Footer from '@/components/Footer'
+import KordaHome from '@/components/KordaHome'
 
 export default function Home() {
   return (
     <main>
-      <KordaHero />
-      <BridgeSection />
-      <KordaSection />
-      <HomeProduct />
-      <Footer />
+      <KordaHome />
     </main>
   )
 }

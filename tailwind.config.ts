@@ -72,7 +72,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Bricolage Grotesque', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Fraunces', 'Georgia', 'serif'],
         // Two families only (display + sans). 'font-mono' is kept as a class name so the product
         // mock-ups do not need rewriting, but it now resolves to the sans face.
         mono: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
