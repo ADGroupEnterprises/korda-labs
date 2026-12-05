@@ -10,10 +10,10 @@ import { ITEMS, LaptopScreen, PhoneScreen, type Item } from '@/components/usecas
    Centerboard page carries this block; the page you are on is marked. Screens are renderings of
    intent built from the same examples as the pages they link to, not screenshots. */
 
-function Card({ it, on, hidden }: { it: Item; on: boolean; hidden?: boolean }) {
+function Card({ it, on, hidden, n }: { it: Item; on: boolean; hidden?: boolean; n: number }) {
   return (
     <Link href={it.href} aria-current={on ? 'page' : undefined} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined} draggable={false} className="dev-card group">
-      {it.device === 'laptop' ? <LaptopScreen it={it} /> : <PhoneScreen it={it} />}
+      {it.device === 'laptop' ? <LaptopScreen it={it} offset={n} /> : <PhoneScreen it={it} offset={n} />}
       <span className={`block text-center mt-5 ${it.device === 'laptop' ? '' : 'max-w-[15rem] mx-auto'}`}>
         <span className="font-display font-bold text-ink text-2xl leading-tight group-hover:text-copper transition-colors">{it.label}</span>
         {on && <span className="ml-2 align-middle rounded-full bg-copper text-paper text-[0.68rem] font-semibold px-2.5 py-1">You are here</span>}
@@ -96,8 +96,8 @@ export default function UseCaseLinks() {
 
       <div ref={row} className="dev-row mt-8 sm:mt-12">
         <div ref={track} className="dev-track">
-          {ITEMS.map((it) => <Card key={it.href} it={it} on={path === it.href} />)}
-          {ITEMS.map((it) => <Card key={`b-${it.href}`} it={it} on={false} hidden />)}
+          {ITEMS.map((it, n) => <Card key={it.href} it={it} n={n} on={path === it.href} />)}
+          {ITEMS.map((it, n) => <Card key={`b-${it.href}`} it={it} n={n} on={false} hidden />)}
         </div>
       </div>
     </section>

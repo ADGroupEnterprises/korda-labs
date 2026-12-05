@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import Reveal from '@/components/Reveal'
 import { PageDevice } from './Devices'
 import type { UseCase, Board } from '@/lib/usecases'
@@ -7,6 +8,9 @@ import { Face, When, Glyph, Buttons, PageEnd, You, mono, WHO } from './kit'
 /* The page behind each use-case pill. One worked example, start to finish: what you say, what the
    crew says back, what you are left holding and what it keeps doing, then what comes later. The middle
    section changes shape with the job: a run of weeks, a week of days, or a set of lists. */
+
+// Where each forward-looking item lives on the roadmap page.
+const ANCHOR: Record<string, string> = { text: 'text', notebook: 'notebook', watch: 'watch', crews: 'crews', widget: 'widgets', earbuds: 'voice', mic: 'voice', speaker: 'home', thermostat: 'home', bulb: 'home', robot: 'home', lock: 'home', phone: 'on-device' }
 
 function Exchange({ u }: { u: UseCase }) {
   return (
@@ -99,7 +103,7 @@ export default function UseCasePage({ u }: { u: UseCase }) {
             <p style={{ animationDelay: '0.24s' }} className="rise text-ink-soft text-lg leading-relaxed mb-8 max-w-xl">{u.lead}</p>
             <div style={{ animationDelay: '0.36s' }} className="rise"><Buttons /></div>
           </div>
-          <div style={{ animationDelay: '0.3s' }} className="rise min-w-0"><PageDevice /></div>
+          <div style={{ animationDelay: '0.3s' }} className="rise min-w-0"><PageDevice col /></div>
         </div>
       </section>
 
@@ -138,19 +142,25 @@ export default function UseCasePage({ u }: { u: UseCase }) {
       <section className="relative px-6 py-24 sm:py-32">
         <div className="max-w-6xl mx-auto">
           <Reveal className="mb-10">
-            <h2 className="font-display font-bold text-ink text-3xl sm:text-4xl tracking-tight">Where this goes.</h2>
+            <h2 className="font-display font-bold text-ink text-4xl sm:text-6xl">Where this goes.</h2>
           </Reveal>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8">
             {u.next.map((n, i) => (
               <li key={n.name} className="border-t border-ink/10 pt-5">
                 <Reveal delay={i * 90}>
+                  <Link href={`/roadmap/#${ANCHOR[n.glyph] ?? 'top'}`} className="group block">
                   <span className="flex items-center gap-2.5 mb-2 text-accent"><Glyph name={n.glyph} size={24} /><When k={n.k} /></span>
                   <p className="font-display font-bold text-ink text-lg">{n.name}</p>
                   <p className="text-ink-soft leading-relaxed mt-0.5">{n.line}</p>
+                  <span className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-copper">On the roadmap <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span></span>
+                  </Link>
                 </Reveal>
               </li>
             ))}
           </ul>
+          <Reveal className="mt-14">
+            <Link href="/roadmap" className="inline-flex items-center gap-2.5 px-8 py-4 text-lg font-semibold rounded-full bg-ink text-paper btn-pillow">See the whole roadmap <span aria-hidden="true">→</span></Link>
+          </Reveal>
         </div>
       </section>
 
