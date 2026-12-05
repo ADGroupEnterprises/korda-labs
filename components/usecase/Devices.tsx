@@ -219,6 +219,52 @@ export const ITEMS: Item[] = (() => {
   return out
 })()
 
+// ─── One person, several things going on ──────────────────────────────────────
+
+/* Nobody has one project. Every example is shown inside a fuller life: its own goal, events and
+   tasks sit beside two other things the same person plausibly has going, drawn from the other use
+   cases. The example's own items carry the accent colour; the rest are there so the screens look
+   like someone's actual week. */
+const ALSO: Record<string, [string, string]> = {
+  parents: ['meals-and-groceries', 'life-admin'],
+  students: ['health-habits', 'learning-something-new'],
+  'young-professionals': ['training-for-a-race', 'planning-a-trip'],
+  creators: ['health-habits', 'home-projects'],
+  'daily-planning': ['training-for-a-race', 'hosting-an-event'],
+  'training-for-a-race': ['meals-and-groceries', 'life-admin'],
+  'planning-a-trip': ['training-for-a-race', 'life-admin'],
+  'moving-home': ['life-admin', 'health-habits'],
+  'meals-and-groceries': ['health-habits', 'hosting-an-event'],
+  'learning-something-new': ['planning-a-trip', 'health-habits'],
+  'hosting-an-event': ['meals-and-groceries', 'caring-for-family'],
+  'life-admin': ['home-projects', 'caring-for-family'],
+  'health-habits': ['meals-and-groceries', 'a-side-project'],
+  'a-side-project': ['health-habits', 'life-admin'],
+  'home-projects': ['hosting-an-event', 'meals-and-groceries'],
+  'caring-for-family': ['life-admin', 'meals-and-groceries'],
+}
+const TONES = ['#3D64AE', '#C9773F', '#3FA672']
+type Area = Rest & { tag: string; tone: string; own: boolean }
+type Ev = { d: number; t: string; w: string; a: Area }
+type Tk = { w: string; when: string; who: Agent; done?: boolean; a: Area }
+type Life = { areas: Area[]; week: Ev[]; tasks: Tk[]; board: [string, Tk[]][] }
+const LIVES = new Map<string, Life>()
+function lifeOf(it: Item): Life {
+  const hit = LIVES.get(it.href)
+  if (hit) return hit
+  const slug = it.href.split('/').pop() as string
+  const own: Area = { ...it, tag: REST[slug] ? it.label : it.project.name, tone: TONES[0], own: true }
+  const areas: Area[] = [own, ...(ALSO[slug] ?? []).map((o, i): Area => ({ ...REST[o], tag: USE_CASES.find((u) => u.slug === o)?.pill ?? o, tone: TONES[i + 1], own: false }))]
+  const week: Ev[] = areas.flatMap((a) => a.week.slice(0, a.own ? 5 : 2).map(([d, t, w]) => ({ d, t, w, a }))).sort((x, y) => x.d - y.d)
+  const tasks: Tk[] = areas.flatMap((a) => a.tasks.slice(0, a.own ? 4 : 2).map(([w, when, who, done]) => ({ w, when, who, done, a })))
+  const cols: Record<string, Tk[]> = { Inbox: [], Assigned: [], 'In progress': [], Review: [], Done: [] }
+  const order = [['In progress', 'Assigned', 'Review', 'Inbox'], ['Inbox', 'In progress'], ['Assigned', 'Review']]
+  areas.forEach((a, ai) => { let n = 0; tasks.filter((t) => t.a === a).forEach((t) => { if (t.done) cols.Done.push(t); else { cols[order[ai][n % order[ai].length]].push(t); n++ } }) })
+  const life: Life = { areas, week, tasks, board: Object.entries(cols) }
+  LIVES.set(it.href, life)
+  return life
+}
+
 // ─── The screens ──────────────────────────────────────────────────────────────
 
 type ScreenId = 'chat' | 'overview' | 'planner' | 'tasks' | 'goals' | 'projects' | 'journal' | 'crew'
@@ -227,21 +273,23 @@ const RAIL: ScreenId[] = ['overview', 'planner', 'tasks', 'goals', 'projects', '
 const LAPTOP_FLOW: ScreenId[] = ['chat', ...RAIL]
 const PHONE_FLOW: ScreenId[] = ['chat', 'overview', 'planner', 'tasks', 'goals']
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const tag = 'text-[0.54rem] font-semibold uppercase tracking-[0.12em]'
-const card = 'rounded-xl bg-white border border-ink/[0.07]'
+const tag = 'text-[0.5rem] font-semibold uppercase tracking-[0.12em]'
+const card = 'rounded-xl bg-white border border-ink/[0.07] shadow-[0_8px_18px_-14px_rgba(15,41,66,0.35)]'
+const AGENTS: Agent[] = ['zoe', 'compass', 'bob']
 
 function Tick({ done }: { done?: boolean }) {
-  return <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0 ${done ? 'bg-accent text-white' : 'border border-ink/25'}`}>{done && <Icon.check className="w-2 h-2" />}</span>
+  return <span className={`w-3 h-3 rounded-full flex items-center justify-center flex-shrink-0 ${done ? 'bg-accent text-white' : 'border border-ink/25'}`}>{done && <Icon.check className="w-2 h-2" />}</span>
 }
-function Bar({ v }: { v: number }) {
-  return <span className="block h-1.5 rounded-full bg-ink/[0.08] overflow-hidden"><span className="dev-bar block h-full rounded-full bg-accent" style={{ width: `${v}%` }} /></span>
+function Dot({ a }: { a: Area }) { return <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: a.tone }} /> }
+function Bar({ v, tone = '#3D64AE' }: { v: number; tone?: string }) {
+  return <span className="block h-1.5 rounded-full bg-ink/[0.08] overflow-hidden"><span className="dev-bar block h-full rounded-full" style={{ width: `${v}%`, background: tone }} /></span>
 }
-function Ring({ v, size = 64 }: { v: number; size?: number }) {
+function Ring({ v, size = 64, tone = '#3D64AE' }: { v: number; size?: number; tone?: string }) {
   const c = 2 * Math.PI * 15
   return (
-    <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 36 36" width={size} height={size} className="-rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(15,41,66,0.08)" strokeWidth="4" /><circle className="dev-ring" cx="18" cy="18" r="15" fill="none" stroke="#3D64AE" strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - v / 100)} style={{ ['--c' as string]: c }} /></svg>
-      <span className="absolute font-display font-bold text-ink text-[0.82rem]">{v}%</span>
+    <span className="relative inline-flex items-center justify-center flex-shrink-0" style={{ width: size, height: size }}>
+      <svg viewBox="0 0 36 36" width={size} height={size} className="-rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(15,41,66,0.08)" strokeWidth="4" /><circle className="dev-ring" cx="18" cy="18" r="15" fill="none" stroke={tone} strokeWidth="4" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - v / 100)} style={{ ['--c' as string]: c }} /></svg>
+      <span className="absolute font-display font-bold text-ink" style={{ fontSize: size * 0.2 }}>{v}%</span>
     </span>
   )
 }
@@ -259,234 +307,276 @@ function Reply({ r }: { r: Line }) {
     </div>
   )
 }
-function Composer() {
+function Composer({ text = 'Message Zoe…' }: { text?: string }) {
   return (
     <div className="flex items-center gap-2 rounded-2xl bg-white border border-ink/[0.08] pl-3 pr-1.5 py-1.5 shadow-[0_8px_20px_-14px_rgba(15,41,66,0.4)]">
-      <span className="text-[0.66rem] text-ink-soft flex-1">Message Zoe…</span>
-      <span className="w-5 h-5 rounded-full bg-accent text-white flex items-center justify-center" aria-hidden="true"><Icon.up className="w-2.5 h-2.5" /></span>
+      <span className="text-[0.64rem] text-ink-soft flex-1 truncate">{text}</span>
+      <span className="w-5 h-5 rounded-full bg-accent text-white flex items-center justify-center flex-shrink-0" aria-hidden="true"><Icon.up className="w-2.5 h-2.5" /></span>
     </div>
   )
 }
-function TaskRow({ t, who = true }: { t: Item['tasks'][number]; who?: boolean }) {
+function Who({ t }: { t: Tk }) {
+  return <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#F3F7FC] text-accent text-[0.5rem] font-semibold"><Face agent={t.who} size={11} />{WHO[t.who].name}</span>
+}
+function TaskLine({ t }: { t: Tk }) {
   return (
     <li className="flex items-center gap-2 py-[5px] border-t border-ink/[0.06] first:border-t-0">
-      <Tick done={t[3]} />
-      <span className={`text-[0.68rem] flex-1 truncate ${t[3] ? 'line-through text-ink-soft' : 'text-ink'}`}>{t[0]}</span>
-      {who && <Face agent={t[2]} size={15} />}
-      <span className="text-[0.56rem] font-semibold text-accent whitespace-nowrap">{t[1]}</span>
+      <Tick done={t.done} />
+      <span className={`text-[0.66rem] flex-1 truncate ${t.done ? 'line-through text-ink-soft' : 'text-ink'}`}>{t.w}</span>
+      <Dot a={t.a} />
+      <span className="text-[0.54rem] font-semibold text-accent whitespace-nowrap">{t.when}</span>
     </li>
   )
 }
-function GoalCard({ it }: { it: Item }) {
+function EvLine({ e }: { e: Ev }) {
+  return (
+    <li className="flex items-center gap-2 py-[4px] border-t border-ink/[0.06] first:border-t-0">
+      <span className="text-[0.54rem] font-semibold text-accent w-[3.5rem] flex-shrink-0">{DAYS[e.d]} {e.t}</span>
+      <span className="text-[0.66rem] text-ink truncate flex-1">{e.w}</span>
+      <Dot a={e.a} />
+    </li>
+  )
+}
+function GoalCard({ a }: { a: Area }) {
   return (
     <div className={`${card} p-3`}>
-      <p className={`${tag} text-accent mb-1`}>Goal · {it.goal.due}</p>
-      <p className="font-display font-bold text-ink text-[0.92rem] leading-tight mb-2">{it.goal.name}</p>
-      <Bar v={it.goal.pct} />
+      <p className={`${tag} text-accent mb-1`}>Goal · {a.goal.due}</p>
+      <p className="font-display font-bold text-ink text-[0.9rem] leading-tight mb-2">{a.goal.name}</p>
+      <Bar v={a.goal.pct} tone={a.tone} />
+    </div>
+  )
+}
+/* The pane down the left of Planner, Tasks, Projects and Journal: lists on top, the person's
+   projects under, the one this example is about picked out. */
+function Side({ life, head, top, pick = true }: { life: Life; head: string; top: [string, number][]; pick?: boolean }) {
+  return (
+    <div className="flex-none w-[7.4rem] border-r border-ink/[0.07] p-2 bg-white/40">
+      <p className={`${tag} text-accent mb-1 px-1.5`}>{head}</p>
+      {top.map(([n, c], i) => <p key={n} className={`flex justify-between text-[0.6rem] px-1.5 py-1 rounded-md ${i === 0 && !pick ? 'bg-accent text-white font-semibold' : 'text-ink'}`}><span>{n}</span><span className="tabular-nums opacity-70">{c}</span></p>)}
+      <p className={`${tag} text-accent mt-2.5 mb-1 px-1.5`}>Projects</p>
+      {life.areas.map((a) => <p key={a.tag} className={`flex items-center gap-1.5 text-[0.6rem] px-1.5 py-1 rounded-md ${a.own && pick ? 'bg-accent/10 text-accent font-semibold' : 'text-ink'}`}><Dot a={a} /><span className="truncate">{a.tag}</span></p>)}
+      <p className="flex items-center gap-1.5 text-[0.6rem] px-1.5 py-1 text-ink-soft"><span className="w-1.5 h-1.5 rounded-full bg-ink/25" /><span className="truncate">Everything else</span></p>
     </div>
   )
 }
 
-function WeekCard({ it, n = 5 }: { it: Item; n?: number }) {
-  return (
-    <div className={`${card} p-3`}>
-      <p className={`${tag} text-accent mb-1`}>On your calendar</p>
-      <ul>{it.week.slice(0, n).map((w) => (
-        <li key={w[0] + w[1] + w[2]} className="flex items-baseline gap-2 py-[4px] border-t border-ink/[0.06] first:border-t-0">
-          <span className="text-[0.56rem] font-semibold text-accent w-[3.6rem] flex-shrink-0">{DAYS[w[0]]} {w[1]}</span>
-          <span className="text-[0.68rem] text-ink truncate">{w[2]}</span>
-        </li>
-      ))}</ul>
-    </div>
-  )
-}
-function NoteCard({ it }: { it: Item }) {
-  return (
-    <div className={`${card} p-3`}>
-      <p className={`${tag} text-accent mb-1`}>Journal</p>
-      <p className="font-display font-bold text-ink text-[0.9rem] leading-tight mb-1">{it.note.title}</p>
-      <p className="text-[0.66rem] text-ink-soft leading-snug">{it.note.body}</p>
-    </div>
-  )
-}
-function TasksCard({ it, title, n = 5 }: { it: Item; title: string; n?: number }) {
-  return (
-    <div className={`${card} p-3`}>
-      <p className={`${tag} text-accent mb-1`}>{title}</p>
-      <ul>{it.tasks.slice(0, n).map((t) => <TaskRow key={t[0] + t[1]} t={t} />)}</ul>
-    </div>
-  )
-}
-
-function Screen({ it, id, wide }: { it: Item; id: ScreenId; wide: boolean }) {
+function Screen({ it, id, wide, canvas }: { it: Item; id: ScreenId; wide: boolean; canvas?: React.ReactNode }) {
+  const life = lifeOf(it)
+  const own = life.areas[0]
   if (id === 'chat') {
+    const pin = canvas && (
+      <div className="dev-pin-wrap">
+        <p className={`${tag} text-accent mb-1.5 flex items-center gap-1`}><Icon.pin className="w-2.5 h-2.5" />Pinned to your canvas</p>
+        <div className="dev-pin">{canvas}</div>
+      </div>
+    )
     const talk = (
       <div className="flex flex-col gap-2.5 p-3.5 min-h-0 h-full">
-        <div className="flex-1 flex flex-col justify-end gap-2.5 min-h-0">
+        <div className="flex-1 flex flex-col justify-end gap-2.5 min-h-0 overflow-hidden">
           <Ask>{it.ask}</Ask>
-          {it.replies.slice(0, wide ? 2 : 1).map((r) => <Reply key={r.text} r={r} />)}
-          {!wide && <GoalCard it={it} />}
+          {it.replies.slice(0, wide ? 2 : canvas ? 0 : 1).map((r) => <Reply key={r.text} r={r} />)}
+          {!wide && (pin || <GoalCard a={own} />)}
         </div>
         <Composer />
       </div>
     )
     if (!wide) return talk
     return (
-      <div className="grid grid-cols-[minmax(0,4fr)_minmax(0,6fr)] h-full">
+      <div className={`grid h-full ${canvas ? 'grid-cols-[minmax(0,3fr)_minmax(0,8fr)]' : 'grid-cols-[minmax(0,4fr)_minmax(0,6fr)]'}`}>
         <div className="border-r border-ink/[0.07] min-h-0">{talk}</div>
         <div className="dev-canvas p-3.5 space-y-2.5 min-h-0 overflow-hidden">
-          <GoalCard it={it} />
-          <div className={`${card} p-3`}>
-            <p className={`${tag} text-accent mb-1`}>On your calendar</p>
-            <ul>{it.week.slice(0, 4).map((w) => (
-              <li key={w[0] + w[1] + w[2]} className="flex items-baseline gap-2 py-[4px] border-t border-ink/[0.06] first:border-t-0">
-                <span className="text-[0.56rem] font-semibold text-accent w-[3.6rem] flex-shrink-0">{DAYS[w[0]]} {w[1]}</span>
-                <span className="text-[0.68rem] text-ink truncate">{w[2]}</span>
-              </li>
-            ))}</ul>
-          </div>
-          <div className={`${card} p-3`}>
-            <p className={`${tag} text-accent mb-1`}>Tasks</p>
-            <ul>{it.tasks.slice(0, 3).map((t) => <TaskRow key={t[0] + t[1]} t={t} who={false} />)}</ul>
-          </div>
+          {pin || (
+            <>
+              <GoalCard a={own} />
+              <div className={`${card} p-3`}>
+                <p className={`${tag} text-accent mb-1`}>On your calendar</p>
+                <ul>{life.week.filter((e) => e.a.own).slice(0, 4).map((e) => <EvLine key={e.d + e.t + e.w} e={e} />)}</ul>
+              </div>
+              <div className={`${card} p-3`}>
+                <p className={`${tag} text-accent mb-1`}>Tasks</p>
+                <ul>{life.tasks.filter((t) => t.a.own).slice(0, 3).map((t) => <TaskLine key={t.w + t.when} t={t} />)}</ul>
+              </div>
+            </>
+          )}
         </div>
       </div>
     )
   }
   if (id === 'overview') {
-    const today = (
-      <div className={`${card} p-3`}>
-        <p className={`${tag} text-accent mb-1`}>Today</p>
-        <ul>{it.tasks.slice(0, 3).map((t) => <TaskRow key={t[0] + t[1]} t={t} who={false} />)}</ul>
-      </div>
-    )
-    const goal = (
-      <div className={`${card} p-3 flex items-center gap-3`}>
-        <Ring v={it.goal.pct} size={wide ? 64 : 54} />
-        <div className="min-w-0">
-          <p className={`${tag} text-accent mb-0.5`}>Goal</p>
-          <p className="font-display font-bold text-ink text-[0.86rem] leading-tight">{it.goal.name}</p>
-        </div>
-      </div>
-    )
-    const next = (
-      <div className={`${card} p-3`}>
-        <p className={`${tag} text-accent mb-1`}>Up next</p>
-        {it.week.slice(0, wide ? 3 : 2).map((w) => (
-          <p key={w[0] + w[1] + w[2]} className="flex items-baseline gap-2 py-[3px]"><span className="text-[0.56rem] font-semibold text-accent w-[3.6rem] flex-shrink-0">{DAYS[w[0]]} {w[1]}</span><span className="text-[0.68rem] text-ink truncate">{w[2]}</span></p>
+    const goals = (
+      <div className={`${card} p-3 ${wide ? 'col-span-2 grid grid-cols-3 gap-3' : 'space-y-2.5'}`}>
+        {life.areas.map((a) => (
+          <div key={a.tag} className="flex items-center gap-2.5 min-w-0">
+            <Ring v={a.goal.pct} size={wide ? 50 : 40} tone={a.tone} />
+            <div className="min-w-0"><p className={`${tag} mb-0.5 truncate`} style={{ color: a.tone }}>{a.tag}</p><p className={`font-display font-bold text-ink leading-tight ${wide ? 'text-[0.78rem]' : 'text-[0.76rem]'}`}>{a.goal.name}</p></div>
+          </div>
         ))}
       </div>
     )
+    const today = <div className={`${card} p-3`}><p className={`${tag} text-accent mb-1`}>Today</p><ul>{[...life.tasks.filter((t) => t.a.own).slice(0, 2), ...life.tasks.filter((t) => !t.a.own).slice(0, 2)].map((t) => <TaskLine key={t.w + t.when + t.a.tag} t={t} />)}</ul></div>
+    const next = <div className={`${card} p-3`}><p className={`${tag} text-accent mb-1`}>Up next</p><ul>{life.week.slice(0, wide ? 4 : 3).map((e) => <EvLine key={e.d + e.t + e.w} e={e} />)}</ul></div>
     const crew = (
       <div className={`${card} p-3`}>
-        <p className={`${tag} text-accent mb-1.5`}>Your crew</p>
-        {(['zoe', 'compass', 'bob'] as Agent[]).slice(0, wide ? 3 : 2).map((a, i) => (
-          <p key={a} className="flex items-center gap-2 py-[3px]"><Face agent={a} size={16} /><span className="text-[0.66rem] text-ink truncate">{it.crew[i]}</span></p>
-        ))}
+        <p className={`${tag} text-accent mb-1.5`}>Your crew, right now</p>
+        {AGENTS.map((a, i) => <p key={a} className="flex items-center gap-2 py-[3px]"><Face agent={a} size={16} /><span className="text-[0.64rem] text-ink truncate">{it.crew[i]}</span></p>)}
       </div>
     )
+    const note = <div className={`${card} p-3`}><p className={`${tag} text-accent mb-1`}>Journal</p><p className="font-display font-bold text-ink text-[0.84rem] leading-tight mb-1">{it.note.title}</p><p className="text-[0.62rem] text-ink-soft leading-snug line-clamp-3">{it.note.body}</p></div>
     return wide
-      ? <div className="p-3.5 grid grid-cols-2 gap-2.5 content-start">{goal}{next}{today}{crew}<div className="col-span-2"><NoteCard it={it} /></div></div>
-      : <div className="p-3 space-y-2">{goal}{today}{next}</div>
+      ? <div className="p-3 grid grid-cols-2 gap-2.5 content-start">{goals}{today}{next}{crew}{note}</div>
+      : <div className="p-3 space-y-2">{goals}{today}</div>
   }
   if (id === 'planner') {
     if (!wide) return (
       <div className="p-3 space-y-1.5">
-        {it.week.slice(0, 6).map((w) => (
-          <div key={w[0] + w[1] + w[2]} className={`${card} px-3 py-2 flex items-center gap-2.5`}>
-            <span className="w-8 text-center"><span className={`${tag} block text-accent`}>{DAYS[w[0]]}</span></span>
-            <span className="w-0.5 self-stretch rounded-full bg-accent/50" />
-            <span className="min-w-0"><span className="block text-[0.68rem] text-ink truncate">{w[2]}</span><span className="block text-[0.56rem] text-ink-soft">{w[1]}</span></span>
+        {life.week.slice(0, 6).map((e) => (
+          <div key={e.d + e.t + e.w} className={`${card} px-3 py-2 flex items-center gap-2.5`}>
+            <span className={`${tag} w-7 text-center text-ink-soft`}>{DAYS[e.d]}</span>
+            <span className="w-0.5 self-stretch rounded-full" style={{ background: e.a.tone }} />
+            <span className="min-w-0"><span className="block text-[0.66rem] text-ink truncate">{e.w}</span><span className="block text-[0.54rem] text-ink-soft truncate">{e.t} · {e.a.tag}</span></span>
           </div>
         ))}
       </div>
     )
     return (
-      <div className="p-3.5 h-full">
-        <div className="grid grid-cols-7 gap-1.5 h-full">
-          {DAYS.map((d, i) => (
-            <div key={d} className="rounded-lg bg-white/60 border border-ink/[0.05] p-1.5 min-w-0">
-              <p className={`${tag} text-ink-soft text-center mb-1.5`}>{d}</p>
-              <div className="space-y-1.5">
-                {it.week.filter((w) => w[0] === i).map((w) => (
-                  <div key={w[1] + w[2]} className="rounded-md bg-gradient-to-b from-[#DCEEFF] to-[#E7F0FA] border border-accent/20 px-1.5 py-1.5">
-                    <p className="text-[0.5rem] font-semibold text-accent">{w[1]}</p>
-                    <p className="text-[0.6rem] text-ink leading-tight">{w[2]}</p>
+      <div className="flex h-full">
+        <Side life={life} head="Calendars" top={[['Mine', life.week.length], ['Crew holds', 3]]} />
+        <div className="flex-1 min-w-0 p-2.5">
+          <div className="grid grid-cols-7 gap-1 h-full">
+            {DAYS.map((d, i) => (
+              <div key={d} className="rounded-lg bg-white/60 border border-ink/[0.05] p-1 min-w-0">
+                <p className={`${tag} text-ink-soft text-center mb-1.5`}>{d}</p>
+                <div className="space-y-1">
+                  {life.week.filter((e) => e.d === i).map((e) => (
+                    <div key={e.t + e.w} className="rounded-md px-1.5 py-1 border-l-2" style={{ borderColor: e.a.tone, background: e.a.own ? '#DCEEFF' : '#fff' }}>
+                      <p className="text-[0.46rem] font-semibold" style={{ color: e.a.tone }}>{e.t}</p>
+                      <p className="text-[0.56rem] text-ink leading-tight">{e.w}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+  if (id === 'tasks') {
+    if (!wide) return <div className="p-3"><div className={`${card} p-3`}><p className={`${tag} text-accent mb-1`}>All tasks · {life.tasks.length}</p><ul>{life.tasks.slice(0, 8).map((t) => <TaskLine key={t.w + t.when + t.a.tag} t={t} />)}</ul></div></div>
+    return (
+      <div className="flex h-full">
+        <Side life={life} pick={false} head="Lists" top={[['All tasks', life.tasks.length], ['Mine', 3], ['With the crew', life.tasks.length - 3], ['In review', life.board[3][1].length]]} />
+        <div className="flex-1 min-w-0 p-2.5 flex flex-col">
+          <div className="flex items-center gap-1.5 mb-2">
+            <span className="flex-1 h-6 rounded-md bg-white border border-ink/[0.07] px-2 flex items-center text-[0.58rem] text-ink-soft">New task title</span>
+            <span className="h-6 px-2.5 rounded-md bg-accent text-white text-[0.58rem] font-semibold flex items-center">Create</span>
+            <span className="flex h-6 rounded-md border border-ink/10 bg-white p-0.5 text-[0.54rem]"><span className="px-2 flex items-center rounded bg-accent text-white font-semibold">Board</span><span className="px-2 flex items-center text-ink-soft">Detail</span></span>
+          </div>
+          <div className="flex-1 min-h-0 grid grid-cols-5 gap-1.5">
+            {life.board.map(([name, items], ci) => (
+              <div key={name} className="rounded-lg bg-white/60 border border-ink/[0.05] p-1.5 min-w-0 border-t-2" style={{ borderTopColor: ['#C8CED8', '#A7D7FF', '#3D64AE', '#E0A96D', '#27405A'][ci] }}>
+                <p className="font-display font-bold text-[0.68rem] text-ink mb-1.5 flex justify-between">{name}<span className="font-sans font-normal text-[0.54rem] text-ink-soft">{items.length}</span></p>
+                {items.map((t) => (
+                  <div key={t.w + t.when + t.a.tag} className={`rounded-lg bg-white border p-1.5 mb-1.5 ${t.a.own ? 'border-accent/40 shadow-[0_6px_14px_-10px_rgba(61,100,174,0.9)]' : 'border-ink/[0.07]'}`}>
+                    <p className={`text-[0.58rem] leading-snug mb-1 ${t.done ? 'line-through text-ink-soft' : 'text-ink'}`}>{t.w}</p>
+                    <p className="flex items-center justify-between gap-1"><Who t={t} /><Dot a={t.a} /></p>
                   </div>
                 ))}
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     )
   }
-  if (id === 'tasks') return wide ? (
-    <div className="p-3.5 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-2.5 content-start">
-      <TasksCard it={it} title={it.label} />
-      <div className="space-y-2.5"><WeekCard it={it} n={4} /><GoalCard it={it} /></div>
-    </div>
-  ) : (
-    <div className="p-3 space-y-2"><TasksCard it={it} title={it.label} /><GoalCard it={it} /></div>
-  )
   if (id === 'goals') {
-    const head = (
-      <div className={`${card} p-3.5`}>
-        <p className={`${tag} text-accent mb-1`}>Goal · {it.goal.due}</p>
-        <p className={`font-display font-bold text-ink leading-tight mb-3 ${wide ? 'text-[1.25rem]' : 'text-[1rem]'}`}>{it.goal.name}</p>
-        <Bar v={it.goal.pct} />
-        <p className="text-[0.6rem] text-ink-soft mt-1.5">{it.goal.pct}% of the way</p>
-      </div>
-    )
     const steps = (
       <div className={`${card} p-3`}>
-        <p className={`${tag} text-accent mb-1`}>Milestones</p>
-        <ul>{it.goal.steps.map(([s, d]) => (
-          <li key={s} className="flex items-center gap-2 py-[5px] border-t border-ink/[0.06] first:border-t-0"><Tick done={d} /><span className={`text-[0.68rem] ${d ? 'text-ink-soft line-through' : 'text-ink'}`}>{s}</span></li>
-        ))}</ul>
+        <p className={`${tag} text-accent mb-1`}>Milestones · {own.tag}</p>
+        <ul>{own.goal.steps.map(([st, d]) => <li key={st} className="flex items-center gap-2 py-[5px] border-t border-ink/[0.06] first:border-t-0"><Tick done={d} /><span className={`text-[0.66rem] ${d ? 'text-ink-soft line-through' : 'text-ink'}`}>{st}</span></li>)}</ul>
       </div>
     )
-    return wide ? <div className="p-3.5 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-2.5 content-start">{head}{steps}<div className="col-span-2"><TasksCard it={it} title="This week, toward it" n={3} /></div></div> : <div className="p-3 space-y-2">{head}{steps}</div>
+    const list = life.areas.map((a) => (
+      <div key={a.tag} className={`${card} p-3 ${a.own ? 'ring-1 ring-accent/50' : ''}`}>
+        <p className={`${tag} mb-1 flex justify-between`} style={{ color: a.tone }}><span className="truncate">{a.tag}</span><span className="text-ink-soft">{a.goal.due}</span></p>
+        <p className="font-display font-bold text-ink text-[0.86rem] leading-tight mb-2">{a.goal.name}</p>
+        <Bar v={a.goal.pct} tone={a.tone} />
+        <p className="text-[0.54rem] text-ink-soft mt-1">{a.goal.pct}% of the way</p>
+      </div>
+    ))
+    return wide
+      ? <div className="p-3 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-2.5 content-start"><div className="space-y-2.5">{list}</div><div className="space-y-2.5">{steps}<div className={`${card} p-3`}><p className={`${tag} text-accent mb-1`}>This week, toward it</p><ul>{life.tasks.filter((t) => t.a.own).slice(0, 3).map((t) => <TaskLine key={t.w + t.when} t={t} />)}</ul></div></div></div>
+      : <div className="p-3 space-y-2">{list[0]}{steps}{list[1]}</div>
   }
-  if (id === 'projects') return (
-    <div className="p-3.5">
-      <p className="font-display font-bold text-ink text-[1rem] mb-2.5">{it.project.name}</p>
-      <div className="grid grid-cols-3 gap-2">
-        {it.project.cols.map(([name, cards]) => (
-          <div key={name} className="rounded-xl bg-white/60 border border-ink/[0.05] p-2">
-            <p className={`${tag} text-ink-soft mb-2`}>{name}</p>
-            <div className="space-y-1.5">{cards.map((c) => <p key={c} className={`${card} px-2.5 py-2 text-[0.66rem] text-ink leading-tight`}>{c}</p>)}</div>
+  if (id === 'projects') {
+    const flat = it.project.cols.flatMap(([, c]) => c)
+    return (
+      <div className="flex h-full">
+        <Side life={life} head="Lists" top={[['Active', life.areas.length], ['Done', 4]]} />
+        <div className="flex-1 min-w-0 p-3 dev-canvas">
+          <p className={`${tag} text-copper`}>Goal-linked project</p>
+          <p className="font-display font-bold text-[1.05rem] text-ink leading-tight flex items-center gap-2 mb-2"><Dot a={own} />{it.project.name}</p>
+          <div className="grid grid-cols-4 gap-1.5 mb-2">
+            {[['Total', flat.length], ['In flight', 2], ['Awaiting you', 1], ['Done', it.project.cols[2][1].length]].map(([k, v]) => <p key={k} className={`${card} px-2 py-1.5`}><span className="font-display font-bold text-[0.95rem] leading-none block text-ink">{v}</span><span className={`${tag} !text-[0.44rem] text-ink-soft`}>{k}</span></p>)}
+          </div>
+          <div className="mb-2.5"><Bar v={own.goal.pct} tone="#C9773F" /></div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {it.project.cols.map(([name, cards]) => (
+              <div key={name} className={`${card} p-2`}>
+                <p className={`${tag} text-ink-soft mb-1.5`}>{name}</p>
+                {cards.map((c) => <p key={c} className="flex items-center gap-1.5 py-[3px] text-[0.6rem] text-ink"><Tick /><span className="truncate">{c}</span></p>)}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex-none w-[9rem] border-l border-ink/[0.07] p-2.5 flex flex-col">
+          <p className="flex items-center gap-1.5 text-[0.64rem] font-semibold text-ink"><ProductMark size={12} />Project chat</p>
+          <p className="text-[0.52rem] text-ink-soft mb-2 truncate">{it.project.name}</p>
+          <div className="flex-1 flex flex-col justify-end gap-2 min-h-0 overflow-hidden">
+            <p className="ml-auto max-w-[94%] rounded-[10px_10px_3px_10px] border border-accent/20 bg-gradient-to-b from-[#DCEEFF] to-[#E7F0FA] px-2 py-1.5 text-[0.58rem] text-ink">What is left this week?</p>
+            <p className="text-[0.58rem] leading-snug text-ink">{life.tasks.filter((t) => t.a.own && !t.done).slice(0, 2).map((t) => t.w).join(', then ')}.</p>
+          </div>
+          <div className="mt-2"><Composer text="Ask about this project" /></div>
+        </div>
+      </div>
+    )
+  }
+  if (id === 'journal') return (
+    <div className="flex h-full">
+      <div className="flex-none w-[9.5rem] border-r border-ink/[0.07] p-2 bg-white/40">
+        <p className={`${tag} text-accent mb-1 px-1.5`}>Notes</p>
+        {life.areas.map((a) => (
+          <div key={a.tag} className={`px-1.5 py-1.5 rounded-md mb-0.5 ${a.own ? 'bg-accent/10' : ''}`}>
+            <p className={`text-[0.6rem] leading-tight truncate ${a.own ? 'text-accent font-semibold' : 'text-ink'}`}>{a.note.title}</p>
+            <p className="flex items-center gap-1 text-[0.5rem] text-ink-soft mt-0.5"><Dot a={a} /><span className="truncate">{a.tag}</span></p>
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2.5 mt-2.5"><GoalCard it={it} /><WeekCard it={it} n={2} /></div>
-    </div>
-  )
-  if (id === 'journal') return (
-    <div className="p-3.5 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-2.5 content-start">
-      <div className={`${card} p-4`}>
-        <p className={`${tag} text-accent mb-1.5`}>Today</p>
-        <p className="font-display font-bold text-ink text-[1.15rem] leading-tight mb-2">{it.note.title}</p>
-        <p className="text-[0.72rem] text-ink leading-relaxed">{it.note.body}</p>
-        <p className="mt-3 flex gap-1.5"><span className="rounded-full bg-accent/[0.08] text-accent text-[0.56rem] font-semibold px-2 py-0.5">{it.label}</span><span className="rounded-full bg-ink/[0.05] text-ink-soft text-[0.56rem] font-semibold px-2 py-0.5">Linked to the goal</span></p>
+      <div className="flex-1 min-w-0 p-3 space-y-2.5">
+        <div className={`${card} p-4`}>
+          <p className={`${tag} text-accent mb-1.5`}>Today</p>
+          <p className="font-display font-bold text-ink text-[1.15rem] leading-tight mb-2">{it.note.title}</p>
+          <p className="text-[0.7rem] text-ink leading-relaxed">{it.note.body}</p>
+          <p className="mt-3 flex gap-1.5"><span className="rounded-full bg-accent/[0.08] text-accent text-[0.54rem] font-semibold px-2 py-0.5">{own.tag}</span><span className="rounded-full bg-ink/[0.05] text-ink-soft text-[0.54rem] font-semibold px-2 py-0.5">Linked to the goal</span></p>
+        </div>
+        <GoalCard a={own} />
       </div>
-      <div className="space-y-2.5"><GoalCard it={it} /><TasksCard it={it} title="Linked tasks" n={3} /></div>
     </div>
   )
   return (
-    <div className="p-3.5 grid grid-cols-3 gap-2.5 content-start">
-      {(['zoe', 'compass', 'bob'] as Agent[]).map((a, i) => (
+    <div className="p-3 grid grid-cols-3 gap-2.5 content-start">
+      {AGENTS.map((a, i) => (
         <div key={a} className={`${card} p-3`}>
           <Face agent={a} size={30} />
           <p className="font-display font-bold text-ink text-[0.95rem] mt-2 leading-none">{WHO[a].name}</p>
-          <p className="text-[0.56rem] font-semibold text-accent mt-1">{WHO[a].role}</p>
-          <p className="text-[0.66rem] text-ink leading-snug mt-2">{it.crew[i]}</p>
-          <p className="mt-2 flex items-center gap-1.5 text-[0.56rem] text-ink-soft"><span className="w-1.5 h-1.5 rounded-full bg-[#3FA672]" />On it</p>
+          <p className="text-[0.54rem] font-semibold text-accent mt-1">{WHO[a].role}</p>
+          <p className="text-[0.64rem] text-ink leading-snug mt-2">{it.crew[i]}</p>
+          <p className="mt-2 flex items-center gap-1.5 text-[0.54rem] text-ink-soft"><span className="w-1.5 h-1.5 rounded-full bg-[#3FA672]" />On it</p>
         </div>
       ))}
       <div className={`${card} p-3 col-span-3`}>
-        <p className={`${tag} text-accent mb-1.5`}>Latest</p>
-        <div className="space-y-2">{it.replies.map((r) => <Reply key={r.text} r={r} />)}</div>
+        <p className={`${tag} text-accent mb-1.5`}>Latest, across everything</p>
+        <ul>{life.tasks.filter((t) => t.done || !t.a.own).slice(0, 4).map((t) => <li key={t.w + t.a.tag} className="flex items-center gap-2 py-[4px] border-t border-ink/[0.06] first:border-t-0"><Face agent={t.who} size={15} /><span className="text-[0.64rem] text-ink flex-1 truncate">{t.done ? 'Finished' : 'Picked up'}: {t.w}</span><Dot a={t.a} /><span className="text-[0.52rem] text-ink-soft truncate max-w-[7rem]">{t.a.tag}</span></li>)}</ul>
       </div>
     </div>
   )
@@ -494,24 +584,26 @@ function Screen({ it, id, wide }: { it: Item; id: ScreenId; wide: boolean }) {
 
 // ─── Stepping through the screens ─────────────────────────────────────────────
 
-function useFlow(flow: ScreenId[], offset: number, hold: boolean) {
+function useFlow(flow: ScreenId[], offset: number, dwell: number) {
   const [n, setN] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   useEffect(() => {
-    if (hold || picked !== null) return
+    if (picked !== null) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let id: ReturnType<typeof setInterval> | undefined
     const start = setTimeout(() => { setN((x) => x + 1); id = setInterval(() => setN((x) => x + 1), 3800) }, 1800 + (offset % 5) * 420)
     return () => { clearTimeout(start); if (id) clearInterval(id) }
-  }, [hold, picked, offset])
-  const i = picked ?? n % flow.length
-  return [flow[i], setPicked, i] as const
+  }, [picked, offset])
+  // The chat holds for `dwell` beats, every other screen for one.
+  const beat = n % (flow.length + dwell - 1)
+  const i = picked ?? Math.max(0, beat - (dwell - 1))
+  return [flow[i], setPicked] as const
 }
 
-type DevProps = { it: Item; offset?: number; live?: boolean }
+type DevProps = { it: Item; offset?: number; live?: boolean; canvas?: React.ReactNode }
 
-export function LaptopScreen({ it, offset = 0, live = false }: DevProps) {
-  const [id, pick] = useFlow(LAPTOP_FLOW, offset, false)
+export function LaptopScreen({ it, offset = 0, live = false, canvas }: DevProps) {
+  const [id, pick] = useFlow(LAPTOP_FLOW, offset, canvas ? 3 : 1)
   const Btn = live ? 'button' : 'span'
   return (
     <div className="dev dev-laptop theme-light text-left">
@@ -538,7 +630,7 @@ export function LaptopScreen({ it, offset = 0, live = false }: DevProps) {
               <span className="mx-auto flex items-center gap-1.5 h-6 w-48 px-2.5 rounded-full bg-white/80 border border-white text-ink-soft shadow-sm" aria-hidden="true"><Icon.search className="w-2.5 h-2.5" /><span className="text-[0.58rem] flex-1 truncate">Ask Zoe or search anything…</span></span>
               <Icon.bell className="w-3.5 h-3.5 text-ink-soft" />
             </div>
-            <div key={id} className="dev-in flex-1 min-h-0 overflow-hidden"><Screen it={it} id={id} wide /></div>
+            <div key={id} className="dev-in flex-1 min-h-0 overflow-hidden"><Screen it={it} id={id} wide canvas={canvas} /></div>
           </div>
         </div>
       </div>
@@ -549,8 +641,8 @@ export function LaptopScreen({ it, offset = 0, live = false }: DevProps) {
 
 const TABS: { id: ScreenId; i: number }[] = [{ id: 'overview', i: 1 }, { id: 'planner', i: 2 }, { id: 'chat', i: 0 }, { id: 'tasks', i: 3 }, { id: 'goals', i: 4 }]
 
-export function PhoneScreen({ it, offset = 0, live = false }: DevProps) {
-  const [id, pick] = useFlow(PHONE_FLOW, offset, false)
+export function PhoneScreen({ it, offset = 0, live = false, canvas }: DevProps) {
+  const [id, pick] = useFlow(PHONE_FLOW, offset, canvas ? 3 : 1)
   const Btn = live ? 'button' : 'span'
   return (
     <div className="dev dev-phone theme-light text-left">
@@ -559,7 +651,7 @@ export function PhoneScreen({ it, offset = 0, live = false }: DevProps) {
         <div className="flex-none px-3.5 pt-10 pb-1.5">
           <p className="font-display font-bold text-[1rem] leading-none text-ink truncate">{id === 'chat' ? it.label : TITLES[id]}</p>
         </div>
-        <div key={id} className="dev-in flex-1 min-h-0 overflow-hidden"><Screen it={it} id={id} wide={false} /></div>
+        <div key={id} className="dev-in flex-1 min-h-0 overflow-hidden"><Screen it={it} id={id} wide={false} canvas={canvas} /></div>
         {/* The app's tab bar: Centerboard (chat) in the middle. */}
         <div className="flex-none flex items-center justify-around px-3 pt-1.5 pb-3 border-t border-ink/[0.06] bg-white/70">
           {TABS.map((t) => {
@@ -574,20 +666,21 @@ export function PhoneScreen({ it, offset = 0, live = false }: DevProps) {
   )
 }
 
-/* The device for the page you are on, shown whole, and yours to click through. On a small screen a
-   laptop example is shown on the phone instead, so it stays readable. */
-export function PageDevice({ className = '', col = false }: { className?: string; col?: boolean }) {
+/* The device for the page you are on, shown whole, and yours to click through. `canvas` is the
+   page's own picture (the family week, the study load…), shown where the app would put it: pinned
+   to the canvas beside the chat. On a small screen a laptop example is shown on the phone. */
+export function PageDevice({ className = '', col = false, canvas }: { className?: string; col?: boolean; canvas?: React.ReactNode }) {
   const path = (usePathname() || '').replace(/\/$/, '')
   const it = ITEMS.find((i) => i.href === path)
   if (!it) return null
   return (
-    <div className={`page-device ${col ? 'page-device-col' : ''} flex justify-center ${className}`}>
+    <div className={`page-device ${col ? 'page-device-col' : ''} ${canvas ? 'page-device-big' : ''} flex justify-center ${className}`}>
       {it.device === 'laptop' ? (
         <>
-          <div className="hidden sm:block"><LaptopScreen it={it} live /></div>
-          <div className="sm:hidden"><PhoneScreen it={it} live /></div>
+          <div className="hidden sm:block"><LaptopScreen it={it} live canvas={canvas} /></div>
+          <div className="sm:hidden"><PhoneScreen it={it} live canvas={canvas} /></div>
         </>
-      ) : <PhoneScreen it={it} live />}
+      ) : <PhoneScreen it={it} live canvas={canvas} />}
     </div>
   )
 }

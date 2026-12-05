@@ -243,9 +243,8 @@ export default function Parents() {
     <div className="min-h-screen">
       <section className="relative px-6 pt-20 pb-20 sm:pt-28 sm:pb-28">
         <HeroCopy center eyebrow="For parents" title={['The whole house,', 'in one place.']} lead="Four people, one week. Centerboard holds the family's plans. Your crew catches what is about to collide." />
-        <Board />
+        <PageDevice canvas={<Board />} className="mt-14 sm:mt-20" />
       </section>
-      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <House />
       <ForYou />
       <PageEnd close="A crew for the home front." />

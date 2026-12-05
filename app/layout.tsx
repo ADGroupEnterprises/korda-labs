@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, DM_Sans } from 'next/font/google'
+import { Fraunces, DM_Sans, Caveat } from 'next/font/google'
 import './globals.css'
 import PageSky from '@/components/PageSky'
 import Nav from '@/components/Nav'
@@ -11,6 +11,9 @@ const display = Fraunces({
   variable: '--font-display',
   display: 'swap',
 })
+
+// Handwriting, for the writing-tablet illustration on the roadmap only.
+const hand = Caveat({ subsets: ['latin'], variable: '--font-hand', display: 'swap', weight: ['500', '600'] })
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -55,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             the preloader after the first page of a visit. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{if(sessionStorage.getItem('kl-loaded')){d.classList.add('pre-seen')}else{sessionStorage.setItem('kl-loaded','1')}}catch(e){}})()` }} />
       </head>
-      <body className={`${display.variable} ${dmSans.variable} text-ink antialiased`}>
+      <body className={`${display.variable} ${dmSans.variable} ${hand.variable} text-ink antialiased`}>
         <div id="kl-pre" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/korda-labs-mark.svg" alt="" width={56} height={56} />

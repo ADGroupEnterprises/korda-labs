@@ -186,12 +186,9 @@ export default function Students() {
   return (
     <div className="min-h-screen">
       <section className="relative px-6 pt-20 pb-20 sm:pt-28 sm:pb-24">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-14 lg:gap-10 items-center">
-          <HeroCopy eyebrow="For students" title={['Classes, deadlines, a life.', 'One plan.']} lead="Centerboard holds your due dates, shifts and study plan. Your crew spreads the load before the week tips over." />
-          <Load />
-        </div>
+        <HeroCopy center eyebrow="For students" title={['Classes, deadlines, a life.', 'One plan.']} lead="Centerboard holds your due dates, shifts and study plan. Your crew spreads the load before the week tips over." />
+        <PageDevice canvas={<Load />} className="mt-14 sm:mt-20" />
       </section>
-      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <LockScreen />
       <Dial />
       <PageEnd close="Pass the class. Keep the life." />

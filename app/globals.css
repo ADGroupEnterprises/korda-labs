@@ -586,3 +586,73 @@ body:has(.korda-home) > .isolate { height: 100svh; min-height: 41rem; overflow: 
 @media (min-width: 1024px) { .rm-tool { zoom: 1.22; } }
 @media (max-width: 479px) { .rm-tool { zoom: 0.82; } }
 @media (max-width: 479px) { .rm-tool.rm-wide { zoom: 0.62; } }
+
+/* A page's own picture, pinned to the canvas inside the device. */
+.dev-pin { zoom: 0.62; }
+.dev-pin > * { margin: 0 !important; max-width: none !important; width: 100% !important; animation: none !important; }
+.dev-pin .blur-2xl { display: none; }
+.dev-phone .dev-pin { zoom: 0.5; }
+@media (min-width: 1024px) { .page-device-big .dev-laptop { zoom: 1.28; } }
+@media (min-width: 1280px) { .page-device-big .dev-laptop { zoom: 1.5; } }
+
+/* Roadmap, second pass: depth in the stage, a staggered heading, drawn strokes, and the tablet. */
+.rm-blob { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none; }
+.rm-blob-a { left: -15%; top: -20%; background: rgba(255, 255, 255, 0.9); animation: rm-drift 14s ease-in-out infinite alternate; }
+.rm-blob-b { right: -20%; bottom: -25%; background: rgba(167, 215, 255, 0.5); animation: rm-drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes rm-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(12%, 10%) scale(1.15); } }
+.rm-scene.in .rm-tool { animation: rm-hover 6s ease-in-out 1.2s infinite alternate; }
+@keyframes rm-hover { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+.rm-swap .rm-copy > * { animation: rm-swap 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.rm-swap .rm-copy > :nth-child(2) { animation-delay: 0.07s; } .rm-swap .rm-copy > :nth-child(3) { animation-delay: 0.14s; } .rm-swap .rm-copy > :nth-child(4) { animation-delay: 0.22s; }
+.rm-swap { animation: none; }
+.rm-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.rm-scene.in .rm-draw path { animation: rm-draw 0.35s ease-out var(--d, 0s) both; }
+.rm-draw { --d: 0s; }
+@keyframes rm-draw { to { stroke-dashoffset: 0; } }
+.rm-scan { opacity: 0; }
+.rm-scene.in .rm-scan { animation: rm-scan 0.5s ease var(--d, 0s) both; }
+@keyframes rm-scan { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
+.rm-rise { opacity: 0; transform: translateY(120%); }
+.rm-scene.in .rm-rise { animation: rm-rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) var(--d, 0s) both; }
+@keyframes rm-rise { from { opacity: 0; transform: translateY(120%); } to { opacity: 1; transform: none; } }
+.rm-scene.in .rm-write { animation: rm-write 0.95s cubic-bezier(0.4, 0, 0.6, 1) var(--d, 0s) both; }
+
+.tab-scene { position: relative; width: 25rem; max-width: 100%; perspective: 1400px; }
+.tab-body { position: relative; border-radius: 1.5rem; padding: 0.95rem 0.95rem 0.95rem 2.2rem; background: linear-gradient(135deg, #5b5d63 0%, #2d2e33 38%, #1b1c20 100%); transform: rotateX(16deg) rotateZ(-5deg); transform-style: preserve-3d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 -2px 3px rgba(0, 0, 0, 0.6), 0 2px 0 #0e0e10, 0 4px 0 #0b0b0d, 0 60px 60px -30px rgba(40, 26, 12, 0.6), 0 30px 30px -20px rgba(40, 26, 12, 0.45); }
+.rm-scene.in .tab-body.rm-pop { animation-name: tab-in; animation-duration: 0.9s; }
+@keyframes tab-in { from { opacity: 0; transform: rotateX(34deg) rotateZ(-9deg) translateY(40px) scale(0.92); } to { opacity: 1; transform: rotateX(16deg) rotateZ(-5deg); } }
+.tab-btn { position: absolute; left: 0.75rem; top: 1.3rem; width: 0.55rem; height: 2.4rem; border-radius: 0.3rem; background: linear-gradient(#3c3d42, #1a1a1d); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.tab-screen { position: relative; height: 24.5rem; border-radius: 0.7rem; overflow: hidden; background: #f3f0e8; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 3px 8px rgba(0, 0, 0, 0.28); }
+.tab-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background-image: radial-gradient(rgba(0, 0, 0, 0.09) 0.6px, transparent 0.7px), radial-gradient(rgba(0, 0, 0, 0.06) 0.5px, transparent 0.6px), linear-gradient(115deg, rgba(255, 255, 255, 0.5), transparent 35%); background-size: 3px 3px, 5px 5px, 100% 100%; background-position: 0 0, 1px 2px, 0 0; }
+.tab-ruled { background-image: repeating-linear-gradient(transparent 0 2.59rem, rgba(0, 0, 0, 0.13) 2.59rem 2.65rem); }
+.tab-line { height: 2.65rem; line-height: 2.65rem; }
+.tab-hand { font-family: var(--font-hand), 'Caveat', cursive; font-weight: 600; font-size: 1.6rem; color: #1d1d1d; letter-spacing: 0.01em; white-space: nowrap; display: inline-block; }
+p.tab-hand.tab-line { font-size: 1.45rem; opacity: 0; display: block; }
+.tab-read { position: absolute; left: 1.6rem; right: 0; top: 18%; bottom: 14%; border-radius: 0.4rem; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16), transparent); background-size: 40% 100%; background-repeat: no-repeat; opacity: 0; }
+.rm-scene.in .tab-read { animation: tab-read 0.7s ease-out var(--d, 0s) both; }
+@keyframes tab-read { 0% { opacity: 1; background-position: -60% 0; } 100% { opacity: 0; background-position: 160% 0; } }
+.tab-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.55); background: #f3f0e8; font-size: 0.56rem; font-weight: 600; color: #1c1c1c; line-height: 1; white-space: nowrap; }
+.tab-chip img { filter: grayscale(1) brightness(0.3); }
+.tab-sheet { position: absolute; left: 3rem; right: 0.8rem; bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; border-radius: 0.8rem; border: 1.5px solid #1c1c1c; background: #f7f5ee; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85); }
+.tab-sheet img { filter: grayscale(1) brightness(0.3); }
+.tab-pen { position: absolute; left: 0; top: 0; width: 1.05rem; height: 14rem; border-radius: 0.5rem 0.5rem 0.5rem 0.5rem; background: linear-gradient(90deg, #cfd1d6 0%, #fbfbfc 30%, #e9eaee 55%, #a9acb4 100%); box-shadow: 14px 26px 22px -8px rgba(30, 20, 10, 0.45), inset 0 0 0 0.5px rgba(0, 0, 0, 0.18); transform-origin: 50% 100%; opacity: 0; z-index: 3; }
+.tab-pen-tip { position: absolute; left: 50%; bottom: -0.95rem; width: 0; height: 0; margin-left: -0.5rem; border-left: 0.5rem solid transparent; border-right: 0.5rem solid transparent; border-top: 1rem solid #8d9098; }
+.tab-pen-tip::after { content: ''; position: absolute; left: -0.14rem; top: -0.35rem; width: 0.28rem; height: 0.36rem; border-radius: 0 0 0.2rem 0.2rem; background: #1b1b1d; }
+.tab-pen-band { position: absolute; left: 0; right: 0; bottom: 1.4rem; height: 0.18rem; background: rgba(0, 0, 0, 0.18); }
+.rm-scene.in .tab-pen { animation: tab-pen 7.4s cubic-bezier(0.4, 0, 0.3, 1) 0.4s both; }
+/* The pen tip tracks each written line (tip is at the element's bottom centre), then lies down beside the tablet. */
+@keyframes tab-pen {
+  0% { opacity: 0; transform: translate(3rem, -12rem) rotate(28deg); }
+  4% { opacity: 1; transform: translate(5rem, -8.3rem) rotate(28deg); }
+  14% { transform: translate(9.5rem, -8.6rem) rotate(31deg); }
+  18% { transform: translate(5.2rem, -5.9rem) rotate(27deg); }
+  30% { transform: translate(13.5rem, -6.2rem) rotate(32deg); }
+  35% { transform: translate(5.2rem, -3.4rem) rotate(27deg); }
+  47% { transform: translate(14.5rem, -3.7rem) rotate(32deg); }
+  52% { transform: translate(5.2rem, -0.9rem) rotate(27deg); }
+  64% { transform: translate(14.8rem, -1.2rem) rotate(32deg); }
+  72% { transform: translate(17rem, -3rem) rotate(40deg); }
+  100% { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); }
+}
+@media (prefers-reduced-motion: reduce) { .rm-rise, .rm-draw path, p.tab-hand.tab-line { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; animation: none !important; } .tab-pen { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); animation: none !important; } .rm-blob, .rm-scene.in .rm-tool { animation: none !important; } }

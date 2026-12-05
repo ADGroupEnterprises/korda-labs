@@ -232,9 +232,8 @@ export default function YoungPros() {
     <div className="min-h-screen">
       <section className="relative px-6 pt-20 pb-20 sm:pt-28 sm:pb-24">
         <HeroCopy center eyebrow="For young professionals" title={['Do it all.', 'Without holding it all.']} lead="Health, friends, money, the things you keep meaning to do. Centerboard holds them. Your crew fits them around the job." />
-        <Day />
+        <PageDevice canvas={<Day />} className="mt-14 sm:mt-20" />
       </section>
-      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <Life />
       <OnYou />
       <PageEnd close="More done. Less carried." />

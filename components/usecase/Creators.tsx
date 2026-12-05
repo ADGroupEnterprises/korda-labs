@@ -176,10 +176,9 @@ export default function Creators() {
               <Buttons />
             </div>
           </div>
-          <Pipeline />
+          <PageDevice canvas={<Pipeline />} className="mt-14 sm:mt-20" />
         </div>
       </section>
-      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <Desk />
       <Street />
       <PageEnd close="Less admin. More making." />

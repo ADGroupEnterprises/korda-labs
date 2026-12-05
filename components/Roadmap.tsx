@@ -1,6 +1,6 @@
 'use client'
 
-/* The roadmap, told with the real things Centerboard will reach: a text thread, a paper notebook,
+/* The roadmap, told with the real things Centerboard will reach: a text thread, a writing tablet,
    a watch, your home screen, the phone itself, someone else's crew, earbuds, the house. A heading
    on the left holds its place and changes as each tool scrolls past on the right, and each tool
    plays a small scene when it arrives. Under every heading are lines from the use-case pages, so
@@ -25,38 +25,65 @@ function TextTool() {
   return <div className="rm-pop" style={{ ['--d' as string]: '0s' }}><div className="scale-[1.15] origin-center"><SmsPhone /></div></div>
 }
 
+/* The notebook: a paper-white writing tablet, drawn to feel like the object. You write with the
+   pen; Centerboard reads the page and files what it finds. */
 function NotebookTool() {
-  const lines = ['call the venue', 'order the boards', 'read ch. 7 by Fri']
+  const lines: [string, string][] = [['call the venue', 'Today'], ['order the boards', 'Thursday'], ['read ch. 7 by Fri', 'Due Friday']]
   return (
-    <div className="relative w-[26rem] max-w-full h-[24rem]">
-      {/* The notebook, open, with a pen */}
-      <div className="absolute left-0 top-4 w-[16.5rem] h-[20rem] -rotate-[5deg] rounded-[0.9rem] bg-[#FBF1DF] shadow-[0_30px_50px_-28px_rgba(61,40,23,0.7)] border border-[#E9D9BD] overflow-hidden">
-        <span className="absolute left-7 top-0 bottom-0 w-px bg-[#E2A9A0]/70" />
-        <div className="absolute left-2 top-5 bottom-5 flex flex-col justify-between" aria-hidden="true">{Array.from({ length: 9 }).map((_, i) => <span key={i} className="w-2.5 h-2.5 rounded-full bg-[#D8C6A6] shadow-inner" />)}</div>
-        <div className="absolute inset-0 pl-11 pr-4 pt-9" style={{ backgroundImage: 'repeating-linear-gradient(transparent 0 2.05rem, rgba(61,100,174,0.18) 2.05rem calc(2.05rem + 1px))' }}>
-          <p className="font-display italic text-[#3D2817] text-[1.05rem] leading-[2.05rem] rm-write" style={{ ['--d' as string]: '0.2s' }}>Saturday</p>
-          {lines.map((l, i) => (
-            <p key={l} className="font-display italic text-[#3D2817] text-[1.2rem] leading-[2.05rem] flex items-center gap-2 rm-write" style={{ ['--d' as string]: `${0.9 + i * 0.9}s` }}>
-              <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-[#3D2817]/70 flex-shrink-0" />{l}
-            </p>
-          ))}
+    <div className="tab-scene">
+      <div className="tab-body rm-pop" style={{ ['--d' as string]: '0s' }}>
+        <span className="tab-btn" aria-hidden="true" />
+        <div className="tab-screen">
+          {/* Tool strip, as on a writing tablet */}
+          <div className="absolute left-0 top-0 bottom-0 w-9 border-r border-black/10 flex flex-col items-center gap-3 pt-4 text-[#2b2b2b]" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1z" /></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity=".45"><path d="M7 21h10M5 14l7-9 7 6-6 8H8z" /></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity=".45"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 10h16M10 4v16" /></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity=".45"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 010 10h-2" /></svg>
+          </div>
+          <div className="absolute left-9 right-0 top-0 h-9 flex items-center justify-between px-4 text-[0.62rem] text-[#2b2b2b]/70 border-b border-black/10">
+            <span>Planner · Saturday</span><span>Page 3 of 12</span>
+          </div>
+          <div className="absolute left-9 right-0 top-9 bottom-0 tab-ruled px-5 pt-[0.35rem]">
+            <p className="tab-hand tab-line rm-write" style={{ ['--d' as string]: '0.5s' }}>Saturday</p>
+            {lines.map(([l, chip], i) => (
+              <p key={l} className="tab-line relative flex items-center gap-2.5">
+                <svg className="rm-draw flex-shrink-0" style={{ ['--d' as string]: `${1.3 + i * 1.25}s` }} width="17" height="17" viewBox="0 0 20 20" fill="none"><path pathLength={1} d="M3.500 4.200c4.200-.600 8.700-.500 13 .100.400 4 .300 8.200-.200 12.300-4.300.500-8.500.400-12.700-.200-.500-4-.500-8.200-.100-12.200z" stroke="#232323" strokeWidth="1.6" strokeLinecap="round" /></svg>
+                <span className="tab-hand rm-write" style={{ ['--d' as string]: `${1.55 + i * 1.25}s` }}>{l}</span>
+                <span className="tab-read" style={{ ['--d' as string]: `${5.6 + i * 0.28}s` }} />
+                <span className="ml-auto tab-chip rm-pop" style={{ ['--d' as string]: `${5.9 + i * 0.28}s` }}><ProductMark size={11} />{chip}</span>
+              </p>
+            ))}
+          </div>
+          <div className="tab-sheet rm-rise" style={{ ['--d' as string]: '7s' }}>
+            <ProductMark size={16} />
+            <span className="flex-1"><span className="block text-[0.78rem] font-semibold text-[#1c1c1c] leading-tight">Centerboard read this page</span><span className="block text-[0.64rem] text-[#1c1c1c]/60">3 tasks filed under Saturday</span></span>
+            <span className="w-5 h-5 rounded-full bg-[#1c1c1c] text-[#f3f0e8] flex items-center justify-center"><Check /></span>
+          </div>
+          <span className="tab-grain" aria-hidden="true" />
         </div>
       </div>
-      <svg className="absolute left-[11rem] top-[9.5rem] w-24 h-24 rm-pen" viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M14 82l8-22L66 16a8 8 0 0111 0l3 3a8 8 0 010 11L36 74 14 82z" fill="#0F2942" /><path d="M22 60l14 14" stroke="#FBF9F4" strokeWidth="2" /><path d="M14 82l5-13 8 8-13 5z" fill="#E0A96D" /></svg>
-      {/* What it becomes */}
-      <div className="absolute right-0 bottom-2 w-[13.5rem] rounded-2xl bg-white border border-ink/[0.07] shadow-[0_30px_50px_-28px_rgba(15,41,66,0.6)] p-3.5 rm-pop" style={{ ['--d' as string]: '3.4s' }}>
-        <p className="flex items-center gap-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-accent mb-1.5"><ProductMark size={13} />Tasks</p>
-        {lines.map((l, i) => (
-          <p key={l} className="flex items-center gap-2 py-1.5 border-t border-ink/[0.06] first:border-t-0 text-[0.78rem] text-ink rm-pop" style={{ ['--d' as string]: `${3.7 + i * 0.25}s` }}>
-            <span className="w-3.5 h-3.5 rounded-full border border-ink/25 flex-shrink-0" /><span className="first-letter:uppercase">{l}</span>
-          </p>
-        ))}
-      </div>
+      {/* The pen */}
+      <div className="tab-pen" aria-hidden="true"><span className="tab-pen-tip" /><span className="tab-pen-band" /></div>
     </div>
   )
 }
 
-function WatchTool() {
+function useCount(on: boolean, to: number, ms: number, delay: number) {
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    if (!on) { setV(0); return }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setV(to); return }
+    let raf = 0; const t0 = performance.now() + delay
+    const tick = (t: number) => { const p = Math.min(1, Math.max(0, (t - t0) / ms)); setV(to * (1 - Math.pow(1 - p, 3))); if (p < 1) raf = requestAnimationFrame(tick) }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [on, to, ms, delay])
+  return v
+}
+
+function WatchTool({ on }: { on: boolean }) {
+  const km = useCount(on, 5, 1800, 300)
   const c = 2 * Math.PI * 42
   return (
     <div className="flex flex-col items-center gap-8">
@@ -68,7 +95,7 @@ function WatchTool() {
           <div className="w-full h-full rounded-[2.4rem] bg-black flex flex-col items-center justify-center text-white">
             <span className="relative inline-flex items-center justify-center w-[7rem] h-[7rem]">
               <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="9" /><circle className="rm-ring" cx="50" cy="50" r="42" fill="none" stroke="#7FB6FF" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} style={{ ['--c' as string]: c }} /></svg>
-              <span className="absolute text-center"><span className="block font-display font-bold text-[1.7rem] leading-none">5.0</span><span className="block text-[0.6rem] text-white/60 mt-0.5">km</span></span>
+              <span className="absolute text-center"><span className="block font-display font-bold text-[1.7rem] leading-none tabular-nums">{km.toFixed(1)}</span><span className="block text-[0.6rem] text-white/60 mt-0.5">km</span></span>
             </span>
             <span className="text-[0.66rem] font-semibold text-[#7FB6FF] mt-1.5 rm-pop" style={{ ['--d' as string]: '2s' }}>Run done</span>
           </div>
@@ -146,7 +173,7 @@ function CrewsTool() {
   const Cal = ({ who, d }: { who: string; d: string }) => (
     <div className="rounded-2xl bg-white border border-ink/[0.07] shadow-[0_24px_40px_-26px_rgba(15,41,66,0.6)] p-3 w-[9.5rem] rm-pop" style={{ ['--d' as string]: d }}>
       <p className="flex items-center gap-2 mb-2"><span className="w-8 h-8 rounded-xl bg-[#F3F7FC] flex items-center justify-center"><ZoeBadge size={20} /></span><span className="text-[0.7rem] font-semibold text-ink">{who}</span></p>
-      <div className="grid grid-cols-7 gap-[3px]">{Array.from({ length: 14 }).map((_, i) => <span key={i} className={`aspect-square rounded-[4px] ${i === 10 ? 'bg-accent rm-pop' : i % 3 === 0 ? 'bg-ink/20' : 'bg-ink/[0.07]'}`} style={i === 10 ? { ['--d' as string]: '2.4s' } : undefined} />)}</div>
+      <div className="grid grid-cols-7 gap-[3px]">{Array.from({ length: 14 }).map((_, i) => <span key={i} className={`relative aspect-square rounded-[4px] overflow-hidden ${i % 3 === 0 ? 'bg-ink/20' : 'bg-ink/[0.07]'}`}><span className={i === 10 ? 'absolute inset-0 bg-accent rm-pop' : 'absolute inset-0 bg-accent/50 rm-scan'} style={{ ['--d' as string]: i === 10 ? '2.5s' : `${0.9 + i * 0.1}s` }} /></span>)}</div>
     </div>
   )
   return (
@@ -229,10 +256,10 @@ function HomeTool() {
 
 // ─── The scenes ───────────────────────────────────────────────────────────────
 
-type Scene = { id: string; k: Stage; title: string; body: string; glyphs: string[]; tint: string; Tool: () => React.ReactNode }
+type Scene = { id: string; k: Stage; title: string; body: string; glyphs: string[]; tint: string; Tool: (p: { on: boolean }) => React.ReactNode }
 const SCENES: Scene[] = [
   { id: 'text', k: 'soon', title: 'Text your crew.', body: 'Send a text, get the work back. No app to open.', glyphs: ['text'], tint: 'from-[#DCEEFF] to-[#F3F7FC]', Tool: TextTool },
-  { id: 'notebook', k: 'next', title: 'A notebook you can write in.', body: 'Write it by hand. It lands in your plan, in the right place.', glyphs: ['notebook'], tint: 'from-[#FBEBDC] to-[#F4E7DA]', Tool: NotebookTool },
+  { id: 'notebook', k: 'next', title: 'A notebook you can write in.', body: 'A paper-feel tablet for your desk. Write it by hand. Centerboard reads the page and files it in the right place.', glyphs: ['notebook'], tint: 'from-[#FBEBDC] to-[#F4E7DA]', Tool: NotebookTool },
   { id: 'watch', k: 'next', title: 'On your wrist.', body: 'What you did counts without you logging it.', glyphs: ['watch'], tint: 'from-[#F4E7DA] to-[#DCEEFF]', Tool: WatchTool },
   { id: 'widgets', k: 'next', title: 'Your day, on your home screen.', body: 'Today, your goals and your crew as widgets. Yours to arrange.', glyphs: ['widget', 'phone'], tint: 'from-[#E7F0FA] to-[#FBEBDC]', Tool: WidgetsTool },
   { id: 'on-device', k: 'next', title: 'AI in your pocket.', body: 'Run the AI on the phone itself, so private work never leaves it.', glyphs: ['lock', 'phone'], tint: 'from-[#27405A] to-[#0F2942]', Tool: OnDeviceTool },
@@ -251,7 +278,7 @@ const USES = SCENES.map((s) => usesFor(s.glyphs))
 
 function Copy({ s, i, big = false }: { s: Scene; i: number; big?: boolean }) {
   return (
-    <div>
+    <div className="rm-copy">
       <p className="flex items-center gap-3 mb-5">
         <span className="font-display text-copper text-xl">{String(i + 1).padStart(2, '0')}<span className="text-ink-soft"> / {String(SCENES.length).padStart(2, '0')}</span></span>
         <When k={s.k} />
@@ -324,7 +351,8 @@ export default function Roadmap() {
               <div key={s.id} id={s.id} data-i={i} className="rm-scene scroll-mt-24 py-10 lg:py-0 lg:min-h-screen flex flex-col justify-center">
                 <div className="lg:hidden mb-8"><Copy s={s} i={i} /></div>
                 <div className={`theme-light rm-stage relative rounded-[2.5rem] bg-gradient-to-br ${s.tint} min-h-[30rem] lg:h-[40rem] lg:max-h-[78vh] flex items-center justify-center overflow-hidden p-6`}>
-                  <div className={`rm-tool ${['notebook', 'crews', 'themes', 'home'].includes(s.id) ? 'rm-wide' : ''}`}><s.Tool /></div>
+                  <span className="rm-blob rm-blob-a" aria-hidden="true" /><span className="rm-blob rm-blob-b" aria-hidden="true" />
+                  <div className={`rm-tool relative ${['notebook', 'crews', 'themes', 'home'].includes(s.id) ? 'rm-wide' : ''}`}><s.Tool on={active === i} /></div>
                 </div>
               </div>
             ))}
