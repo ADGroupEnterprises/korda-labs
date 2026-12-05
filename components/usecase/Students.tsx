@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Reveal from '@/components/Reveal'
+import { PageDevice } from './Devices'
 import { ProductMark } from '@/components/marks/Brand'
 import { Face, When, Glyph, HeroCopy, PageEnd, mono, WHO, type Agent, type Stage } from './kit'
 
@@ -190,6 +191,7 @@ export default function Students() {
           <Load />
         </div>
       </section>
+      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <LockScreen />
       <Dial />
       <PageEnd close="Pass the class. Keep the life." />

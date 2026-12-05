@@ -1,6 +1,7 @@
 'use client'
 import { useRef, type ReactNode } from 'react'
 import Reveal from '@/components/Reveal'
+import { PageDevice } from './Devices'
 import { useGlide, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, HeroCopy, PageEnd, You, Says, mono, type Stage } from './kit'
 
@@ -244,6 +245,7 @@ export default function Parents() {
         <HeroCopy center eyebrow="For parents" title={['The whole house,', 'in one place.']} lead="Four people, one week. Centerboard holds the family's plans. Your crew catches what is about to collide." />
         <Board />
       </section>
+      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <House />
       <ForYou />
       <PageEnd close="A crew for the home front." />

@@ -2,6 +2,7 @@ import { APP_SIGNUP_URL } from '@/lib/links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
+import { PageDevice } from '@/components/usecase/Devices'
 
 export const metadata: Metadata = {
   title: 'AI Daily Planning — Centerboard by Korda Labs',
@@ -55,6 +56,7 @@ export default function DailyPlanningPage() {
             </Link>
           </div>
         </div>
+        <PageDevice className="mt-14" />
       </section>
 
       {/* The contrast */}

@@ -1,5 +1,6 @@
 'use client'
 import Reveal from '@/components/Reveal'
+import { PageDevice } from './Devices'
 import type { UseCase, Board } from '@/lib/usecases'
 import { Face, When, Glyph, Buttons, PageEnd, You, mono, WHO } from './kit'
 
@@ -98,7 +99,15 @@ export default function UseCasePage({ u }: { u: UseCase }) {
             <p style={{ animationDelay: '0.24s' }} className="rise text-ink-soft text-lg leading-relaxed mb-8 max-w-xl">{u.lead}</p>
             <div style={{ animationDelay: '0.36s' }} className="rise"><Buttons /></div>
           </div>
-          <div style={{ animationDelay: '0.3s' }} className="rise"><Exchange u={u} /></div>
+          <div style={{ animationDelay: '0.3s' }} className="rise min-w-0"><PageDevice /></div>
+        </div>
+      </section>
+
+      {/* The whole exchange, with what is live and what is coming */}
+      <section className="relative px-6 py-20 sm:py-28">
+        <div className="max-w-6xl mx-auto split">
+          <h2 className="font-display font-bold text-ink text-4xl sm:text-6xl">You say it once. <em className="italic font-normal text-copper">The crew takes it from there.</em></h2>
+          <Reveal><Exchange u={u} /></Reveal>
         </div>
       </section>
 

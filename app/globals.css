@@ -481,12 +481,12 @@ html.pre-seen #kl-pre { display: none; }
 .dev-card:focus-visible { outline: 2px solid #3D64AE; outline-offset: 8px; border-radius: 1.5rem; }
 .dev-phone { width: 15rem; border-radius: 2.6rem; padding: 0.5rem; background: #0d0d0f; box-shadow: inset 0 0 0 1.5px #3a3a40, 0 1px 2px rgba(0,0,0,0.2), 0 40px 60px -30px rgba(20, 16, 12, 0.55); }
 .dev-phone .dev-screen { height: 27.5rem; border-radius: 2.15rem; }
-.dev-laptop { width: 37rem; }
+.dev-laptop { width: 44rem; max-width: none; }
 .dev-laptop .dev-lid { border-radius: 1.1rem 1.1rem 0 0; padding: 0.6rem 0.6rem 0.7rem; background: #0d0d0f; box-shadow: inset 0 0 0 1.5px #3a3a40, 0 40px 60px -34px rgba(20, 16, 12, 0.55); }
-.dev-laptop .dev-screen { height: 21.5rem; border-radius: 0.55rem; }
+.dev-laptop .dev-screen { height: 27.3rem; border-radius: 0.55rem; }
 .dev-laptop .dev-base { height: 0.85rem; margin: 0 -2.2rem; border-radius: 0.15rem 0.15rem 0.9rem 0.9rem; background: linear-gradient(#d9d9de, #a9a9b1); position: relative; }
 .dev-laptop .dev-base::after { content: ''; position: absolute; left: 50%; top: 0; width: 5.5rem; height: 0.3rem; margin-left: -2.75rem; border-radius: 0 0 0.4rem 0.4rem; background: #8e8e96; }
-@media (max-width: 639px) { .dev-phone { width: 13rem; } .dev-phone .dev-screen { height: 25rem; } .dev-laptop { width: 21.5rem; } .dev-laptop .dev-screen { height: 15.5rem; } .dev-laptop .dev-base { margin: 0 -1.2rem; } .dev-track { gap: 1.5rem; } }
+@media (max-width: 639px) { .dev-phone { width: 13rem; } .dev-phone .dev-screen { height: 25rem; } .dev-laptop { width: 24rem; } .dev-laptop .dev-screen { height: 24.8rem; } .dev-rail { display: none; } .dev-laptop .dev-base { margin: 0 -1.2rem; } .dev-track { gap: 1.5rem; } }
 
 /* Serif display: medium weight, never the heavy cut. */
 .font-display.font-bold, .font-display.font-semibold { font-weight: 520; }
@@ -520,3 +520,11 @@ h1.font-display, h2.font-display { line-height: 1; }
 :is(h1,h2,h3).font-display { letter-spacing: -0.025em !important; }
 p.font-display, span.font-display { letter-spacing: -0.01em; }
 body:has(.korda-home) > .isolate { height: 100svh; min-height: 41rem; overflow: hidden; }
+
+/* In the drifting row a laptop stands exactly as tall as a phone: the lid runs to the same baseline and the base is left off. */
+.dev-track .dev-laptop .dev-base { display: none; }
+.dev-track .dev-laptop .dev-lid { border-radius: 1.1rem 1.1rem 0.5rem 0.5rem; padding-bottom: 0.6rem; }
+/* On its own page the device is shown whole and never wider than the column. */
+.page-device .dev-laptop { width: min(44rem, 100%); }
+.page-device .dev-laptop .dev-base { margin: 0 -1.2rem; }
+@media (max-width: 639px) { .page-device .dev-laptop .dev-base { margin: 0 -0.6rem; } }

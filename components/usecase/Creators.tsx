@@ -1,6 +1,7 @@
 'use client'
 import { useRef } from 'react'
 import Reveal from '@/components/Reveal'
+import { PageDevice } from './Devices'
 import { useScrub, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, Buttons, PageEnd, mono, type Agent, type Stage } from './kit'
 
@@ -178,6 +179,7 @@ export default function Creators() {
           <Pipeline />
         </div>
       </section>
+      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <Desk />
       <Street />
       <PageEnd close="Less admin. More making." />

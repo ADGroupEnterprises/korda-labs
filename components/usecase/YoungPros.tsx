@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Reveal from '@/components/Reveal'
+import { PageDevice } from './Devices'
 import { useScrub, clamp01 } from '@/lib/useScrub'
 import { Face, When, Glyph, HeroCopy, PageEnd, mono, WHO, type Agent, type Stage } from './kit'
 
@@ -233,6 +234,7 @@ export default function YoungPros() {
         <HeroCopy center eyebrow="For young professionals" title={['Do it all.', 'Without holding it all.']} lead="Health, friends, money, the things you keep meaning to do. Centerboard holds them. Your crew fits them around the job." />
         <Day />
       </section>
+      <section className="relative px-6 pb-20 sm:pb-28 overflow-hidden"><PageDevice /></section>
       <Life />
       <OnYou />
       <PageEnd close="More done. Less carried." />
