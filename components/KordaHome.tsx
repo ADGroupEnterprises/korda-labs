@@ -82,7 +82,7 @@ export default function KordaHome() {
       </h1>
 
       <p style={{ animationDelay: '0.22s' }} className="rise relative z-10 text-lg sm:text-xl text-ink-soft max-w-md mt-6 leading-relaxed">
-        Simple, private, and built around what you already do.
+        Simple, private, proven AI.
       </p>
 
       <div style={{ animationDelay: '0.34s' }} className="rise relative z-10 mt-8">

@@ -24,12 +24,12 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: 'Korda Labs — Bridging AI to the life you already live',
-  description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
+  description: 'Korda Labs makes AI anyone can use: simple, private, proven AI for the life you already live. Our first is Centerboard.',
   metadataBase: new URL('https://kordalabs.com'),
   applicationName: 'Korda Labs',
   openGraph: {
     title: 'Korda Labs',
-    description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
+    description: 'Korda Labs makes AI anyone can use: simple, private, proven AI for the life you already live. Our first is Centerboard.',
     type: 'website',
     url: 'https://kordalabs.com',
     siteName: 'Korda Labs',
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Centerboard by Korda Labs. Simple, private AI.',
+        alt: 'Centerboard by Korda Labs. Simple, private, proven AI.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Korda Labs',
-    description: 'Korda Labs makes AI anyone can use: simple, private products that fit the life you already live. Our first is Centerboard.',
+    description: 'Korda Labs makes AI anyone can use: simple, private, proven AI for the life you already live. Our first is Centerboard.',
     images: ['/og-image.jpg'],
   },
 }

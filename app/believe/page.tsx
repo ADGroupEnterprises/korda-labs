@@ -4,7 +4,7 @@ import { Zoe } from '@/components/marks/Brand'
 
 export const metadata: Metadata = {
   title: 'What we believe — Korda Labs',
-  description: 'Korda Labs makes AI anyone can use: simple, private, and built around the life you already live.',
+  description: 'Korda Labs makes AI anyone can use: simple, private, proven, and built around the life you already live.',
 }
 
 const beliefs = [
@@ -20,6 +20,16 @@ const beliefs = [
   },
   {
     n: '02',
+    title: 'Proven, not first.',
+    body: (
+      <>
+        We do not chase the edge of what AI can do. That is not when most people come aboard. We build with what is proven and stable,{' '}
+        <span className="hl-warm">once it makes sense for your life</span>.
+      </>
+    ),
+  },
+  {
+    n: '03',
     title: 'Start with what people do.',
     body: (
       <>
@@ -29,7 +39,7 @@ const beliefs = [
     ),
   },
   {
-    n: '03',
+    n: '04',
     title: 'Meet people where they live.',
     body: (
       <>
@@ -39,7 +49,7 @@ const beliefs = [
     ),
   },
   {
-    n: '04',
+    n: '05',
     title: 'Personal means one person.',
     body: (
       <>
@@ -49,7 +59,7 @@ const beliefs = [
     ),
   },
   {
-    n: '05',
+    n: '06',
     title: 'Privacy is a freedom.',
     body: (
       <>
@@ -60,7 +70,7 @@ const beliefs = [
     ),
   },
   {
-    n: '06',
+    n: '07',
     title: 'No lock-in.',
     body: (
       <>
@@ -70,7 +80,7 @@ const beliefs = [
     ),
   },
   {
-    n: '07',
+    n: '08',
     title: 'Use it on purpose.',
     body: (
       <>
@@ -80,7 +90,7 @@ const beliefs = [
     ),
   },
   {
-    n: '08',
+    n: '09',
     title: 'The point is your life.',
     body: (
       <>

@@ -658,3 +658,30 @@ p.tab-hand.tab-line { font-size: 1.45rem; opacity: 0; display: block; }
   100% { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); }
 }
 @media (prefers-reduced-motion: reduce) { .rm-rise, .rm-draw path, p.tab-hand.tab-line { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; animation: none !important; } .tab-pen { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); animation: none !important; } .rm-blob, .rm-scene.in .rm-tool { animation: none !important; } }
+
+/* ── Soft pass, sitewide (Dec 10 founder direction): warm paper, no device outlines. ──
+   Screens sit loose on the page as soft panels. Only real objects keep a body: the watch and the
+   writing tablet on the roadmap. The product mock-ups keep their own cool palette inside. */
+:root { --background: #FAF1E4; --bg: 250 241 228; --bg-100: 247 238 226; --bg-200: 240 229 214; }
+.theme-light { --bg: 251 249 244; --bg-100: 243 247 252; --bg-200: 231 240 250; }
+html { background: #FAF1E4; }
+.page-sky { display: none; }
+.glass, .glass-soft { --tw-shadow-color: rgba(61, 40, 23, 0.12); }
+
+.glass-bezel { padding: 0; background: none; border-radius: var(--inner-r, 1.5rem) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 50px 80px -40px rgba(61, 40, 23, 0.45), 0 18px 30px -22px rgba(61, 40, 23, 0.3); }
+.glass-bezel::after { display: none; }
+.glass-bezel span.bg-black.rounded-full { display: none; }
+
+.dev-phone { padding: 0; background: none; border-radius: 2rem; box-shadow: 0 50px 80px -40px rgba(61, 40, 23, 0.5), 0 18px 30px -22px rgba(61, 40, 23, 0.3); }
+.dev-phone .dev-screen, .dev-phone > div { border-radius: 2rem; }
+.dev-phone span.bg-black.rounded-full.z-10 { display: none; }
+.dev-phone .dev-screen > .pt-10 { padding-top: 1.25rem; }
+.dev-phone .pt-11 { padding-top: 1.5rem; } .dev-phone .pt-12 { padding-top: 1.5rem; }
+.dev-laptop .dev-lid, .dev-track .dev-laptop .dev-lid { padding: 0; background: none; border-radius: 1.35rem; box-shadow: 0 50px 80px -40px rgba(61, 40, 23, 0.5), 0 18px 30px -22px rgba(61, 40, 23, 0.3); }
+.dev-laptop .dev-screen { border-radius: 1.35rem; height: 28.5rem; }
+.dev-laptop .dev-base { display: none; }
+.dev-phone .dev-screen { height: 28.5rem; }
+.dev-row { -webkit-mask-image: none; mask-image: none; }
+.dev-track { padding-bottom: 3.5rem; }
+/* Page ground: warm paper with a peach bloom, no blue wash. */
+body::before { background: radial-gradient(70rem 46rem at 50% -10%, #FFF6EA, transparent 65%), radial-gradient(48rem 34rem at 100% 30%, rgba(251, 224, 200, 0.7), transparent 60%), radial-gradient(44rem 36rem at 0% 75%, rgba(242, 184, 174, 0.22), transparent 60%), #FAF1E4; }

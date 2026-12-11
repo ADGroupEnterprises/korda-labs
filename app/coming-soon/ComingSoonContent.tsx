@@ -56,7 +56,7 @@ export default function ComingSoonClient() {
 
           </h1>
           <p className="text-xl text-ink max-w-lg mx-auto mb-12 leading-relaxed">
-            Simple, private AI. Leave your email to hear when it opens.
+            Simple, private, proven AI. Leave your email to hear when it opens.
           </p>
 
           {/* Email Form */}

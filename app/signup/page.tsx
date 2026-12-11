@@ -36,7 +36,7 @@ export default function SignupPage() {
             <ProductLockup className="h-9 w-auto" />
           </div>
           <h1 className="font-display font-bold text-4xl md:text-hero-sm text-ink mb-6">
-            Simple, private AI.
+            Simple, private, proven AI.
           </h1>
           <p className="text-lg text-ink mb-10 leading-relaxed">
             One place for your life. A small crew that works from it.

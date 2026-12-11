@@ -18,7 +18,7 @@ export default function HomeProduct() {
         <div className="relative z-10 rounded-[2rem] bg-gradient-to-br from-accent to-navy text-paper overflow-hidden grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] gap-6">
           <div className="p-8 sm:p-12 flex flex-col justify-center">
             <ProductLockup className="h-9 w-auto brightness-0 invert mb-6 self-start" />
-            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] mb-4">Simple, private AI.</h2>
+            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] mb-4">Simple, private, proven AI.</h2>
             <p className="text-paper/80 text-lg leading-relaxed max-w-lg mb-8">
               One home for everything AI does for you. Private when it matters.
             </p>
