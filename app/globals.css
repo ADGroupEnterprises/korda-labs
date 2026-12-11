@@ -700,3 +700,15 @@ body::before { background: radial-gradient(70rem 46rem at 50% -10%, #FFF6EA, tra
 .kt-text { bottom: 9.5%; }
 @media (min-width: 1024px) and (max-height: 800px) { .korda-home h1 { font-size: 5.1rem; } .korda-thing { zoom: 0.76; } .kt-goal { zoom: 0.66; right: 5%; } .kt-today { left: 1.5%; top: 21%; } }
 @media (max-width: 639px) { .kt-today { left: -5%; } .kt-text { bottom: 10%; } }
+
+/* Restored: these were dropped by mistake on Dec 10. */
+/* Split sections: the heading holds its place on the left while the content scrolls past on the right. */
+.split { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; } .split > :first-child { position: sticky; top: 7.5rem; } }
+.split-list { position: relative; border-left: 1px solid rgb(var(--fg) / 0.14); }
+.split-list > li { position: relative; padding: 0 0 3.5rem 2rem; }
+.split-list > li:last-child { padding-bottom: 0; }
+.split-list > li::before { content: ''; position: absolute; left: -5px; top: 0.7rem; width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--fg-copper)); }
+/* The serif is already tight at display sizes: ease the tracking the sans needed. */
+:is(h1,h2,h3).font-display { letter-spacing: -0.025em !important; }
+p.font-display, span.font-display { letter-spacing: -0.01em; }
