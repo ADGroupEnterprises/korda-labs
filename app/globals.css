@@ -647,3 +647,15 @@ p.tab-hand.tab-line { font-size: 1.45rem; opacity: 0; display: block; }
   100% { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); }
 }
 @media (prefers-reduced-motion: reduce) { .rm-rise, .rm-draw path, p.tab-hand.tab-line { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; animation: none !important; } .tab-pen { opacity: 1; transform: translate(26.4rem, 8rem) rotate(9deg); animation: none !important; } .rm-blob, .rm-scene.in .rm-tool { animation: none !important; } }
+
+/* Restored: these were dropped by mistake on Dec 10. */
+/* Split sections: the heading holds its place on the left while the content scrolls past on the right. */
+.split { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; } .split > :first-child { position: sticky; top: 7.5rem; } }
+.split-list { position: relative; border-left: 1px solid rgb(var(--fg) / 0.14); }
+.split-list > li { position: relative; padding: 0 0 3.5rem 2rem; }
+.split-list > li:last-child { padding-bottom: 0; }
+.split-list > li::before { content: ''; position: absolute; left: -5px; top: 0.7rem; width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--fg-copper)); }
+/* The serif is already tight at display sizes: ease the tracking the sans needed. */
+:is(h1,h2,h3).font-display { letter-spacing: -0.025em !important; }
+p.font-display, span.font-display { letter-spacing: -0.01em; }
