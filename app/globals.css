@@ -498,18 +498,29 @@ h1.font-display, h2.font-display { line-height: 1; }
 .korda-home { height: calc(100svh - 5rem); min-height: 36rem; }
 .korda-home h1 { line-height: 0.95; letter-spacing: -0.03em; }
 .korda-home h1 em { font-style: italic; font-weight: 400; }
-.korda-stage { width: min(60rem, 100%); flex: 1 1 auto; min-height: 0; }
-.korda-phone { width: 13.75rem; margin: 0 auto; transform-origin: 50% 0; transform: scale(1.12); }
-.korda-side { position: absolute; top: 2.5rem; display: block; }
-.korda-side-l { right: 50%; margin-right: 9.5rem; transform: rotate(-7deg); transform-origin: 100% 0; }
-.korda-side-r { left: 50%; margin-left: 9rem; transform: rotate(6deg); transform-origin: 0 0; zoom: 0.62; top: 4rem; }
-.korda-tag { position: absolute; left: 50%; top: -2.1rem; transform: translateX(-50%); white-space: nowrap; z-index: 4; }
-.korda-side-r .korda-tag { zoom: 1.6; top: -1.4rem; }
-.korda-zoe { position: absolute; z-index: 12; left: 50%; margin-left: -15.5rem; top: 12.5rem; width: 9.5rem; height: auto; filter: drop-shadow(0 22px 18px rgba(20, 16, 12, 0.28)); }
-.korda-foot { background: linear-gradient(to top, var(--background) 35%, transparent); }
-@media (min-width: 1024px) { .korda-phone { transform: scale(1.3); } .korda-side-l { margin-right: 12rem; zoom: 1.12; } .korda-side-r { margin-left: 10.5rem; zoom: 0.74; } .korda-zoe { margin-left: -20rem; top: 7.5rem; width: 12rem; } }
-@media (max-width: 639px) { .korda-side-l { margin-right: 6.5rem; zoom: 0.8; } .korda-side-r { margin-left: 6.5rem; zoom: 0.46; } .korda-zoe { margin-left: -11.5rem; top: 13rem; width: 7.5rem; } }
-@media (hover: hover) { .korda-stage .korda-side { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); } .korda-stage:hover .korda-side-l { transform: rotate(-10deg) translate(-14px, -6px); } .korda-stage:hover .korda-side-r { transform: rotate(9deg) translate(14px, -6px); } }
+/* Home, soft version: warm paper, big type, loose objects with soft shadows and no hard frames. */
+.korda-home { background: radial-gradient(120% 90% at 50% 0%, #FDF3E6 0%, #F7EEE2 45%, #F3E9DD 100%); padding-bottom: 5rem; }
+body:has(.korda-home) .page-sky { display: none; }
+body:has(.korda-home) > .isolate { background: #FDF3E6; }
+.korda-things { position: absolute; inset: 0; pointer-events: none; }
+.korda-thing { position: absolute; animation: rm-float 5s ease-in-out infinite alternate; }
+.kt-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600; color: rgb(var(--fg)); margin-bottom: 0.6rem; }
+.kt-today { left: 2.5%; top: 6%; transform: rotate(-6deg); }
+.kt-goal { right: 6%; top: 7%; transform: rotate(5deg); animation-delay: 0.8s; }
+.kt-goal .kt-label, .kt-note .kt-label { justify-content: flex-end; }
+.kt-text { left: 6%; bottom: 14%; transform: rotate(4deg); animation-delay: 1.4s; }
+.kt-note { right: 5%; bottom: 13%; transform: rotate(-5deg); animation-delay: 0.4s; }
+.kt-paper { background: #FFFDF6; border-radius: 0.5rem; padding: 0.4rem 1.1rem 0.9rem 1.6rem; box-shadow: 0 30px 60px -30px rgba(61, 40, 23, 0.5), 0 2px 0 rgba(61, 40, 23, 0.06); background-image: repeating-linear-gradient(transparent 0 2.24rem, rgba(61, 100, 174, 0.16) 2.24rem 2.3rem); border-left: 3px solid #E9B9AE; }
+.kt-paper p { font-family: var(--font-hand), 'Caveat', cursive; font-weight: 600; font-size: 1.55rem; line-height: 2.3rem; color: #2a2320; white-space: nowrap; }
+@keyframes kt-bob { from { translate: 0 0; } to { translate: 0 -10px; } }
+.korda-thing { animation-name: kt-bob; }
+.korda-zoe { position: absolute; z-index: 12; left: 50%; bottom: 2.4rem; width: 9rem; margin-left: -4.5rem; height: auto; filter: drop-shadow(0 22px 18px rgba(61, 40, 23, 0.25)); display: none; }
+.korda-foot { background: linear-gradient(to top, #F3E9DD 45%, transparent); }
+@media (min-height: 860px) and (min-width: 1024px) { .korda-zoe { display: block; } .korda-home { padding-bottom: 11rem; } }
+@media (max-width: 1279px) { .korda-thing { zoom: 0.8; } .kt-today { left: 1%; } .kt-goal { right: 1%; } .kt-text { left: 1%; } .kt-note { right: 1%; } }
+@media (max-width: 1023px) { .kt-today { left: -3%; top: 5%; } .kt-goal { right: -2%; top: 3%; } .kt-text { left: -2%; bottom: 10%; } .kt-note { right: -3%; bottom: 9%; } .korda-thing { zoom: 0.62; } }
+@media (max-width: 639px) { .korda-thing { zoom: 0.5; } .kt-today { left: -8%; top: 2%; } .kt-goal { right: -6%; top: 1.5%; } .kt-text { left: -4%; bottom: 9%; } .kt-note { right: -6%; bottom: 8%; } .korda-home { padding-bottom: 3rem; } }
+@media (prefers-reduced-motion: reduce) { .korda-thing { animation: none; } }
 body:has(.korda-home) > .isolate { height: 100svh; min-height: 41rem; overflow: hidden; }
 
 /* In the drifting row a laptop stands exactly as tall as a phone: the lid runs to the same baseline and the base is left off. */
