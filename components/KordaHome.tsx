@@ -1,13 +1,17 @@
 'use client'
 
 /* Korda Labs home: one screen, one idea, one way on. The headline, a single button to Centerboard,
-   and the product itself running off the bottom of the screen between two portraits. Everything
+   and the product itself running off the bottom of the screen: the app in the middle, Zoe beside it,
+   and the two places it goes next either side (texts, a writing tablet), each labelled with its stage. Everything
    else about the company lives on What we believe. Nothing here scrolls on a desktop. */
 
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import ThemeSwitch from '@/components/ThemeSwitch'
+import { When } from '@/components/usecase/kit'
+import { Zoe } from '@/components/marks/Brand'
 
+const SmsPhone = dynamic(() => import('@/components/showcase/Phones').then((m) => m.SmsPhone), { ssr: false })
+const Tablet = dynamic(() => import('@/components/Roadmap').then((m) => m.NotebookTool), { ssr: false })
 const AppPhone = dynamic(() => import('@/components/showcase/Phones').then((m) => m.AppPhone), { ssr: false })
 
 const Arrow = () => (
@@ -37,12 +41,18 @@ export default function KordaHome() {
         </Link>
       </div>
 
-      {/* The product, between two people it is for. Runs off the bottom of the screen. */}
+      {/* The product. Runs off the bottom of the screen. */}
       <Link href="/products/centerboard" aria-label="Meet Centerboard" tabIndex={-1} style={{ animationDelay: '0.45s' }} className="rise korda-stage relative mt-10 sm:mt-12 block">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/for/young-professionals.webp" alt="" width={800} height={1000} draggable={false} className="korda-side korda-side-l" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/for/creators.webp" alt="" width={800} height={1000} draggable={false} className="korda-side korda-side-r" />
+        {/* Where it goes next, either side: your texts and a writing tablet. Both labelled. */}
+        <span className="theme-light korda-side korda-side-l">
+          <span className="korda-tag"><When k="soon" /></span>
+          <SmsPhone />
+        </span>
+        <span className="theme-light korda-side korda-side-r rm-scene in">
+          <span className="korda-tag"><When k="next" /></span>
+          <Tablet />
+        </span>
+        <Zoe pose="wave-right" decorative eager className="korda-zoe" />
         <span className="theme-light relative z-10 block korda-phone"><AppPhone /></span>
       </Link>
 
@@ -52,7 +62,6 @@ export default function KordaHome() {
           {links.map((l, i) => (
             <Link key={l.href} href={l.href} className={`hover:text-copper transition-colors whitespace-nowrap ${i > 1 ? 'hidden sm:inline' : ''}`}>{l.label}</Link>
           ))}
-          <ThemeSwitch className="inline-flex sm:hidden" />
         </nav>
       </footer>
     </section>

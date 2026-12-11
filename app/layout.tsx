@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Runs before first paint: pick the theme (saved choice, else the device setting) and skip
             the preloader after the first page of a visit. */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)}catch(e){d.setAttribute('data-theme','light')}try{if(sessionStorage.getItem('kl-loaded')){d.classList.add('pre-seen')}else{sessionStorage.setItem('kl-loaded','1')}}catch(e){}})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var d=document.documentElement;d.setAttribute('data-theme','light');try{if(sessionStorage.getItem('kl-loaded')){d.classList.add('pre-seen')}else{sessionStorage.setItem('kl-loaded','1')}}catch(e){}})()` }} />
       </head>
       <body className={`${display.variable} ${dmSans.variable} ${hand.variable} text-ink antialiased`}>
         <div id="kl-pre" aria-hidden="true">

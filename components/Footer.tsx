@@ -1,4 +1,3 @@
-import ThemeSwitch from '@/components/ThemeSwitch'
 import Link from 'next/link'
 import { KordaLockup, ProductMark } from '@/components/marks/Brand'
 
@@ -85,7 +84,6 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4">
-            <ThemeSwitch className="inline-flex -my-2 text-ink-soft" />
             <a href="https://www.linkedin.com/company/korda-labs/about/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
               className="text-ink-soft hover:text-copper transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

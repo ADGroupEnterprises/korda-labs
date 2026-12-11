@@ -27,7 +27,7 @@ function TextTool() {
 
 /* The notebook: a paper-white writing tablet, drawn to feel like the object. You write with the
    pen; Centerboard reads the page and files what it finds. */
-function NotebookTool() {
+export function NotebookTool() {
   const lines: [string, string][] = [['call the venue', 'Today'], ['order the boards', 'Thursday'], ['read ch. 7 by Fri', 'Due Friday']]
   return (
     <div className="tab-scene">
