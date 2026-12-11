@@ -6,13 +6,10 @@
    else about the company lives on What we believe. Nothing here scrolls on a desktop. */
 
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { When } from '@/components/usecase/kit'
 import { Zoe } from '@/components/marks/Brand'
+import { GLYPH, tones } from '@/components/AppCloud'
 
-const SmsPhone = dynamic(() => import('@/components/showcase/Phones').then((m) => m.SmsPhone), { ssr: false })
-const Tablet = dynamic(() => import('@/components/Roadmap').then((m) => m.NotebookTool), { ssr: false })
-const AppPhone = dynamic(() => import('@/components/showcase/Phones').then((m) => m.AppPhone), { ssr: false })
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -27,34 +24,96 @@ const links = [
   { label: 'Terms', href: '/terms' },
 ]
 
+const Tick = ({ done = false }: { done?: boolean }) => (
+  <span className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${done ? 'bg-accent text-white' : 'border-2 border-ink/20'}`}>
+    {done && <svg width="10" height="10" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+  </span>
+)
+
+/* Apps Centerboard connects to, scattered among the objects. Each is a plain glyph for the kind of
+   app plus its name: no third-party logos are drawn. Position, size and tilt are set by hand so the
+   page looks strewn, not arranged. */
+const APPS: [string, keyof typeof GLYPH, keyof typeof tones, React.CSSProperties, string][] = [
+  ['Google Calendar', 'cal', 'blue', { left: '23%', top: '4%', ['--s' as string]: '4.6rem', ['--r' as string]: '-8deg' }, ''],
+  ['Gmail', 'mail', 'sand', { right: '31%', top: '2.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '7deg' }, 'kt-lg'],
+  ['Apple Health', 'heart', 'white', { left: '18.5%', top: '47%', ['--s' as string]: '3.9rem', ['--r' as string]: '9deg' }, 'kt-lg'],
+  ['Notion', 'note', 'navy', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '-5deg' }, ''],
+  ['Strava', 'pulse', 'brass', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '-10deg' }, ''],
+  ['Todoist', 'check', 'sky', { right: '12%', bottom: '2.5%', ['--s' as string]: '3.4rem', ['--r' as string]: '6deg' }, 'kt-lg'],
+  ['Spotify', 'music', 'blue', { left: '32%', bottom: '4%', ['--s' as string]: '3.7rem', ['--r' as string]: '11deg' }, 'kt-lg'],
+]
+
 export default function KordaHome() {
+  const c = 2 * Math.PI * 40
   return (
-    <section className="korda-home relative overflow-hidden flex flex-col items-center text-center px-6">
-      <h1 style={{ animationDelay: '0.1s' }} className="rise font-display font-bold text-ink text-[3.1rem] sm:text-[5.25rem] lg:text-[6.75rem] mt-8 sm:mt-12 lg:mt-14 max-w-[13ch]">
+    <section className="korda-home relative overflow-hidden flex flex-col items-center justify-center text-center px-6">
+      {/* Things from a day with Centerboard, loose on the page: no device frames. The two that are
+          not shipped carry their stage. */}
+      <div className="theme-light korda-things" aria-hidden="true">
+        {APPS.map(([name, glyph, tone, pos, cls], i) => (
+          <div key={name} className={`korda-thing kt-app ${cls}`} style={{ ...pos, animationDelay: `${-(i * 0.9)}s`, animationDuration: `${4.5 + (i % 3)}s` }}>
+            <span className={`kt-tile bg-gradient-to-br ${tones[tone]}`}><svg viewBox="0 0 24 24" className="w-[48%] h-[48%]">{GLYPH[glyph]}</svg></span>
+            <span className="kt-name">{name}</span>
+          </div>
+        ))}
+
+        <div className="korda-thing kt-today">
+          <span className="kt-label">Today</span>
+          <div className="rounded-[1.75rem] bg-white p-5 text-left shadow-[0_30px_60px_-30px_rgba(61,40,23,0.45)] w-[17rem]">
+            <p className="font-display font-bold text-ink text-[1.35rem] leading-none mb-3">Good morning</p>
+            {[['Easy run · 5k', true], ['Read the holiday letter', false], ['Call the venue at 4', false]].map(([t, d]) => (
+              <p key={t as string} className="flex items-center gap-3 py-2 border-t border-ink/[0.07] first:border-t-0"><Tick done={d as boolean} /><span className={`text-[0.95rem] ${d ? 'line-through text-ink-soft' : 'text-ink'}`}>{t}</span></p>
+            ))}
+          </div>
+        </div>
+
+        <div className="korda-thing kt-goal">
+          <span className="kt-label">Goals</span>
+          <div className="rounded-[1.75rem] bg-[#0F2942] text-white p-5 text-left shadow-[0_30px_60px_-30px_rgba(15,41,66,0.7)] w-[13.5rem]">
+            <span className="relative inline-flex items-center justify-center w-[6.5rem] h-[6.5rem]">
+              <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="11" /><circle cx="50" cy="50" r="40" fill="none" stroke="#A7D7FF" strokeWidth="11" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * 0.38} /></svg>
+              <span className="absolute font-display font-bold text-[1.5rem]">62%</span>
+            </span>
+            <p className="font-display font-bold text-[1.2rem] leading-tight mt-3">Half marathon</p>
+            <p className="text-[0.8rem] text-white/65 mt-0.5">April 18 · on track</p>
+          </div>
+        </div>
+
+        <div className="korda-thing kt-text">
+          <span className="kt-label">Texts <When k="soon" /></span>
+          <div className="w-[16.5rem] space-y-2 text-left">
+            <p className="ml-auto w-fit max-w-[88%] rounded-[1.4rem_1.4rem_0.4rem_1.4rem] bg-[#3D64AE] text-white px-4 py-2.5 text-[0.95rem] leading-snug shadow-[0_20px_40px_-22px_rgba(61,100,174,0.9)]">Reorder the usual groceries for Friday</p>
+            <p className="w-fit max-w-[88%] rounded-[1.4rem_1.4rem_1.4rem_0.4rem] bg-white text-ink px-4 py-2.5 text-[0.95rem] leading-snug shadow-[0_20px_40px_-22px_rgba(61,40,23,0.5)]">Cart is ready. Pickup Friday at 5:30. Confirm?</p>
+          </div>
+        </div>
+
+        <div className="korda-thing kt-note">
+          <span className="kt-label">Notebook <When k="next" /></span>
+          <div className="kt-paper w-[15rem] text-left">
+            <p>Saturday</p>
+            <p>☐ call the venue</p>
+            <p>☐ order the boards</p>
+            <p>☐ read ch. 7 by Fri</p>
+          </div>
+        </div>
+      </div>
+
+      <h1 style={{ animationDelay: '0.1s' }} className="rise relative z-10 font-display font-bold text-ink text-[3.3rem] sm:text-[5.5rem] lg:text-[6.75rem] max-w-[12ch]">
         Bridging AI to the life <em className="text-copper">you already live.</em>
       </h1>
 
-      <div style={{ animationDelay: '0.3s' }} className="rise mt-7 sm:mt-9">
-        <Link href="/products/centerboard" className="group inline-flex items-center gap-2.5 px-8 py-4 text-lg font-semibold rounded-full bg-ink text-paper btn-pillow">
+      <p style={{ animationDelay: '0.22s' }} className="rise relative z-10 text-lg sm:text-xl text-ink-soft max-w-md mt-6 leading-relaxed">
+        Simple, private, proven AI.
+      </p>
+
+      <div style={{ animationDelay: '0.34s' }} className="rise relative z-10 mt-8">
+        <Link href="/products/centerboard" className="group inline-flex items-center gap-2.5 px-9 py-[1.1rem] text-lg font-semibold rounded-full bg-ink text-paper btn-pillow">
           Meet Centerboard
           <span className="transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span>
         </Link>
       </div>
 
-      {/* The product. Runs off the bottom of the screen. */}
-      <Link href="/products/centerboard" aria-label="Meet Centerboard" tabIndex={-1} style={{ animationDelay: '0.45s' }} className="rise korda-stage relative mt-10 sm:mt-12 block">
-        {/* Where it goes next, either side: your texts and a writing tablet. Both labelled. */}
-        <span className="theme-light korda-side korda-side-l">
-          <span className="korda-tag"><When k="soon" /></span>
-          <SmsPhone />
-        </span>
-        <span className="theme-light korda-side korda-side-r rm-scene in">
-          <span className="korda-tag"><When k="next" /></span>
-          <Tablet />
-        </span>
-        <Zoe pose="wave-right" decorative eager className="korda-zoe" />
-        <span className="theme-light relative z-10 block korda-phone"><AppPhone /></span>
-      </Link>
+      <Zoe pose="wave-right" decorative eager className="korda-zoe" />
 
       <footer className="korda-foot absolute inset-x-0 bottom-0 z-20 px-5 sm:px-8 pt-16 pb-4 flex items-end justify-between gap-4 text-sm">
         <span className="text-ink-soft whitespace-nowrap">© {new Date().getFullYear()} Korda Labs</span>

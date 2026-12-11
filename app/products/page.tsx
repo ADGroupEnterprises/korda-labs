@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Products — Korda Labs',
-  description: 'Korda Labs builds AI products anyone can use. Centerboard is the first: simple, private AI.',
+  description: 'Korda Labs builds AI products anyone can use. Centerboard is the first: simple, private, proven AI.',
 }
 
 export default function ProductsPage() {
@@ -38,7 +38,7 @@ export default function ProductsPage() {
                   </span>
                 </div>
                 <h2 className="text-3xl font-display font-bold text-ink mb-1">Centerboard</h2>
-                <p className="text-accent text-sm font-medium mb-4">Simple, private AI</p>
+                <p className="text-accent text-sm font-medium mb-4">Simple, private, proven AI</p>
                 <p className="text-ink leading-relaxed max-w-xl mb-6">
                   Our first product. One home for everything AI does for you, private when it matters.
                 </p>
