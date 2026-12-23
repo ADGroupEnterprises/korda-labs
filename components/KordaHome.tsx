@@ -40,7 +40,11 @@ const SPOTS: [string, React.CSSProperties, string][] = [
   ['Google Health', { left: '18.5%', top: '47%', ['--s' as string]: '3.9rem', ['--r' as string]: '0deg' }, 'kt-lg'],
   ['Todoist', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '0deg' }, ''],
   ['Discord', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '0deg' }, ''],
-  ['Strava', { right: '8%', bottom: '10%', ['--s' as string]: '3.2rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Strava', { right: '8%', bottom: '10%', ['--s' as string]: '3.7rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Google Calendar', { left: '10%', top: '3.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Gmail', { right: '2.5%', top: '33%', ['--s' as string]: '3.5rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Notion', { left: '3%', bottom: '9%', ['--s' as string]: '3.4rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Slack', { left: '33%', top: '60%', ['--s' as string]: '3.3rem', ['--r' as string]: '0deg' }, 'kt-lg'],
   ['Otter.ai', { left: '32%', bottom: '4%', ['--s' as string]: '3.7rem', ['--r' as string]: '0deg' }, 'kt-lg'],
 ]
 const APPS = SPOTS.map(([name, pos, cls]) => ({ app: ALL_APPS.find((a) => a.name === name)!, pos, cls }))

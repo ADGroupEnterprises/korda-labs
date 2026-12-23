@@ -67,8 +67,8 @@ const HORIZON: { name: string; note: string; x: number; y: number; icon: React.R
 
 // The apps sit on a ring just outside the backbone, in the gaps between crew and channel lines.
 const APPS: [string, number][] = [
-  ['Google Drive', -155], ['Claude', -125], ['Todoist', -55], ['Google Health', -25],
-  ['Linear', 40], ['Discord', 70], ['Otter.ai', 110], ['OpenRouter', 140],
+  ['Google Calendar', -155], ['Gmail', -125], ['Notion', -55], ['Google Health', -25],
+  ['Todoist', 40], ['Strava', 65], ['Slack', 90], ['Google Drive', 115], ['Claude', 140],
 ]
 const ring = (deg: number, r: number) => ({ x: 50 + r * Math.cos((deg * Math.PI) / 180), y: 50 + r * Math.sin((deg * Math.PI) / 180) })
 
@@ -173,7 +173,7 @@ export default function ScrollStory() {
             const k = part('--s2', i * 0.6)
             const app = ALL_APPS.find((a) => a.name === name)!
             return (
-              <span key={deg} className="app-logo-tile absolute w-8 h-8 sm:w-11 sm:h-11" style={{ left: `calc(${from.x}% + (${at.x - from.x}%) * ${k})`, top: `calc(${from.y}% + (${at.y - from.y}%) * ${k})`, opacity: k, transform: `translate(-50%, -50%) scale(calc(0.4 + 0.6 * ${k}))` }}>
+              <span key={deg} className={`app-logo-tile ${app.fill ? 'app-logo-fill' : ''} absolute w-8 h-8 sm:w-11 sm:h-11`} style={{ left: `calc(${from.x}% + (${at.x - from.x}%) * ${k})`, top: `calc(${from.y}% + (${at.y - from.y}%) * ${k})`, opacity: k, transform: `translate(-50%, -50%) scale(calc(0.4 + 0.6 * ${k}))` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={app.logo} alt={`${app.name} logo`} draggable={false} />
               </span>

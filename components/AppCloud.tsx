@@ -37,27 +37,39 @@ export const tones = {
    we may use for a compatibility listing, the official file is shown whole and unaltered on a white
    tile (files in public/integrations, sources and rules in THIRD_PARTY_LOGOS.md). Only apps with an official
    logo file are listed: no stand-in icons. Add an app here when its logo is in the folder. */
-export type App = { name: string; glyph: keyof typeof GLYPH; tone: keyof typeof tones; logo?: string; alt?: string }
+export type App = { name: string; glyph: keyof typeof GLYPH; tone: keyof typeof tones; logo?: string; alt?: string; fill?: boolean }
 const L = '/integrations/'
 export const APPS: App[] = [
-  { name: 'Google Drive', glyph: 'folder', tone: 'white', logo: L + 'google-drive.png' },
-  { name: 'Todoist', glyph: 'check', tone: 'blue', logo: L + 'todoist.svg' },
-  { name: 'Claude', glyph: 'chat', tone: 'sand', logo: L + 'claude.svg' },
-  { name: 'Strava', glyph: 'run', tone: 'brass', logo: L + 'strava-compatible.svg', alt: 'Compatible with Strava' },
-  { name: 'Linear', glyph: 'board', tone: 'navy', logo: L + 'linear.svg' },
-  { name: 'Google Health', glyph: 'pulse', tone: 'white', logo: L + 'google-health.png' },
-  { name: 'Discord', glyph: 'chat', tone: 'blue', logo: L + 'discord.svg' },
-  { name: 'Otter.ai', glyph: 'ear', tone: 'sky', logo: L + 'otter.svg' },
-  { name: 'OpenRouter', glyph: 'chat', tone: 'navy', logo: L + 'openrouter.svg' },
+  { name: 'Google Calendar', glyph: 'chat', tone: 'white', logo: L + 'google-calendar.svg' },
+  { name: 'Google Drive', glyph: 'chat', tone: 'white', logo: L + 'google-drive.png' },
+  { name: 'Todoist', glyph: 'chat', tone: 'white', logo: L + 'todoist.svg' },
+  { name: 'Gmail', glyph: 'chat', tone: 'white', logo: L + 'gmail.svg' },
+  { name: 'Notion', glyph: 'chat', tone: 'white', logo: L + 'notion.svg' },
+  { name: 'Strava', glyph: 'chat', tone: 'white', logo: L + 'strava.svg' },
+  { name: 'Slack', glyph: 'chat', tone: 'white', logo: L + 'slack.svg' },
+  { name: 'Claude', glyph: 'chat', tone: 'white', logo: L + 'claude.svg' },
+  { name: 'Google Health', glyph: 'chat', tone: 'white', logo: L + 'google-health.png' },
+  { name: 'Zoom', glyph: 'chat', tone: 'white', logo: L + 'zoom.jpeg', fill: true },
+  { name: 'Dropbox', glyph: 'chat', tone: 'white', logo: L + 'dropbox.svg' },
+  { name: 'Discord', glyph: 'chat', tone: 'white', logo: L + 'discord.svg' },
+  { name: 'Trello', glyph: 'chat', tone: 'white', logo: L + 'trello.svg', fill: true },
+  { name: 'Whoop', glyph: 'chat', tone: 'white', logo: L + 'whoop.svg' },
+  { name: 'Linear', glyph: 'chat', tone: 'white', logo: L + 'linear.svg' },
+  { name: 'Garmin', glyph: 'chat', tone: 'white', logo: L + 'garmin.jpeg', fill: true },
+  { name: 'Otter.ai', glyph: 'chat', tone: 'white', logo: L + 'otter.svg' },
+  { name: 'Oura Ring', glyph: 'chat', tone: 'white', logo: L + 'oura.jpeg', fill: true },
+  { name: 'Microsoft Outlook', glyph: 'chat', tone: 'white', logo: L + 'outlook.svg' },
+  { name: 'Granola', glyph: 'chat', tone: 'white', logo: L + 'granola.svg' },
+  { name: 'Microsoft OneDrive', glyph: 'chat', tone: 'white', logo: L + 'onedrive.svg' },
+  { name: 'Fireflies.ai', glyph: 'chat', tone: 'white', logo: L + 'fireflies.svg' },
+  { name: 'OpenRouter', glyph: 'chat', tone: 'white', logo: L + 'openrouter.svg' },
 ]
 
-/* One tile: the official logo whole on white, or the generic glyph. Strava's rule is to show its
-   "Compatible with Strava" mark as given, so that tile is as wide as the mark needs. */
+/* One tile: the logo whole on white. A logo that is already a full square (fill) covers the tile. */
 export function AppTile({ app, className = '', style }: { app: App; className?: string; style?: React.CSSProperties }) {
   if (app.logo) {
-    const wide = app.name === 'Strava'
     return (
-      <span className={`app-logo-tile ${wide ? 'app-logo-wide' : ''} ${className}`} style={style}>
+      <span className={`app-logo-tile ${app.fill ? 'app-logo-fill' : ''} ${className}`} style={style}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={app.logo} alt={app.alt ?? `${app.name} logo`} draggable={false} />
       </span>

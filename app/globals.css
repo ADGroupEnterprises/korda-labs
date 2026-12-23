@@ -721,3 +721,6 @@ p.font-display, span.font-display { letter-spacing: -0.01em; }
 .kt-tile.app-logo-tile { width: var(--s); height: var(--s); }
 
 .kt-tile.app-logo-tile.app-logo-wide { height: var(--s) !important; padding: 0.55rem 0.75rem; border-radius: 0.9rem; }
+
+.app-logo-tile.app-logo-fill { overflow: hidden; }
+.app-logo-tile.app-logo-fill img { width: 100%; height: 100%; object-fit: cover; }

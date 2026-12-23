@@ -13,9 +13,30 @@ They are shown only to say Centerboard works with that product. Do not recolour,
 | `linear.svg` | Linear | `Linear/logo-dark.svg` | Don't alter; the logomark is fine in logo grids. |
 | `discord.svg` | Discord | `Discord/Discord_Symbol_Color/Discord-Symbol-Blurple.svg` | No edits or recolouring; symbol only where the Discord name is also shown. |
 | `otter.svg` | Otter.ai | `Otter.ai/otter logos/blue-vertical.svg` | Use the listed logos. |
-| `strava-compatible.svg` | Strava | `Strava/1.2-Strava-API-Logos/Compatible with Strava/cptblWith_strava_orange/api_logo_cptblWith_strava_stack_orange.svg` | Only the "Compatible with Strava" logo, unmodified, no bigger than ours. |
 
 | `claude.svg` | Claude (Anthropic) | `Anthropic/Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg` | Press-kit assets; no public written rules. |
 | `openrouter.svg` | OpenRouter | `OpenRouter/openrouter-logos/transparent/glyph/svg/glyph-grape.svg` | Don't stretch, recolour or remix the marks. |
 
-No stand-in icons: an app appears on the site only once its official logo file is in the brand folder. Not shown for now: Google Calendar, Gmail, Notion, Slack, Whoop, Garmin Connect, Zoom, Oura Ring, Dropbox, Trello (no file yet) and anything Apple (words only, no logo).
+## Added 2026-12-23 from hand downloads
+
+These were downloaded by hand (source pages not recorded) and filed in the same vault folder. They are not confirmed as the makers' official kits, and several makers ask for permission or a licence before use (see the brand-kits sheet): check each before public launch.
+
+| File | Brand | Vault file |
+|---|---|---|
+| `google-calendar.svg` | Google Calendar | `Google/Google Calendar/Google Calendar.svg` |
+| `gmail.svg` | Gmail | `Google/Gmail/gmail-icon.svg` |
+| `notion.svg` | Notion | `Notion/notion-logo.svg` |
+| `slack.svg` | Slack | `Slack/SLA-Slack-icon-RGB.svg` |
+| `dropbox.svg` | Dropbox | `Dropbox/dropbox-icon.svg` |
+| `trello.svg` | Trello | `Trello/Trello.svg` |
+| `zoom.jpeg` | Zoom | `Zoom/zoom.jpeg` |
+| `whoop.svg` | Whoop | `Whoop/Whoop.svg` |
+| `garmin.jpeg` | Garmin | `Garmin/Garmin.jpeg` |
+| `oura.jpeg` | Oura Ring | `Oura/Oura Ring.jpeg` |
+| `granola.svg` | Granola | `Granola/Granola.svg` |
+| `fireflies.svg` | Fireflies.ai | `Fireflies.ai/Fireflies ai.svg` |
+| `outlook.svg` | Microsoft Outlook | `Microsoft/Outlook/office_outlook-icon.svg` |
+| `onedrive.svg` | Microsoft OneDrive | `Microsoft/OneDrive/OneDrive.svg` |
+| `strava.svg` | Strava | `Strava/Strava-mark.svg` (plain mark; replaces the "Compatible with Strava" logo the API guidelines call for) |
+
+No stand-in icons: an app appears on the site only once its logo file is in the brand folder. Anything Apple stays out (words only, no logo).
