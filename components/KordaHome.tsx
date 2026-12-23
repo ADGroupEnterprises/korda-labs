@@ -41,6 +41,8 @@ const SPOTS: [string, React.CSSProperties, string][] = [
   ['Todoist', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '0deg' }, ''],
   ['Discord', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '0deg' }, ''],
   ['Linear', { right: '12%', bottom: '2.5%', ['--s' as string]: '3.4rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['OpenRouter', { right: '2.5%', top: '33%', ['--s' as string]: '3.5rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Strava', { left: '43%', top: '3.5%', ['--s' as string]: '3.2rem', ['--r' as string]: '0deg' }, 'kt-lg'],
   ['Otter.ai', { left: '32%', bottom: '4%', ['--s' as string]: '3.7rem', ['--r' as string]: '0deg' }, 'kt-lg'],
 ]
 const APPS = SPOTS.map(([name, pos, cls]) => ({ app: ALL_APPS.find((a) => a.name === name)!, pos, cls }))

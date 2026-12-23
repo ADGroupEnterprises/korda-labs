@@ -132,23 +132,7 @@ const agents = [
       </svg>
     ),
     description: "Bob turns your goals into today's plan, and moves it as things shift.",
-    skills: ['Schedule optimization', 'Priority & energy-aware queuing', 'Deadline management', 'Notion, Todoist & Calendar sync'],
-  },
-]
-
-// --- Integrations ---
-const integrationCategories = [
-  {
-    category: 'Personal & Fitness',
-    items: ['Apple Health', 'Strava', 'Whoop', 'Garmin', 'Oura Ring', 'MyFitnessPal', 'Fitbit'],
-  },
-  {
-    category: 'Productivity',
-    items: ['Google Calendar', 'Notion', 'Todoist', 'Readwise', 'Gmail', 'Apple Calendar'],
-  },
-  {
-    category: 'Lifestyle',
-    items: ['Spotify', 'Apple Watch', 'YouTube', 'Kindle', 'Audible'],
+    skills: ['Schedule optimization', 'Priority & energy-aware queuing', 'Deadline management', 'Todoist, Linear & Calendar sync'],
   },
 ]
 

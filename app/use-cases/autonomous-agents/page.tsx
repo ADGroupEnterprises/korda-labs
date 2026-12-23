@@ -34,7 +34,7 @@ const capabilities = [
   {
     tag: 'Integrations',
     title: 'Connect to anything',
-    body: "Calendar, Notion, Todoist, Gmail, Apple Health, Strava, Spotify, Kindle and more.",
+    body: "Google Drive, Todoist, Linear, Strava, Google Health, Discord, Otter.ai and more.",
     detail: "Each connection is off until you turn it on.",
   },
   {
@@ -52,7 +52,7 @@ const workflowExamples = [
       'You set a goal: "Run a marathon in 6 months"',
       'Compass breaks it into weekly milestones',
       'Bob schedules training runs around your calendar',
-      'Your crew watches progress through Apple Health',
+      'Your crew watches progress through Google Health',
       'Weekly check-ins notify you of adjustments needed',
       'You run. Your crew keeps the plan on track',
     ],

@@ -2,7 +2,7 @@
 import { useRef } from 'react'
 import { useGlide, smooth } from '@/lib/useScrub'
 import { ProductMark, ZoeBadge, CrewMark } from '@/components/marks/Brand'
-import { GLYPH, tones } from '@/components/AppCloud'
+import { APPS as ALL_APPS } from '@/components/AppCloud'
 
 /* How Centerboard is built, told by scrolling: the section pins, and the picture assembles in
    five beats (backbone, apps, crew, channels, what comes next) as the page moves. In the crew beat
@@ -66,9 +66,9 @@ const HORIZON: { name: string; note: string; x: number; y: number; icon: React.R
 ]
 
 // The apps sit on a ring just outside the backbone, in the gaps between crew and channel lines.
-const APPS: [string, keyof typeof tones, number][] = [
-  ['cal', 'blue', -155], ['mail', 'sand', -125], ['note', 'white', -55], ['heart', 'sand', -25],
-  ['check', 'blue', 40], ['pulse', 'brass', 65], ['music', 'navy', 90], ['watch', 'sky', 115], ['book', 'brass', 140],
+const APPS: [string, number][] = [
+  ['Google Drive', -155], ['Claude', -125], ['Todoist', -55], ['Google Health', -25],
+  ['Linear', 40], ['Discord', 70], ['Otter.ai', 110], ['OpenRouter', 140],
 ]
 const ring = (deg: number, r: number) => ({ x: 50 + r * Math.cos((deg * Math.PI) / 180), y: 50 + r * Math.sin((deg * Math.PI) / 180) })
 
@@ -168,12 +168,14 @@ export default function ScrollStory() {
           </svg>
 
           {/* Apps */}
-          {APPS.map(([g, tone, deg], i) => {
+          {APPS.map(([name, deg], i) => {
             const at = ring(deg, 30), from = ring(deg, 12)
             const k = part('--s2', i * 0.6)
+            const app = ALL_APPS.find((a) => a.name === name)!
             return (
-              <span key={deg} className={`absolute w-8 h-8 sm:w-11 sm:h-11 rounded-[0.7rem] sm:rounded-2xl bg-gradient-to-br ${tones[tone]} flex items-center justify-center ring-1 ring-inset ring-white/60 shadow-[0_10px_22px_-12px_rgba(15,41,66,0.55)]`} style={{ left: `calc(${from.x}% + (${at.x - from.x}%) * ${k})`, top: `calc(${from.y}% + (${at.y - from.y}%) * ${k})`, opacity: k, transform: `translate(-50%, -50%) scale(calc(0.4 + 0.6 * ${k}))` }}>
-                <svg viewBox="0 0 24 24" className="w-[52%] h-[52%]">{GLYPH[g]}</svg>
+              <span key={deg} className="app-logo-tile absolute w-8 h-8 sm:w-11 sm:h-11" style={{ left: `calc(${from.x}% + (${at.x - from.x}%) * ${k})`, top: `calc(${from.y}% + (${at.y - from.y}%) * ${k})`, opacity: k, transform: `translate(-50%, -50%) scale(calc(0.4 + 0.6 * ${k}))` }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={app.logo} alt={`${app.name} logo`} draggable={false} />
               </span>
             )
           })}

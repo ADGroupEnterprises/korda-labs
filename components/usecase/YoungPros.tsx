@@ -90,13 +90,13 @@ function Day() {
 type Area = { name: string; src: string; agent: Agent; says: string; art: ReactNode }
 const dot = 'w-2.5 h-2.5 rounded-full'
 const AREAS: Area[] = [
-  { name: 'Health', src: 'Oura · Apple Health · Strava', agent: 'zoe', says: 'Five hours of sleep. The hard workout moves to Thursday.',
+  { name: 'Health', src: 'Google Health · Strava', agent: 'zoe', says: 'Five hours of sleep. The hard workout moves to Thursday.',
     art: <div className="flex items-end gap-2 h-14">{[7.5, 7, 6.5, 8, 7, 7.5, 5].map((h, i) => <span key={i} className={`flex-1 rounded-t-lg ${i === 6 ? 'bg-gradient-to-t from-brass to-blush' : 'bg-sky'}`} style={{ height: `${(h / 8) * 100}%` }} />)}</div> },
   { name: 'Money', src: 'Calendar · Files', agent: 'research', says: 'The lease decision is due Friday. Three places, compared.',
     art: <ul className="space-y-1.5 text-sm">{[['Elm St', '$1,780', 'laundry'], ['Near the Blue Line', '$1,850', '8 min walk'], ['Oak Ave', '$1,895', 'laundry']].map(([a, p, n]) => <li key={a} className="flex items-center justify-between rounded-lg bg-white border border-ink/[0.06] px-3 py-1.5"><span className="font-medium text-ink">{a}</span><span className="text-ink-soft"><span className="font-mono text-xs text-ink mr-2">{p}</span>{n}</span></li>)}</ul> },
   { name: 'Friends', src: 'Calendar', agent: 'bob', says: 'Priya’s birthday is the 9th. Gift reminder set for the 5th.',
     art: <div className="flex items-center gap-3"><span className="w-14 h-14 rounded-2xl bg-white border border-ink/[0.07] shadow-sm flex flex-col items-center justify-center"><span className="font-mono text-[0.5rem] uppercase text-copper">Sat</span><span className="font-display font-bold text-2xl leading-none text-ink">9</span></span><span className="rounded-full bg-sky-soft border border-accent/20 px-3 py-1.5 text-sm font-medium text-ink">Gift · the 5th</span></div> },
-  { name: 'Home', src: 'Calendar · Gmail', agent: 'bob', says: 'Renter’s insurance renews on the 12th. Reminder set, and the policy is in your files.',
+  { name: 'Home', src: 'Calendar · Google Drive', agent: 'bob', says: 'Renter’s insurance renews on the 12th. Reminder set, and the policy is in your files.',
     art: <ul className="space-y-1.5 text-sm">{[['Renter’s insurance', 'renews the 12th'], ['Air filter', 'every 3 months'], ['Plants', 'Sundays']].map(([a, n]) => <li key={a} className="flex items-center justify-between rounded-lg bg-white border border-ink/[0.06] px-3 py-1.5"><span className="font-medium text-ink">{a}</span><span className="text-ink-soft">{n}</span></li>)}</ul> },
   { name: 'Hobbies', src: 'Goals', agent: 'compass', says: 'Saturday 9 to 11 is protected for pottery.',
     art: <div className="flex gap-1.5">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i} className={`flex-1 rounded-xl py-3 text-center text-xs font-semibold ${i === 5 ? 'bg-accent text-paper btn-pillow' : 'bg-ink/[0.05] text-ink-soft'}`}>{d}</span>)}</div> },
