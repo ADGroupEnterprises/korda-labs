@@ -712,3 +712,9 @@ body::before { background: radial-gradient(70rem 46rem at 50% -10%, #FFF6EA, tra
 /* The serif is already tight at display sizes: ease the tracking the sans needed. */
 :is(h1,h2,h3).font-display { letter-spacing: -0.025em !important; }
 p.font-display, span.font-display { letter-spacing: -0.01em; }
+
+/* Official third-party logos: shown whole and unaltered on a plain white tile, never cropped or tinted. */
+.app-logo-tile { display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 30%; padding: 17%; box-shadow: inset 0 0 0 1px rgba(15, 41, 66, 0.06), 0 18px 30px -16px rgba(61, 40, 23, 0.5); }
+.app-logo-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.app-logo-tile.app-logo-wide { width: auto !important; aspect-ratio: 176 / 60; border-radius: 1rem; padding: 0.7rem 0.9rem; height: 3.6rem !important; }
+.kt-tile.app-logo-tile { width: var(--s); height: var(--s); }

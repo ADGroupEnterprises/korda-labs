@@ -8,7 +8,7 @@
 import Link from 'next/link'
 import { When } from '@/components/usecase/kit'
 import { Zoe } from '@/components/marks/Brand'
-import { GLYPH, tones } from '@/components/AppCloud'
+import { APPS as ALL_APPS, AppTile } from '@/components/AppCloud'
 
 
 const Arrow = () => (
@@ -30,18 +30,20 @@ const Tick = ({ done = false }: { done?: boolean }) => (
   </span>
 )
 
-/* Apps Centerboard connects to, scattered among the objects. Each is a plain glyph for the kind of
-   app plus its name: no third-party logos are drawn. Position, size and tilt are set by hand so the
-   page looks strewn, not arranged. */
-const APPS: [string, keyof typeof GLYPH, keyof typeof tones, React.CSSProperties, string][] = [
-  ['Google Calendar', 'cal', 'blue', { left: '23%', top: '4%', ['--s' as string]: '4.6rem', ['--r' as string]: '-8deg' }, ''],
-  ['Gmail', 'mail', 'sand', { right: '31%', top: '2.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '7deg' }, 'kt-lg'],
-  ['Apple Health', 'heart', 'white', { left: '18.5%', top: '47%', ['--s' as string]: '3.9rem', ['--r' as string]: '9deg' }, 'kt-lg'],
-  ['Notion', 'note', 'navy', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '-5deg' }, ''],
-  ['Strava', 'pulse', 'brass', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '-10deg' }, ''],
-  ['Todoist', 'check', 'sky', { right: '12%', bottom: '2.5%', ['--s' as string]: '3.4rem', ['--r' as string]: '6deg' }, 'kt-lg'],
-  ['Spotify', 'music', 'blue', { left: '32%', bottom: '4%', ['--s' as string]: '3.7rem', ['--r' as string]: '11deg' }, 'kt-lg'],
+/* Apps Centerboard connects to, scattered among the objects: official logos where the maker allows a
+   compatibility listing, shown whole and unaltered; a plain glyph and the name otherwise. Position
+   and size are set by hand so the page looks strewn, not arranged. Official logos sit level: a
+   logo is never tilted. */
+const SPOTS: [string, React.CSSProperties, string][] = [
+  ['Google Drive', { left: '23%', top: '4%', ['--s' as string]: '4.6rem', ['--r' as string]: '0deg' }, ''],
+  ['Gmail', { right: '31%', top: '2.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '7deg' }, 'kt-lg'],
+  ['Google Health', { left: '18.5%', top: '47%', ['--s' as string]: '3.9rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Todoist', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '0deg' }, ''],
+  ['Discord', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '0deg' }, ''],
+  ['Linear', { right: '12%', bottom: '2.5%', ['--s' as string]: '3.4rem', ['--r' as string]: '0deg' }, 'kt-lg'],
+  ['Otter.ai', { left: '32%', bottom: '4%', ['--s' as string]: '3.7rem', ['--r' as string]: '0deg' }, 'kt-lg'],
 ]
+const APPS = SPOTS.map(([name, pos, cls]) => ({ app: ALL_APPS.find((a) => a.name === name)!, pos, cls }))
 
 export default function KordaHome() {
   const c = 2 * Math.PI * 40
@@ -50,10 +52,10 @@ export default function KordaHome() {
       {/* Things from a day with Centerboard, loose on the page: no device frames. The two that are
           not shipped carry their stage. */}
       <div className="theme-light korda-things" aria-hidden="true">
-        {APPS.map(([name, glyph, tone, pos, cls], i) => (
-          <div key={name} className={`korda-thing kt-app ${cls}`} style={{ ...pos, animationDelay: `${-(i * 0.9)}s`, animationDuration: `${4.5 + (i % 3)}s` }}>
-            <span className={`kt-tile bg-gradient-to-br ${tones[tone]}`}><svg viewBox="0 0 24 24" className="w-[48%] h-[48%]">{GLYPH[glyph]}</svg></span>
-            <span className="kt-name">{name}</span>
+        {APPS.map(({ app, pos, cls }, i) => (
+          <div key={app.name} className={`korda-thing kt-app ${cls}`} style={{ ...pos, animationDelay: `${-(i * 0.9)}s`, animationDuration: `${4.5 + (i % 3)}s` }}>
+            <AppTile app={app} className="kt-tile" />
+            <span className="kt-name">{app.name}</span>
           </div>
         ))}
 

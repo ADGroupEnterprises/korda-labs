@@ -17,6 +17,10 @@ export const GLYPH: Record<string, React.ReactNode> = {
   music: <><path d="M9 18V6l10-2v12" {...g} /><circle cx="6.500" cy="18" r="2.500" {...g} /><circle cx="16.500" cy="16" r="2.500" {...g} /></>,
   play: <><rect x="3.500" y="6" width="17" height="12" rx="4" {...g} /><path d="M10.500 9.500l4 2.500-4 2.500v-5z" {...g} /></>,
   book: <path d="M12 6.500C10 5 7 4.800 4.500 5.500v12c2.500-.700 5.500-.500 7.500 1 2-1.500 5-1.700 7.500-1v-12C17 4.800 14 5 12 6.500zM12 6.500v12" {...g} />,
+  chat: <path d="M5 6.500h14a1.500 1.500 0 011.500 1.500v7a1.500 1.500 0 01-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 013.500 15V8A1.500 1.500 0 015 6.500z" {...g} />,
+  video: <><rect x="3.500" y="7" width="12" height="10" rx="2.500" {...g} /><path d="M15.500 11l5-3v8l-5-3" {...g} /></>,
+  folder: <path d="M4 8a2 2 0 012-2h3.500l2 2H18a2 2 0 012 2v6.500a2 2 0 01-2 2H6a2 2 0 01-2-2V8z" {...g} />,
+  board: <><rect x="4" y="5" width="16" height="14" rx="3" {...g} /><path d="M9.500 5v9M14.500 5v6" {...g} /></>,
   ear: <><path d="M5 14v-2a7 7 0 0114 0v2" {...g} /><rect x="4" y="13" width="4" height="6" rx="1.500" {...g} /><rect x="16" y="13" width="4" height="6" rx="1.500" {...g} /></>,
 }
 
@@ -29,12 +33,51 @@ export const tones = {
   white: 'from-white to-[#F3F7FC] text-[#3D64AE]',
 }
 
-const APPS: [string, keyof typeof GLYPH, keyof typeof tones][] = [
-  ['Apple Health', 'heart', 'sand'], ['Google Calendar', 'cal', 'blue'], ['Strava', 'run', 'brass'], ['Notion', 'note', 'white'], ['Whoop', 'pulse', 'navy'],
-  ['Gmail', 'mail', 'sand'], ['Todoist', 'check', 'blue'], ['Garmin', 'watch', 'sky'], ['Spotify', 'music', 'navy'], ['Oura Ring', 'ring', 'white'],
-  ['Apple Calendar', 'cal', 'sand'], ['Readwise', 'mark', 'brass'], ['MyFitnessPal', 'food', 'sky'], ['YouTube', 'play', 'sand'], ['Fitbit', 'pulse', 'blue'],
-  ['Kindle', 'book', 'navy'], ['Apple Watch', 'watch', 'white'], ['Audible', 'ear', 'brass'],
+/* The apps shown here come from the app's own integrations catalog. Where the maker publishes a logo
+   we may use for a compatibility listing, the official file is shown whole and unaltered on a white
+   tile (files in public/integrations, sources and rules in THIRD_PARTY_LOGOS.md). Every other app is
+   a plain glyph for its kind plus its name. Apple marks are never shown: Apple allows words only. */
+export type App = { name: string; glyph: keyof typeof GLYPH; tone: keyof typeof tones; logo?: string; alt?: string }
+const L = '/integrations/'
+export const APPS: App[] = [
+  { name: 'Google Calendar', glyph: 'cal', tone: 'blue' },
+  { name: 'Google Drive', glyph: 'folder', tone: 'white', logo: L + 'google-drive.png' },
+  { name: 'Todoist', glyph: 'check', tone: 'blue', logo: L + 'todoist.svg' },
+  { name: 'Apple Health', glyph: 'heart', tone: 'sand' },
+  { name: 'Strava', glyph: 'run', tone: 'brass', logo: L + 'strava-compatible.svg', alt: 'Compatible with Strava' },
+  { name: 'Gmail', glyph: 'mail', tone: 'sand' },
+  { name: 'Linear', glyph: 'board', tone: 'navy', logo: L + 'linear.svg' },
+  { name: 'Notion', glyph: 'note', tone: 'white' },
+  { name: 'Google Health', glyph: 'pulse', tone: 'white', logo: L + 'google-health.png' },
+  { name: 'Slack', glyph: 'chat', tone: 'sky' },
+  { name: 'Discord', glyph: 'chat', tone: 'blue', logo: L + 'discord.svg' },
+  { name: 'Whoop', glyph: 'pulse', tone: 'navy' },
+  { name: 'Otter.ai', glyph: 'ear', tone: 'sky', logo: L + 'otter.svg' },
+  { name: 'Garmin Connect', glyph: 'watch', tone: 'sky' },
+  { name: 'Zoom', glyph: 'video', tone: 'blue' },
+  { name: 'Oura Ring', glyph: 'ring', tone: 'white' },
+  { name: 'Dropbox', glyph: 'folder', tone: 'sand' },
+  { name: 'Trello', glyph: 'board', tone: 'brass' },
 ]
+
+/* One tile: the official logo whole on white, or the generic glyph. Strava's rule is to show its
+   "Compatible with Strava" mark as given, so that tile is as wide as the mark needs. */
+export function AppTile({ app, className = '', style }: { app: App; className?: string; style?: React.CSSProperties }) {
+  if (app.logo) {
+    const wide = app.name === 'Strava'
+    return (
+      <span className={`app-logo-tile ${wide ? 'app-logo-wide' : ''} ${className}`} style={style}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={app.logo} alt={app.alt ?? `${app.name} logo`} draggable={false} />
+      </span>
+    )
+  }
+  return (
+    <span className={`rounded-[30%] bg-gradient-to-br ${tones[app.tone]} flex items-center justify-center ring-1 ring-inset ring-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_18px_30px_-16px_rgba(61,40,23,0.5)] ${className}`} style={style}>
+      <svg viewBox="0 0 24 24" className="w-[46%] h-[46%]" aria-hidden="true">{GLYPH[app.glyph]}</svg>
+    </span>
+  )
+}
 
 /* Offsets and timings repeat on a short cycle so the cloud looks loose, not gridded. */
 const LIFT = [0, 22, -10, 30, 6, -18, 16, -4, 26]
@@ -43,13 +86,11 @@ const SIZE = ['w-[4.5rem] h-[4.5rem]', 'w-16 h-16', 'w-[5.25rem] h-[5.25rem]', '
 export default function AppCloud() {
   return (
     <ul className="flex flex-wrap justify-center gap-x-5 gap-y-9 sm:gap-x-8 max-w-4xl mx-auto pt-4 pb-10" aria-label="Apps Centerboard connects to">
-      {APPS.map(([name, glyph, tone], i) => (
-        <li key={name} className="flex flex-col items-center" style={{ transform: `translateY(${LIFT[i % LIFT.length]}px)` }}>
+      {APPS.map((app, i) => (
+        <li key={app.name} className="flex flex-col items-center" style={{ transform: `translateY(${LIFT[i % LIFT.length]}px)` }}>
           <span className="app-float flex flex-col items-center" style={{ animationDelay: `${-(i * 0.7) % 5}s`, animationDuration: `${5 + (i % 4)}s` }}>
-            <span className={`${SIZE[i % SIZE.length]} rounded-[1.4rem] bg-gradient-to-br ${tones[tone]} flex items-center justify-center ring-1 ring-inset ring-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_18px_30px_-16px_rgba(15,41,66,0.45)]`}>
-              <svg viewBox="0 0 24 24" className="w-[46%] h-[46%]" aria-hidden="true">{GLYPH[glyph]}</svg>
-            </span>
-            <span className="mt-2 text-xs font-medium text-ink-soft whitespace-nowrap">{name}</span>
+            <AppTile app={app} className={SIZE[i % SIZE.length]} />
+            <span className="mt-2 text-xs font-medium text-ink-soft whitespace-nowrap">{app.name}</span>
           </span>
         </li>
       ))}
