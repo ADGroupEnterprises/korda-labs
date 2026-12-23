@@ -36,7 +36,7 @@ const Tick = ({ done = false }: { done?: boolean }) => (
    logo is never tilted. */
 const SPOTS: [string, React.CSSProperties, string][] = [
   ['Google Drive', { left: '23%', top: '4%', ['--s' as string]: '4.6rem', ['--r' as string]: '0deg' }, ''],
-  ['Gmail', { right: '31%', top: '2.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '7deg' }, 'kt-lg'],
+  ['Claude', { right: '31%', top: '2.5%', ['--s' as string]: '3.6rem', ['--r' as string]: '0deg' }, 'kt-lg'],
   ['Google Health', { left: '18.5%', top: '47%', ['--s' as string]: '3.9rem', ['--r' as string]: '0deg' }, 'kt-lg'],
   ['Todoist', { left: '1.5%', top: '63%', ['--s' as string]: '4.9rem', ['--r' as string]: '0deg' }, ''],
   ['Discord', { right: '24.5%', bottom: '11%', ['--s' as string]: '4.3rem', ['--r' as string]: '0deg' }, ''],

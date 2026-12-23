@@ -35,29 +35,20 @@ export const tones = {
 
 /* The apps shown here come from the app's own integrations catalog. Where the maker publishes a logo
    we may use for a compatibility listing, the official file is shown whole and unaltered on a white
-   tile (files in public/integrations, sources and rules in THIRD_PARTY_LOGOS.md). Every other app is
-   a plain glyph for its kind plus its name. Apple marks are never shown: Apple allows words only. */
+   tile (files in public/integrations, sources and rules in THIRD_PARTY_LOGOS.md). Only apps with an official
+   logo file are listed: no stand-in icons. Add an app here when its logo is in the folder. */
 export type App = { name: string; glyph: keyof typeof GLYPH; tone: keyof typeof tones; logo?: string; alt?: string }
 const L = '/integrations/'
 export const APPS: App[] = [
-  { name: 'Google Calendar', glyph: 'cal', tone: 'blue' },
   { name: 'Google Drive', glyph: 'folder', tone: 'white', logo: L + 'google-drive.png' },
   { name: 'Todoist', glyph: 'check', tone: 'blue', logo: L + 'todoist.svg' },
-  { name: 'Apple Health', glyph: 'heart', tone: 'sand' },
+  { name: 'Claude', glyph: 'chat', tone: 'sand', logo: L + 'claude.svg' },
   { name: 'Strava', glyph: 'run', tone: 'brass', logo: L + 'strava-compatible.svg', alt: 'Compatible with Strava' },
-  { name: 'Gmail', glyph: 'mail', tone: 'sand' },
   { name: 'Linear', glyph: 'board', tone: 'navy', logo: L + 'linear.svg' },
-  { name: 'Notion', glyph: 'note', tone: 'white' },
   { name: 'Google Health', glyph: 'pulse', tone: 'white', logo: L + 'google-health.png' },
-  { name: 'Slack', glyph: 'chat', tone: 'sky' },
   { name: 'Discord', glyph: 'chat', tone: 'blue', logo: L + 'discord.svg' },
-  { name: 'Whoop', glyph: 'pulse', tone: 'navy' },
   { name: 'Otter.ai', glyph: 'ear', tone: 'sky', logo: L + 'otter.svg' },
-  { name: 'Garmin Connect', glyph: 'watch', tone: 'sky' },
-  { name: 'Zoom', glyph: 'video', tone: 'blue' },
-  { name: 'Oura Ring', glyph: 'ring', tone: 'white' },
-  { name: 'Dropbox', glyph: 'folder', tone: 'sand' },
-  { name: 'Trello', glyph: 'board', tone: 'brass' },
+  { name: 'OpenRouter', glyph: 'chat', tone: 'navy', logo: L + 'openrouter.svg' },
 ]
 
 /* One tile: the official logo whole on white, or the generic glyph. Strava's rule is to show its

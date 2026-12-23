@@ -15,4 +15,7 @@ They are shown only to say Centerboard works with that product. Do not recolour,
 | `otter.svg` | Otter.ai | `Otter.ai/otter logos/blue-vertical.svg` | Use the listed logos. |
 | `strava-compatible.svg` | Strava | `Strava/1.2-Strava-API-Logos/Compatible with Strava/cptblWith_strava_orange/api_logo_cptblWith_strava_stack_orange.svg` | Only the "Compatible with Strava" logo, unmodified, no bigger than ours. |
 
-Shown as a plain glyph and name, with no logo: Google Calendar and Gmail (their icons need a Google partner account), Apple Health (Apple allows words only, or its badge for an approved app), Notion, Slack, Whoop, Garmin Connect, Zoom, Oura Ring, Dropbox, Trello (no file in the brand folder yet, or permission needed).
+| `claude.svg` | Claude (Anthropic) | `Anthropic/Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg` | Press-kit assets; no public written rules. |
+| `openrouter.svg` | OpenRouter | `OpenRouter/openrouter-logos/transparent/glyph/svg/glyph-grape.svg` | Don't stretch, recolour or remix the marks. |
+
+No stand-in icons: an app appears on the site only once its official logo file is in the brand folder. Not shown for now: Google Calendar, Gmail, Notion, Slack, Whoop, Garmin Connect, Zoom, Oura Ring, Dropbox, Trello (no file yet) and anything Apple (words only, no logo).
